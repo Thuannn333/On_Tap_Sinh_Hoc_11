@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 7. Thực hành: Hô hấp ở thực vật | Sinh học 11 KNTT</title>
+<style>
+:root{
+  --forest:#164a37;--green:#247a57;--teal:#0f766e;--mint:#e9f7f0;--ink:#20342c;--muted:#5b7167;
+  --line:#d5e6dc;--paper:#ffffff;--bg:#f2f8f4;--gold:#fff2c2;--good-bg:#e7f7ee;--good:#166534;
+  --bad-bg:#fef2f2;--bad:#b91c1c;--shadow:0 8px 24px rgba(22,74,55,0.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#0f5c5c,#1f8a85);color:#fff;padding:38px 18px 34px;text-align:center}
+header .top-bar{max-width:1100px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header .back-btn{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);transition:.18s}
+header .back-btn:hover{background:rgba(255,255,255,0.28)}
+header .tag{display:inline-block;border:1px solid rgba(255,255,255,0.5);border-radius:30px;padding:4px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+header h1{max-width:960px;margin:14px auto 8px;font-size:clamp(25px,4vw,38px);line-height:1.22}
+header p{margin:0 auto;max-width:820px;color:#e6f7ee}
+.wrap{max-width:1100px;margin:22px auto;padding:0 18px 54px}
+nav{position:sticky;top:8px;z-index:10;background:rgba(255,255,255,0.94);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;box-shadow:var(--shadow)}
+nav a{color:var(--forest);text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 11px;border-radius:8px;transition:.15s}
+nav a:hover{background:var(--mint)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0;box-shadow:var(--shadow);scroll-margin-top:86px}
+h2.section{display:flex;align-items:center;gap:12px;color:var(--forest);font-size:22px;margin:0 0 16px}
+.num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:11px;background:var(--mint);color:var(--green);font-weight:800;font-size:17px}
+h3{color:#1d6347;margin:18px 0 8px;font-size:18px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+.key{background:var(--gold);padding:1px 6px;border-radius:5px;font-weight:700;color:#734c00}
+.note{border-left:4px solid var(--green);background:#eef9f3;padding:12px 15px;border-radius:8px;margin:14px 0}
+.warn{border-left:4px solid #d97706;background:#fffbeb;padding:12px 15px;border-radius:8px;margin:14px 0}
+.formula{background:#f4fbf7;border:1px dashed #7ebc9e;border-radius:10px;padding:12px 16px;text-align:center;font-weight:700;color:var(--forest);margin:12px 0;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fafdfb}
+.card h3{margin:0 0 6px;font-size:16.5px}
+.pill{display:inline-block;background:var(--mint);color:var(--forest);padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--mint);color:var(--forest);font-weight:700}
+tr:nth-child(even) td{background:#fbfefd}
+.table-wrap{overflow-x:auto}
+.qbox{border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0;background:#fcfefd}
+.qtitle{font-weight:700;margin-bottom:10px;color:var(--forest)}
+.option{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:8px;margin:5px 0;cursor:pointer;border:1px solid transparent;transition:.15s}
+.option:hover{background:#eff8f3}
+.option input{margin-top:4px;accent-color:var(--green);flex:none}
+.option.correct{background:var(--good-bg);border-color:#86efac;color:var(--good);font-weight:600}
+.option.wrong{background:var(--bad-bg);border-color:#fca5a5;color:var(--bad)}
+.tfrow{padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}
+.tfrow.correct{background:var(--good-bg);border-color:#86efac}
+.tfrow.wrong{background:var(--bad-bg);border-color:#fca5a5}
+.tfcontrols{display:flex;gap:18px;margin-top:7px}
+.tfcontrols label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.tfcontrols input{accent-color:var(--green)}
+.feedback{display:none;margin-top:9px;padding:9px 12px;border-radius:8px;font-size:14.5px}
+.feedback.show{display:block}
+.feedback.good{background:var(--good-bg);color:var(--good)}
+.feedback.bad{background:var(--bad-bg);color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:9px;padding:10px 18px;font-weight:700;font-size:14.5px;cursor:pointer;transition:.15s}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--forest)}
+.btn-secondary{background:#e4f2ea;color:var(--forest)}
+.btn-secondary:hover{background:#d2e9dc}
+#score{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--mint);border:1px solid #9fd4b8;color:var(--forest);font-weight:700;font-size:16px}
+.lesson-footer-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.nav-pill{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--forest);text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 3px 10px rgba(22,74,55,0.06)}
+.nav-pill:hover{background:var(--mint);border-color:#8cc4a6}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:28px}
+@media (max-width:780px){
+  .grid,.grid-3{grid-template-columns:1fr}
+  .panel{padding:18px}
+  h2.section{font-size:19.5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <a class="back-btn" href="Trang_Chu_11.html">← Về trang chủ</a>
+    <span class="tag">Chương 1 • Bài 7 (Thực hành) • Sinh học 11 KNTT</span>
+  </div>
+  <h1>Bài 7. Thực hành: Hô hấp ở thực vật</h1>
+  <p>Các thí nghiệm chứng minh hô hấp ở hạt nảy mầm: thải khí CO2, hút khí O2 và tỏa nhiệt lượng.</p>
+</header>
+
+<div class="wrap">
+  <nav>
+    <a href="#co2-nhiet">1. TN Thải CO2 & Hút O2</a>
+    <a href="#toa-nhiet">2. TN Tỏa nhiệt & Đối chứng</a>
+    <a href="#luyen-tap">Luyện tập nhanh</a>
+  </nav>
+
+  <section class="panel" id="co2-nhiet">
+    <h2 class="section"><span class="num">1</span> Thí nghiệm phát hiện hô hấp ở hạt nảy mầm qua sự thải CO2 và hút O2</h2>
+    
+        <p><strong>Vì sao chọn hạt đang nảy mầm (đậu xanh, thóc, ngô đã ngâm ủ)?</strong> Vì hạt đang nảy mầm có <span class="key">cường độ hô hấp rất mạnh</span> và <strong>chưa có diệp lục</strong> (không xảy ra quang hợp gây nhiễu kết quả trao đổi khí).</p>
+        <div class="grid">
+          <div class="card">
+            <span class="pill">Thí nghiệm 1 • Thải CO<sub>2</sub></span>
+            <h3>Làm đục nước vôi trong Ca(OH)<sub>2</sub></h3>
+            <ul>
+              <li><strong>Bố trí:</strong> Bình A chứa hạt đậu xanh <strong>đang nảy mầm</strong>; Bình B (đối chứng) chứa hạt đậu xanh <strong>đã luộc chín</strong> (đã chết). Đặt cốc nước vôi trong Ca(OH)<sub>2</sub> vào mỗi bình đậy kín (hoặc dẫn khí từ bình qua ống nghiệm đựng nước vôi trong).</li>
+              <li><strong>Hiện tượng:</strong> Cốc nước vôi trong ở Bình A xuất hiện <span class="key">váng đục trắng (CaCO<sub>3</sub>)</span>; Bình B nước vôi vẫn trong suốt.</li>
+              <li><strong>Phương trình:</strong> CO<sub>2</sub> + Ca(OH)<sub>2</sub> → CaCO<sub>3</sub>↓ (trắng) + H<sub>2</sub>O.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill">Thí nghiệm 2 • Hút O<sub>2</sub></span>
+            <h3>Làm tắt ngọn nến / que đóm đang cháy</h3>
+            <ul>
+              <li><strong>Bố trí:</strong> Cho hạt đang nảy mầm vào bình thủy tinh đậy nút kín trong 1,5–2 giờ; bình đối chứng đựng hạt khô hoặc hạt luộc chín.</li>
+              <li><strong>Hiện tượng:</strong> Mở nắp và đưa nhanh que đóm/cây nến đang cháy vào bình hạt nảy mầm → ngọn lửa <strong>lập tức tắt</strong> (bình đối chứng vẫn cháy bình thường).</li>
+              <li><strong>Giải thích:</strong> Hạt nảy mầm hô hấp đã <strong>hấp thụ hết O<sub>2</sub></strong> và thải ra nhiều CO<sub>2</sub> trong bình kín.</li>
+            </ul>
+          </div>
+        </div>
+        
+  </section>
+
+  <section class="panel" id="toa-nhiet">
+    <h2 class="section"><span class="num">2</span> Thí nghiệm chứng minh hô hấp tỏa nhiệt & Vai trò mẫu đối chứng</h2>
+    
+        <div class="card">
+          <span class="pill">Thí nghiệm 3 • Tỏa nhiệt</span>
+          <h3>Đo sự tăng nhiệt độ trong bình giữ nhiệt chứa hạt nảy mầm</h3>
+          <ul>
+            <li><strong>Cách tiến hành:</strong> Cho hạt đang nảy mầm vào bình thủy tinh cách nhiệt (phích nước) A, hạt đã luộc chín (hoặc hạt khô) vào bình B. Cắm nhiệt kế vào giữa khối hạt của mỗi bình, nút bông ẩm giữ nhiệt và theo dõi sau 2–3 giờ.</li>
+            <li><strong>Hiện tượng:</strong> Nhiệt kế ở <strong>Bình A tăng rõ rệt</strong> (tăng thêm 2–5°C so với ban đầu); nhiệt kế ở <strong>Bình B không đổi</strong>.</li>
+            <li><strong>Kết luận:</strong> Quá trình hô hấp phân giải chất hữu cơ ở hạt nảy mầm giải phóng một phần năng lượng dưới dạng <strong>nhiệt năng</strong>.</li>
+          </ul>
+        </div>
+        <div class="note"><strong>Lưu ý kĩ thuật quan trọng:</strong> Trước khi làm thí nghiệm với hạt luộc chín (mẫu đối chứng), nên rửa hoặc ngâm nhẹ qua chất sát khuẩn nhẹ/để sạch nhằm <em>tránh vi sinh vật (nấm mốc, vi khuẩn) phát triển trên hạt chết rồi hô hấp làm sai lệch đối chứng</em>.</div>
+        
+  </section>
+
+  <section class="panel" id="luyen-tap">
+    <h2 class="section"><span class="num">✓</span> Luyện tập củng cố cuối bài</h2>
+    <p>Hoàn thành <strong>5 câu trắc nghiệm nhiều lựa chọn</strong> và <strong>1 câu Đúng/Sai (4 ý)</strong> dưới đây rồi bấm <em>Kiểm tra kết quả</em> để tự đánh giá.</p>
+    <h3>Phần I. Trắc nghiệm nhiều lựa chọn</h3>
+    <div id="mcq"></div>
+    <h3>Phần II. Trắc nghiệm Đúng / Sai</h3>
+    <p><strong>Câu 6.</strong> Xét các nhận định sau về bài Thực hành hô hấp ở thực vật (Bài 7):</p>
+    <div id="tf"></div>
+    <div class="feedback" id="tfFeedback"></div>
+    <div class="actions">
+      <button class="btn-primary" onclick="checkAll()">Kiểm tra kết quả</button>
+      <button class="btn-secondary" onclick="resetAll()">Làm lại</button>
+    </div>
+    <div id="score"></div>
+  </section>
+
+  <div class="lesson-footer-nav">
+    <a class="nav-pill" href="Bai_6_Ho_hap_o_thuc_vat.html">← Bài 6. Hô hấp ở thực vật</a>
+    <a class="nav-pill" href="Trang_Chu_11.html">⌂ Trang chủ</a>
+    <a class="nav-pill" href="Bai_8_Dinh_duong_va_tieu_hoa_o_dong_vat.html">Bài 8. Dinh dưỡng & tiêu hóa ở ĐV →</a>
+  </div>
+
+  <footer>Ôn tập kiến thức Sinh học 11 (Bài 1 – Bài 13) – Bộ sách Kết nối tri thức với cuộc sống</footer>
+</div>
+
+<script>
+const questions = [{"q": "Vì sao trong các thí nghiệm thực hành chứng minh hô hấp ở thực vật, người ta thường chọn hạt đang nảy mầm thay vì lá cây xanh đặt ngoài sáng?", "a": ["Vì hạt nảy mầm có cường độ hô hấp rất mạnh và chưa thực hiện quang hợp nên không làm nhiễu kết quả trao đổi khí.", "Vì lá cây xanh không bao giờ thực hiện hô hấp.", "Vì hạt nảy mầm không cần nước.", "Vì hạt nảy mầm chỉ thực hiện lên men."], "k": 0, "why": "Lá xanh ngoài sáng vừa hô hấp vừa quang hợp (hấp thụ CO2, thải O2) sẽ che lấp hiện tượng hô hấp; hạt nảy mầm hô hấp mạnh và không quang hợp."}, {"q": "Khi đưa que đóm đang cháy vào bình thủy tinh kín chứa hạt đậu đang nảy mầm sau 2 giờ, hiện tượng nào xảy ra?", "a": ["Que đóm bùng cháy dữ dội hơn.", "Que đóm lập tức bị tắt do O2 trong bình đã bị hạt sử dụng hết và thay bằng CO2.", "Que đóm chuyển sang màu xanh lam.", "Không có hiện tượng gì khác biệt."], "k": 1, "why": "Hạt nảy mầm hô hấp hiếu khí hút hết O2 và thải CO2 làm không khí trong bình không duy trì sự cháy."}, {"q": "Chất kết tủa màu trắng xuất hiện trên bề mặt cốc nước vôi trong đặt cùng hạt nảy mầm là chất nào?", "a": ["Ca(OH)2.", "CaCO3.", "CaCl2.", "C6H12O6."], "k": 1, "why": "Khí CO2 từ hô hấp phản ứng với Ca(OH)2 tạo kết tủa trắng CaCO3."}, {"q": "Mục đích sử dụng bình chứa hạt đã luộc chín trong thí nghiệm đo nhiệt độ và thử nước vôi trong là gì?", "a": ["Để làm mẫu đối chứng, khẳng định hiện tượng thải CO2 và tăng nhiệt độ chỉ xảy ra ở hạt sống đang hô hấp.", "Để tăng lượng khí O2 cung cấp cho bình thí nghiệm.", "Để đẩy nhanh tốc độ nảy mầm của hạt luộc.", "Để làm sạch bình thủy tinh."], "k": 0, "why": "Mẫu đối chứng (hạt đã chết do luộc chín) giúp chứng minh kết quả là do hoạt động sống (hô hấp) của hạt gây ra."}, {"q": "Trong thí nghiệm chứng minh hô hấp tỏa nhiệt, vì sao phải dùng bình giữ nhiệt (bình chân không/phích) và nút bông thay vì cốc thủy tinh mở nắp?", "a": ["Để ngăn hạt tiếp xúc với O2.", "Để hạn chế sự thất thoát nhiệt ra môi trường bên ngoài, giúp nhiệt kế đo được sự tăng nhiệt độ rõ ràng.", "Để làm tăng độ ẩm lên 100%.", "Để kích thích hạt quang hợp."], "k": 1, "why": "Bình cách nhiệt hạn chế nhiệt lượng thoát ra ngoài môi trường, đồng thời nút bông vẫn cho khí O2 khuếch tán nhẹ vào bình."}];
+const tfItems = [["a) Trước khi thí nghiệm, cần ngâm hạt khô trong nước ấm khoảng 4–6 giờ rồi ủ ẩm để kích thích hạt nảy mầm và tăng cường độ hô hấp.", true, "Đúng – nước và nhiệt độ ấm kích hoạt enzim hô hấp giúp hạt nảy mầm mạnh."], ["b) Hạt khô (chưa ngâm nước) sẽ làm nước vôi trong đục nhanh hơn rất nhiều so với hạt đang nảy mầm.", false, "Sai – hạt khô có độ ẩm rất thấp nên hô hấp cực yếu; hạt đang nảy mầm mới hô hấp mạnh."], ["c) Trong thí nghiệm chứng minh tỏa nhiệt, việc nhiệt độ trong bình chứa hạt nảy mầm tăng lên chứng tỏ một phần năng lượng hô hấp được giải phóng dưới dạng nhiệt.", true, "Đúng – hô hấp giải phóng năng lượng dạng ATP và nhiệt năng."], ["d) Nếu hạt luộc chín để nhiều ngày bị nấm mốc bám vào, nước vôi trong ở bình đối chứng vẫn chắc chắn không bao giờ bị vẩn đục.", false, "Sai – nấm mốc và vi khuẩn là sinh vật sống, chúng cũng hô hấp thải CO2 làm sai lệch mẫu đối chứng."]];
+
+const mcq = document.getElementById("mcq");
+questions.forEach((q, i) => {
+  const box = document.createElement("div");
+  box.className = "qbox";
+  box.id = "q" + i;
+  box.innerHTML = `<div class="qtitle">Câu ${i + 1}. ${q.q}</div><div>${q.a.map((opt, j) => `<label class="option"><input type="radio" name="q${i}" value="${j}"><span><strong>${"ABCD"[j]}.</strong> ${opt}</span></label>`).join("")}</div><div class="feedback" id="f${i}"></div>`;
+  mcq.appendChild(box);
+});
+
+const tf = document.getElementById("tf");
+tfItems.forEach((item, i) => {
+  const row = document.createElement("div");
+  row.className = "tfrow";
+  row.id = "tf" + i;
+  row.innerHTML = `<div>${item[0]}</div><div class="tfcontrols"><label><input type="radio" name="tf${i}" value="true"> Đúng</label><label><input type="radio" name="tf${i}" value="false"> Sai</label></div>`;
+  tf.appendChild(row);
+});
+
+function sound(ok){
+  try{
+    const C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return;
+    const c = new C(), o = c.createOscillator(), g = c.createGain();
+    o.connect(g); g.connect(c.destination);
+    o.type = "sine";
+    o.frequency.setValueAtTime(ok ? 660 : 230, c.currentTime);
+    if(ok) o.frequency.setValueAtTime(880, c.currentTime + 0.12);
+    g.gain.setValueAtTime(0.001, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.11, c.currentTime + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.28);
+    o.start(); o.stop(c.currentTime + 0.29);
+    o.onended = () => c.close();
+  }catch(e){}
+}
+
+function checkQuestion(i){
+  const q = questions[i];
+  const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+  const f = document.getElementById("f" + i);
+  document.querySelectorAll(`#q${i} .option`).forEach((el, j) => {
+    el.classList.remove("correct", "wrong");
+    if(j === q.k) el.classList.add("correct");
+    if(chosen && j === Number(chosen.value) && j !== q.k) el.classList.add("wrong");
+  });
+  const ok = !!chosen && Number(chosen.value) === q.k;
+  f.className = "feedback show " + (ok ? "good" : "bad");
+  f.textContent = ok
+    ? "✓ Chính xác! " + q.why
+    : (chosen ? "✗ Chưa đúng. " : "Bạn chưa chọn đáp án. ") + "Đáp án đúng là " + "ABCD"[q.k] + ". " + q.why;
+  return ok;
+}
+
+function checkTF(){
+  let count = 0;
+  const keys = [];
+  tfItems.forEach((item, i) => {
+    const chosen = document.querySelector(`input[name="tf${i}"]:checked`);
+    const row = document.getElementById("tf" + i);
+    row.classList.remove("correct", "wrong");
+    if(chosen && (chosen.value === "true") === item[1]){
+      count++;
+      row.classList.add("correct");
+    } else {
+      row.classList.add("wrong");
+    }
+    keys.push(`${"abcd"[i]}) ${item[1] ? "Đúng" : "Sai"} (${item[2]})`);
+  });
+  const f = document.getElementById("tfFeedback");
+  f.className = "feedback show " + (count === 4 ? "good" : "bad");
+  f.innerHTML = `<strong>Kết quả phần Đúng/Sai: ${count}/4 ý đúng.</strong><br>${keys.join("<br>")}`;
+  return count;
+}
+
+function checkAll(){
+  let total = 0;
+  questions.forEach((_, i) => { if(checkQuestion(i)) total++; });
+  total += checkTF();
+  const s = document.getElementById("score");
+  s.style.display = "block";
+  s.textContent = `Tổng kết quả: ${total}/9 ý đúng. ` + (total >= 8 ? "Xuất sắc! Bạn đã nắm vững kiến thức bài này." : total >= 5 ? "Khá tốt! Hãy xem lại các câu chưa đúng để nhớ kỹ hơn." : "Hãy đọc lại phần tóm tắt kiến thức bên trên và thử lại nhé.");
+  sound(total >= 7);
+}
+
+function resetAll(){
+  questions.forEach((_, i) => {
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(x => x.checked = false);
+    document.querySelectorAll(`#q${i} .option`).forEach(el => el.classList.remove("correct", "wrong"));
+    const f = document.getElementById("f" + i);
+    f.className = "feedback"; f.textContent = "";
+  });
+  tfItems.forEach((_, i) => {
+    document.querySelectorAll(`input[name="tf${i}"]`).forEach(x => x.checked = false);
+    document.getElementById("tf" + i).classList.remove("correct", "wrong");
+  });
+  const tfF = document.getElementById("tfFeedback");
+  tfF.className = "feedback"; tfF.textContent = "";
+  document.getElementById("score").style.display = "none";
+}
+</script>
+</body>
+</html>

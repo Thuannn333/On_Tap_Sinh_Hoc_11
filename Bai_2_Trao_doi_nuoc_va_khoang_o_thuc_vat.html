@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 2. Trao đổi nước và khoáng ở thực vật | Sinh học 11 KNTT</title>
+<style>
+:root{
+  --forest:#164a37;--green:#247a57;--teal:#0f766e;--mint:#e9f7f0;--ink:#20342c;--muted:#5b7167;
+  --line:#d5e6dc;--paper:#ffffff;--bg:#f2f8f4;--gold:#fff2c2;--good-bg:#e7f7ee;--good:#166534;
+  --bad-bg:#fef2f2;--bad:#b91c1c;--shadow:0 8px 24px rgba(22,74,55,0.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#18523c,#369069);color:#fff;padding:38px 18px 34px;text-align:center}
+header .top-bar{max-width:1100px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header .back-btn{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);transition:.18s}
+header .back-btn:hover{background:rgba(255,255,255,0.28)}
+header .tag{display:inline-block;border:1px solid rgba(255,255,255,0.5);border-radius:30px;padding:4px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+header h1{max-width:960px;margin:14px auto 8px;font-size:clamp(25px,4vw,38px);line-height:1.22}
+header p{margin:0 auto;max-width:820px;color:#e6f7ee}
+.wrap{max-width:1100px;margin:22px auto;padding:0 18px 54px}
+nav{position:sticky;top:8px;z-index:10;background:rgba(255,255,255,0.94);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;box-shadow:var(--shadow)}
+nav a{color:var(--forest);text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 11px;border-radius:8px;transition:.15s}
+nav a:hover{background:var(--mint)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0;box-shadow:var(--shadow);scroll-margin-top:86px}
+h2.section{display:flex;align-items:center;gap:12px;color:var(--forest);font-size:22px;margin:0 0 16px}
+.num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:11px;background:var(--mint);color:var(--green);font-weight:800;font-size:17px}
+h3{color:#1d6347;margin:18px 0 8px;font-size:18px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+.key{background:var(--gold);padding:1px 6px;border-radius:5px;font-weight:700;color:#734c00}
+.note{border-left:4px solid var(--green);background:#eef9f3;padding:12px 15px;border-radius:8px;margin:14px 0}
+.warn{border-left:4px solid #d97706;background:#fffbeb;padding:12px 15px;border-radius:8px;margin:14px 0}
+.formula{background:#f4fbf7;border:1px dashed #7ebc9e;border-radius:10px;padding:12px 16px;text-align:center;font-weight:700;color:var(--forest);margin:12px 0;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fafdfb}
+.card h3{margin:0 0 6px;font-size:16.5px}
+.pill{display:inline-block;background:var(--mint);color:var(--forest);padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--mint);color:var(--forest);font-weight:700}
+tr:nth-child(even) td{background:#fbfefd}
+.table-wrap{overflow-x:auto}
+.qbox{border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0;background:#fcfefd}
+.qtitle{font-weight:700;margin-bottom:10px;color:var(--forest)}
+.option{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:8px;margin:5px 0;cursor:pointer;border:1px solid transparent;transition:.15s}
+.option:hover{background:#eff8f3}
+.option input{margin-top:4px;accent-color:var(--green);flex:none}
+.option.correct{background:var(--good-bg);border-color:#86efac;color:var(--good);font-weight:600}
+.option.wrong{background:var(--bad-bg);border-color:#fca5a5;color:var(--bad)}
+.tfrow{padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}
+.tfrow.correct{background:var(--good-bg);border-color:#86efac}
+.tfrow.wrong{background:var(--bad-bg);border-color:#fca5a5}
+.tfcontrols{display:flex;gap:18px;margin-top:7px}
+.tfcontrols label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.tfcontrols input{accent-color:var(--green)}
+.feedback{display:none;margin-top:9px;padding:9px 12px;border-radius:8px;font-size:14.5px}
+.feedback.show{display:block}
+.feedback.good{background:var(--good-bg);color:var(--good)}
+.feedback.bad{background:var(--bad-bg);color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:9px;padding:10px 18px;font-weight:700;font-size:14.5px;cursor:pointer;transition:.15s}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--forest)}
+.btn-secondary{background:#e4f2ea;color:var(--forest)}
+.btn-secondary:hover{background:#d2e9dc}
+#score{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--mint);border:1px solid #9fd4b8;color:var(--forest);font-weight:700;font-size:16px}
+.lesson-footer-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.nav-pill{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--forest);text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 3px 10px rgba(22,74,55,0.06)}
+.nav-pill:hover{background:var(--mint);border-color:#8cc4a6}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:28px}
+@media (max-width:780px){
+  .grid,.grid-3{grid-template-columns:1fr}
+  .panel{padding:18px}
+  h2.section{font-size:19.5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <a class="back-btn" href="Trang_Chu_11.html">← Về trang chủ</a>
+    <span class="tag">Chương 1 • Bài 2 • Sinh học 11 KNTT</span>
+  </div>
+  <h1>Bài 2. Trao đổi nước và khoáng ở thực vật</h1>
+  <p>Vai trò nước và nguyên tố khoáng, cơ chế hấp thụ ở rễ, vận chuyển theo mạch gỗ – mạch rây, thoát hơi nước ở lá và dinh dưỡng Nitơ.</p>
+</header>
+
+<div class="wrap">
+  <nav>
+    <a href="#vai-tro">1. Vai trò nước & khoáng</a>
+    <a href="#hap-thu">2. Hấp thụ ở rễ</a>
+    <a href="#van-chuyen">3. Mạch gỗ & Mạch rây</a>
+    <a href="#thoat-hoi-nuoc">4. Thoát hơi nước & Nitơ</a>
+    <a href="#luyen-tap">Luyện tập nhanh</a>
+  </nav>
+
+  <section class="panel" id="vai-tro">
+    <h2 class="section"><span class="num">1</span> Vai trò của nước và các nguyên tố khoáng thiết yếu</h2>
+    
+        <div class="grid">
+          <div class="card">
+            <span class="pill">Nước (H<sub>2</sub>O)</span>
+            <h3>Vai trò đối với thực vật</h3>
+            <ul>
+              <li>Thành phần cấu tạo tế bào (chiếm 70–90% khối lượng tươi), duy trì sức trương giúp cây đứng vững.</li>
+              <li>Dung môi hòa tan các chất, môi trường cho các phản ứng sinh hóa.</li>
+              <li>Nguyên liệu trực tiếp của quang hợp, phản ứng thủy phân.</li>
+              <li>Điều hòa nhiệt độ cơ thể thực vật thông qua thoát hơi nước.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill">Nguyên tố khoáng thiết yếu</span>
+            <h3>Đa lượng &amp; Vi lượng</h3>
+            <ul>
+              <li><strong>Nguyên tố đa lượng</strong> (&gt; 0,01% khối lượng chất khô): C, H, O, N, P, K, S, Ca, Mg → cấu tạo đại phân tử hữu cơ, điều tiết áp suất thẩm thấu.</li>
+              <li><strong>Nguyên tố vi lượng</strong> (≤ 0,01% khối lượng chất khô): Fe, Mn, B, Cl, Zn, Cu, Mo, Ni → chủ yếu là thành phần hoạt hóa <strong>enzim</strong>.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note"><strong>Dấu hiệu thiếu khoáng thường gặp:</strong> Thiếu <strong>N</strong> → lá già vàng sớm, cây còi cọc; thiếu <strong>Mg</strong> → mất màu xanh ở gân lá (Mg là nhân của phân tử diệp lục); thiếu <strong>P</strong> → lá có màu lục đậm hoặc tím đỏ, quả chín chậm.</div>
+        
+  </section>
+
+  <section class="panel" id="hap-thu">
+    <h2 class="section"><span class="num">2</span> Quá trình hấp thụ nước và khoáng ở hệ rễ</h2>
+    
+        <p>Thực vật trên cạn hấp thụ nước và ion khoáng chủ yếu qua <span class="key">tế bào lông hút</span> ở miền hút của rễ (thực vật thủy sinh hấp thụ qua toàn bộ bề mặt cơ thể).</p>
+        <div class="grid">
+          <div class="card">
+            <span class="pill">Cơ chế hấp thụ</span>
+            <h3>Nước &amp; Ion khoáng</h3>
+            <ul>
+              <li><strong>Hấp thụ nước:</strong> luôn theo cơ chế <strong>thụ động (thẩm thấu)</strong> từ nơi có thế nước cao (đất) → thế nước thấp (dịch bào lông hút có nồng độ chất tan cao).</li>
+              <li><strong>Hấp thụ khoáng thụ động:</strong> đi xuôi chiều nồng độ (cao → thấp), không tiêu tốn ATP.</li>
+              <li><strong>Hấp thụ khoáng chủ động:</strong> đi ngược chiều nồng độ (thấp → cao), cần prôtêin mang và <strong>tiêu tốn ATP</strong> từ hô hấp rễ.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill">2 con đường vào mạch gỗ</span>
+            <h3>Gian bào vs Tế bào chất</h3>
+            <ul>
+              <li><strong>Con đường gian bào (Apoplast):</strong> đi qua thành tế bào và khoảng gian bào → <em>nhanh, không chọn lọc</em>; khi đến lớp nội bì bị <strong>đai Caspary</strong> chặn lại, buộc chuyển sang con đường tế bào chất để kiểm soát.</li>
+              <li><strong>Con đường tế bào chất (Symplast):</strong> đi xuyên qua màng sinh chất, tế bào chất và cầu sinh chất → <em>chậm hơn nhưng có kiểm soát chọn lọc</em>.</li>
+            </ul>
+          </div>
+        </div>
+        
+  </section>
+
+  <section class="panel" id="van-chuyen">
+    <h2 class="section"><span class="num">3</span> Vận chuyển các chất trong thân: Dòng mạch gỗ và Dòng mạch rây</h2>
+    
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Đặc điểm</th>
+                <th>Dòng mạch gỗ (Xylem)</th>
+                <th>Dòng mạch rây (Phloem)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cấu tạo tế bào</strong></td>
+                <td>Tế bào <strong>chết</strong> (quản bào và mạch ống), thành hóa gỗ dày, rỗng ruột.</td>
+                <td>Tế bào <strong>sống</strong> (ống rây nối đầu qua bản rây và tế bào kèm).</td>
+              </tr>
+              <tr>
+                <td><strong>Thành phần dịch</strong></td>
+                <td>Chủ yếu là <strong>nước, ion khoáng</strong> và một ít chất hữu cơ tổng hợp ở rễ.</td>
+                <td>Chủ yếu là <strong>saccarôzơ</strong>, axit amin, vitamin, hoocmôn thực vật và một số ion khoáng (K<sup>+</sup>).</td>
+              </tr>
+              <tr>
+                <td><strong>Chiều vận chuyển</strong></td>
+                <td>Một chiều: từ <strong>rễ → thân → lá</strong>.</td>
+                <td>Hai chiều: từ <strong>cơ quan nguồn</strong> (lá quang hợp) → <strong>cơ quan chứa</strong> (rễ, củ, quả, chồi non) và ngược lại khi cần.</td>
+              </tr>
+              <tr>
+                <td><strong>Động lực</strong></td>
+                <td>1. Lực đẩy (áp suất rễ – gây hiện tượng ứ giọt, rỉ nhựa).<br>2. <strong>Lực hút do thoát hơi nước ở lá (chủ yếu)</strong>.<br>3. Lực liên kết giữa các phân tử nước với nhau và với thành mạch gỗ.</td>
+                <td>Sự chênh lệch áp suất thẩm thấu giữa cơ quan nguồn (áp suất cao) và cơ quan chứa (áp suất thấp).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+  </section>
+
+  <section class="panel" id="thoat-hoi-nuoc">
+    <h2 class="section"><span class="num">4</span> Thoát hơi nước ở lá, Dinh dưỡng Nitơ và Bón phân hợp lí</h2>
+    
+        <h3>A. Thoát hơi nước ở lá</h3>
+        <ul>
+          <li><strong>Qua khí khổng (chủ yếu, ~90%):</strong> vận tốc lớn, <strong>được điều chỉnh</strong> thông qua đóng/mở khí khổng. Khi tế bào khí khổng trương nước → thành mỏng căng mạnh hơn thành dày → khí khổng mở; khi mất nước → khí khổng khép lại.</li>
+          <li><strong>Qua lớp cutin (bề mặt lá):</strong> vận tốc nhỏ, <strong>không điều chỉnh được</strong> (lớp cutin càng dày ở cây chịu hạn thì thoát hơi nước càng ít).</li>
+          <li><strong>Vai trò:</strong> tạo lực hút kéo nước và khoáng lên lá; giúp khí khổng mở để CO<sub>2</sub> khuếch tán vào cho quang hợp; hạ nhiệt độ bề mặt lá.</li>
+        </ul>
+        <h3>B. Dinh dưỡng Nitơ ở thực vật</h3>
+        <ul>
+          <li>Cây chỉ hấp thụ được Nitơ ở 2 dạng khoáng: <span class="key">NH<sub>4</sub><sup>+</sup></span> (amôni) và <span class="key">NO<sub>3</sub><sup>-</sup></span> (nitrat).</li>
+          <li><strong>Quá trình biến đổi trong cây:</strong> NO<sub>3</sub><sup>-</sup> được khử thành NH<sub>4</sub><sup>+</sup> nhờ enzim (NO<sub>3</sub><sup>-</sup> → NO<sub>2</sub><sup>-</sup> → NH<sub>4</sub><sup>+</sup>); sau đó NH<sub>4</sub><sup>+</sup> được đồng hóa thành axit amin qua amin hóa trực tiếp, chuyển vị amin hoặc tạo <strong>amit</strong> (vừa dự trữ NH<sub>4</sub><sup>+</sup> vừa giải độc khi dư NH<sub>4</sub><sup>+</sup>).</li>
+          <li><strong>Cố định N<sub>2</sub> sinh học:</strong> vi khuẩn cố định đạm (như <em>Rhizobium</em> sống cộng sinh trong nốt sần rễ cây họ Đậu) dùng enzim <strong>nitrogenaza</strong> chuyển N<sub>2</sub> khí quyển thành NH<sub>3</sub> → NH<sub>4</sub><sup>+</sup>.</li>
+        </ul>
+        <div class="note"><strong>Nguyên tắc bón phân "4 đúng":</strong> đúng loại phân, đúng liều lượng, đúng thời điểm (theo giai đoạn sinh trưởng), đúng phương pháp (bón lót, bón thúc, bón qua lá).</div>
+        
+  </section>
+
+  <section class="panel" id="luyen-tap">
+    <h2 class="section"><span class="num">✓</span> Luyện tập củng cố cuối bài</h2>
+    <p>Hoàn thành <strong>5 câu trắc nghiệm nhiều lựa chọn</strong> và <strong>1 câu Đúng/Sai (4 ý)</strong> dưới đây rồi bấm <em>Kiểm tra kết quả</em> để tự đánh giá.</p>
+    <h3>Phần I. Trắc nghiệm nhiều lựa chọn</h3>
+    <div id="mcq"></div>
+    <h3>Phần II. Trắc nghiệm Đúng / Sai</h3>
+    <p><strong>Câu 6.</strong> Khi nghiên cứu về quá trình trao đổi nước và khoáng ở thực vật, xét các phát biểu sau:</p>
+    <div id="tf"></div>
+    <div class="feedback" id="tfFeedback"></div>
+    <div class="actions">
+      <button class="btn-primary" onclick="checkAll()">Kiểm tra kết quả</button>
+      <button class="btn-secondary" onclick="resetAll()">Làm lại</button>
+    </div>
+    <div id="score"></div>
+  </section>
+
+  <div class="lesson-footer-nav">
+    <a class="nav-pill" href="Bai_1_Khai_quat_trao_doi_chat.html">← Bài 1. Khái quát trao đổi chất</a>
+    <a class="nav-pill" href="Trang_Chu_11.html">⌂ Trang chủ</a>
+    <a class="nav-pill" href="Bai_3_Thuc_hanh_trao_doi_nuoc_va_khoang.html">Bài 3. TH Trao đổi nước & khoáng →</a>
+  </div>
+
+  <footer>Ôn tập kiến thức Sinh học 11 (Bài 1 – Bài 13) – Bộ sách Kết nối tri thức với cuộc sống</footer>
+</div>
+
+<script>
+const questions = [{"q": "Đai Caspary nằm ở lớp tế bào nội bì của rễ có chức năng chính là gì?", "a": ["Tăng tốc độ hút nước bằng cách tạo lỗ hổng lớn.", "Chặn dòng nước và khoáng đi theo con đường gian bào, buộc đi qua tế bào chất để kiểm soát chọn lọc.", "Tổng hợp chất hữu cơ cung cấp cho thân cây.", "Đóng mở để điều chỉnh lượng CO2 đi vào rễ."], "k": 1, "why": "Đai Caspary không thấm nước, ngăn con đường gian bào để mọi ion khoáng phải đi qua màng sinh chất tế bào nội bì có tính thấm chọn lọc."}, {"q": "Động lực chủ yếu giúp vận chuyển nước và ion khoáng trong mạch gỗ lên tận ngọn cây cao hàng chục mét là gì?", "a": ["Áp suất rễ.", "Sự chênh lệch áp suất thẩm thấu ở mạch rây.", "Lực hút do quá trình thoát hơi nước ở lá.", "Sự co bóp của tế bào thành mạch."], "k": 2, "why": "Thoát hơi nước ở lá tạo ra lực hút khổng lồ kéo cột nước liên tục từ rễ lên lá."}, {"q": "Thực vật hấp thụ nguyên tố Nitơ từ đất chủ yếu dưới hai dạng ion nào sau đây?", "a": ["N2 và NH3.", "NO2- và N2O.", "NH4+ và NO3-.", "Axit amin và prôtêin."], "k": 2, "why": "Rễ cây không hấp thụ trực tiếp N2 khí quyển hay chất hữu cơ phức tạp mà chỉ hấp thụ dạng khoáng NH4+ và NO3-."}, {"q": "Trong cơ thể thực vật, nguyên tố khoáng nào là thành phần cấu tạo nhân của phân tử diệp lục?", "a": ["Canxi (Ca).", "Magiê (Mg).", "Kali (K).", "Clo (Cl)."], "k": 1, "why": "Magiê (Mg) là nguyên tử trung tâm của phân tử diệp lục; thiếu Mg lá sẽ bị vàng mất diệp lục."}, {"q": "Hiện tượng cây bị héo khi bón quá nhiều phân hóa học (nồng độ dung dịch đất quá cao) là do nguyên nhân nào?", "a": ["Rễ cây không thể hấp thụ nước, thậm chí bị mất nước ra đất do thế nước của đất thấp hơn trong tế bào lông hút.", "Lá cây đóng khí khổng vĩnh viễn không quang hợp được.", "Mạch rây bị tắc nghẽn do dư thừa tinh bột.", "Phân bón làm tăng đột biến tốc độ thoát hơi nước qua cutin."], "k": 0, "why": "Nồng độ chất tan trong đất quá cao làm thế nước của đất thấp hơn tế bào lông hút, khiến nước không thẩm thấu vào rễ mà còn đi ngược ra ngoài."}];
+const tfItems = [["a) Sự hấp thụ nước ở rễ luôn diễn ra theo cơ chế thụ động (thẩm thấu), không tiêu tốn năng lượng ATP.", true, "Đúng – nước luôn thẩm thấu từ nơi có thế nước cao đến nơi có thế nước thấp."], ["b) Mạch rây được cấu tạo từ các tế bào chết, có thành hóa gỗ dày để chịu áp lực lớn.", false, "Sai – đó là đặc điểm của mạch gỗ; mạch rây gồm các tế bào sống (ống rây và tế bào kèm)."], ["c) Việc tạo thành amit trong cơ thể thực vật giúp giải độc cho tế bào khi hàm lượng NH4+ tích tụ quá mức.", true, "Đúng – amit là dạng dự trữ NH4+ an toàn, tránh ngộ độc cho tế bào thực vật."], ["d) Thoát hơi nước qua bề mặt lá (lớp cutin) có thể đóng mở linh hoạt tùy theo điều kiện ánh sáng.", false, "Sai – chỉ có thoát hơi nước qua khí khổng mới điều chỉnh được; qua cutin không điều chỉnh được."]];
+
+const mcq = document.getElementById("mcq");
+questions.forEach((q, i) => {
+  const box = document.createElement("div");
+  box.className = "qbox";
+  box.id = "q" + i;
+  box.innerHTML = `<div class="qtitle">Câu ${i + 1}. ${q.q}</div><div>${q.a.map((opt, j) => `<label class="option"><input type="radio" name="q${i}" value="${j}"><span><strong>${"ABCD"[j]}.</strong> ${opt}</span></label>`).join("")}</div><div class="feedback" id="f${i}"></div>`;
+  mcq.appendChild(box);
+});
+
+const tf = document.getElementById("tf");
+tfItems.forEach((item, i) => {
+  const row = document.createElement("div");
+  row.className = "tfrow";
+  row.id = "tf" + i;
+  row.innerHTML = `<div>${item[0]}</div><div class="tfcontrols"><label><input type="radio" name="tf${i}" value="true"> Đúng</label><label><input type="radio" name="tf${i}" value="false"> Sai</label></div>`;
+  tf.appendChild(row);
+});
+
+function sound(ok){
+  try{
+    const C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return;
+    const c = new C(), o = c.createOscillator(), g = c.createGain();
+    o.connect(g); g.connect(c.destination);
+    o.type = "sine";
+    o.frequency.setValueAtTime(ok ? 660 : 230, c.currentTime);
+    if(ok) o.frequency.setValueAtTime(880, c.currentTime + 0.12);
+    g.gain.setValueAtTime(0.001, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.11, c.currentTime + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.28);
+    o.start(); o.stop(c.currentTime + 0.29);
+    o.onended = () => c.close();
+  }catch(e){}
+}
+
+function checkQuestion(i){
+  const q = questions[i];
+  const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+  const f = document.getElementById("f" + i);
+  document.querySelectorAll(`#q${i} .option`).forEach((el, j) => {
+    el.classList.remove("correct", "wrong");
+    if(j === q.k) el.classList.add("correct");
+    if(chosen && j === Number(chosen.value) && j !== q.k) el.classList.add("wrong");
+  });
+  const ok = !!chosen && Number(chosen.value) === q.k;
+  f.className = "feedback show " + (ok ? "good" : "bad");
+  f.textContent = ok
+    ? "✓ Chính xác! " + q.why
+    : (chosen ? "✗ Chưa đúng. " : "Bạn chưa chọn đáp án. ") + "Đáp án đúng là " + "ABCD"[q.k] + ". " + q.why;
+  return ok;
+}
+
+function checkTF(){
+  let count = 0;
+  const keys = [];
+  tfItems.forEach((item, i) => {
+    const chosen = document.querySelector(`input[name="tf${i}"]:checked`);
+    const row = document.getElementById("tf" + i);
+    row.classList.remove("correct", "wrong");
+    if(chosen && (chosen.value === "true") === item[1]){
+      count++;
+      row.classList.add("correct");
+    } else {
+      row.classList.add("wrong");
+    }
+    keys.push(`${"abcd"[i]}) ${item[1] ? "Đúng" : "Sai"} (${item[2]})`);
+  });
+  const f = document.getElementById("tfFeedback");
+  f.className = "feedback show " + (count === 4 ? "good" : "bad");
+  f.innerHTML = `<strong>Kết quả phần Đúng/Sai: ${count}/4 ý đúng.</strong><br>${keys.join("<br>")}`;
+  return count;
+}
+
+function checkAll(){
+  let total = 0;
+  questions.forEach((_, i) => { if(checkQuestion(i)) total++; });
+  total += checkTF();
+  const s = document.getElementById("score");
+  s.style.display = "block";
+  s.textContent = `Tổng kết quả: ${total}/9 ý đúng. ` + (total >= 8 ? "Xuất sắc! Bạn đã nắm vững kiến thức bài này." : total >= 5 ? "Khá tốt! Hãy xem lại các câu chưa đúng để nhớ kỹ hơn." : "Hãy đọc lại phần tóm tắt kiến thức bên trên và thử lại nhé.");
+  sound(total >= 7);
+}
+
+function resetAll(){
+  questions.forEach((_, i) => {
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(x => x.checked = false);
+    document.querySelectorAll(`#q${i} .option`).forEach(el => el.classList.remove("correct", "wrong"));
+    const f = document.getElementById("f" + i);
+    f.className = "feedback"; f.textContent = "";
+  });
+  tfItems.forEach((_, i) => {
+    document.querySelectorAll(`input[name="tf${i}"]`).forEach(x => x.checked = false);
+    document.getElementById("tf" + i).classList.remove("correct", "wrong");
+  });
+  const tfF = document.getElementById("tfFeedback");
+  tfF.className = "feedback"; tfF.textContent = "";
+  document.getElementById("score").style.display = "none";
+}
+</script>
+</body>
+</html>

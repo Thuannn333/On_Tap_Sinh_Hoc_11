@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài tập ôn tập Sinh học 11 (Bài 1 – Bài 13)</title>
+<style>
+:root{--forest:#164a37;--green:#247a57;--mint:#e9f7f0;--line:#d5e6dc;--ink:#20342c;--muted:#5b7167;--bg:#f2f8f4;--good-bg:#e7f7ee;--good:#166534;--bad-bg:#fef2f2;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#18523c,#369069);color:#fff;padding:34px 18px;text-align:center}
+.top-bar{max-width:1020px;margin:0 auto 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.back-btn{color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35)}
+.back-btn:hover{background:rgba(255,255,255,0.28)}
+header h1{margin:6px 0;font-size:clamp(24px,4vw,34px)}
+header p{margin:0;color:#e6f7ee}
+main{max-width:1020px;margin:22px auto;padding:0 16px 50px}
+.toolbar{position:sticky;top:8px;z-index:10;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 8px 22px rgba(22,74,55,0.08);margin-bottom:18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{border:1px solid var(--line);background:#f7fbf8;color:var(--forest);padding:7px 13px;border-radius:999px;font-weight:700;font-size:13.5px;cursor:pointer}
+.filter-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button.act{border:0;border-radius:9px;padding:8px 14px;font-weight:700;font-size:13.5px;cursor:pointer}
+.primary{background:var(--green);color:#fff}
+.primary:hover{background:var(--forest)}
+.secondary{background:#e4f2ea;color:var(--forest)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 5px 18px rgba(22,74,55,0.05)}
+h2.sec{color:var(--forest);margin:0 0 14px;font-size:21px;border-bottom:2px solid var(--mint);padding-bottom:8px}
+.qcard{border:1px solid var(--line);border-radius:12px;padding:16px;margin:13px 0;background:#fcfefd}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.badge{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--green);background:var(--mint);padding:3px 9px;border-radius:999px}
+.mini-check{border:1px solid #b7dcc7;background:#fff;color:var(--forest);padding:4px 10px;border-radius:7px;font-size:12.5px;font-weight:700;cursor:pointer}
+.mini-check:hover{background:var(--mint)}
+.qtitle{font-weight:700;margin-bottom:10px;color:var(--forest)}
+.option{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;margin:5px 0;cursor:pointer;border:1px solid transparent}
+.option:hover{background:#eff8f3}
+.option input{margin-top:4px;accent-color:var(--green);flex:none}
+.option.correct{background:var(--good-bg);border-color:#86efac;color:var(--good);font-weight:600}
+.option.wrong{background:var(--bad-bg);border-color:#fca5a5;color:var(--bad)}
+.tfrow{padding:10px 12px;border:1px solid var(--line);border-radius:9px;margin:7px 0;background:#fff}
+.tfrow.correct{background:var(--good-bg);border-color:#86efac}
+.tfrow.wrong{background:var(--bad-bg);border-color:#fca5a5}
+.tfchoices{display:flex;gap:18px;margin-top:6px}
+.tfchoices label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.tfchoices input{accent-color:var(--green)}
+.fb{display:none;margin-top:9px;padding:9px 12px;border-radius:8px;font-size:14.5px}
+.fb.show{display:block}
+.fb.good{background:var(--good-bg);color:var(--good)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+#summary{display:none;background:var(--mint);border:1px solid #9fd4b8;color:var(--forest);padding:16px 18px;border-radius:14px;margin-bottom:18px;font-weight:700;font-size:16.5px}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <a class="back-btn" href="Trang_Chu_11.html">← Về trang chủ</a>
+    <a class="back-btn" href="Kiem_tra_thu_Sinh_hoc_11_Cuoi_HKI_De_1.html">Sang Đề thi thử 1 →</a>
+  </div>
+  <h1>BÀI TẬP ÔN TẬP CUỐI HỌC KÌ I – SINH HỌC 11</h1>
+  <p>Tổng hợp kiến thức Bài 1 – Bài 13 (32 câu Trắc nghiệm + 6 câu Đúng/Sai) • Kiểm tra đáp án &amp; giải thích ngay</p>
+</header>
+
+<main>
+  <div class="toolbar">
+    <div class="filters">
+      <button class="filter-btn active" onclick="setFilter('all', this)">Tất cả (Bài 1–13)</button>
+      <button class="filter-btn" onclick="setFilter('tv', this)">Thực vật (Bài 1–7)</button>
+      <button class="filter-btn" onclick="setFilter('dv', this)">Động vật (Bài 8–13)</button>
+    </div>
+    <div class="actions">
+      <button class="act primary" onclick="checkAll()">Chấm toàn bộ</button>
+      <button class="act secondary" onclick="shuffleQuestions()">Xáo câu hỏi</button>
+      <button class="act secondary" onclick="resetAll()">Làm lại</button>
+    </div>
+  </div>
+
+  <div id="summary"></div>
+
+  <section class="panel">
+    <h2 class="sec">Phần I. Trắc nghiệm nhiều lựa chọn (<span id="mcCount"></span> câu)</h2>
+    <div id="mcList"></div>
+  </section>
+
+  <section class="panel">
+    <h2 class="sec">Phần II. Trắc nghiệm Đúng / Sai (<span id="tfCount"></span> câu)</h2>
+    <div id="tfList"></div>
+  </section>
+
+  <footer>Ôn tập kiến thức Sinh học 11 (Bài 1 – Bài 13) – Bộ sách Kết nối tri thức với cuộc sống</footer>
+</main>
+
+<script>
+let MC = [{"g": "tv", "lesson": "Bài 1", "q": "Quá trình tổng hợp các chất phức tạp từ các chất đơn giản đồng thời tích lũy năng lượng được gọi là gì?", "opts": ["Dị hóa.", "Đồng hóa.", "Thoát hơi nước.", "Hô hấp tế bào."], "k": 1, "why": "Đồng hóa tổng hợp chất phức tạp và tích lũy năng lượng; dị hóa phân giải và giải phóng năng lượng."}, {"g": "tv", "lesson": "Bài 1", "q": "Nhóm sinh vật nào sau đây chỉ gồm các sinh vật tự dưỡng?", "opts": ["Cây lúa, tảo lục, vi khuẩn nitrat hóa.", "Nấm men, giun đất, cây ngô.", "Trùng giày, cây thông, vi khuẩn lam.", "Cá chép, rêu, vi khuẩn oxi hóa lưu huỳnh."], "k": 0, "why": "Cây lúa và tảo lục là quang tự dưỡng; vi khuẩn nitrat hóa là hóa tự dưỡng."}, {"g": "tv", "lesson": "Bài 1", "q": "Thứ tự đúng của 3 giai đoạn chuyển hóa năng lượng trong sinh giới là gì?", "opts": ["Phân giải → Tổng hợp → Huy động năng lượng.", "Tổng hợp → Phân giải → Huy động năng lượng.", "Huy động năng lượng → Tổng hợp → Phân giải.", "Tổng hợp → Huy động năng lượng → Phân giải."], "k": 1, "why": "Năng lượng được chuyển từ quang năng thành hóa năng (Tổng hợp) → tạo ATP (Phân giải) → sử dụng cho hoạt động sống (Huy động)."}, {"g": "tv", "lesson": "Bài 2", "q": "Rễ cây trên cạn hấp thụ nước từ đất luôn theo cơ chế nào sau đây?", "opts": ["Chủ động, tiêu tốn nhiều ATP.", "Thụ động (thẩm thấu) từ nơi có thế nước cao sang nơi có thế nước thấp.", "Nhập bào qua túi màng.", "Khuếch tán ngược chiều gradien nồng độ."], "k": 1, "why": "Nước luôn thẩm thấu thụ động từ đất (thế nước cao) vào tế bào lông hút (thế nước thấp)."}, {"g": "tv", "lesson": "Bài 2", "q": "Vai trò của đai Caspary ở lớp tế bào nội bì của rễ là gì?", "opts": ["Đẩy nhanh tốc độ dòng nước đi qua kẽ gian bào không cần kiểm soát.", "Chặn con đường gian bào, buộc nước và ion khoáng đi qua tế bào chất để kiểm soát chọn lọc.", "Dự trữ tinh bột cho rễ.", "Thực hiện quang hợp ở rễ."], "k": 1, "why": "Đai Caspary không thấm nước giúp kiểm soát lượng nước và loại ion khoáng đi vào mạch gỗ."}, {"g": "tv", "lesson": "Bài 2", "q": "Thành phần chủ yếu của dịch mạch rây vận chuyển từ lá xuống các cơ quan chứa là gì?", "opts": ["Nước và ion Ca2+.", "Saccarôzơ, axit amin, hoocmôn thực vật.", "Khí O2 và CO2.", "Tinh bột không tan và xenlulôzơ."], "k": 1, "why": "Mạch rây vận chuyển chất hữu cơ quang hợp (chủ yếu saccarôzơ) từ cơ quan nguồn đến cơ quan chứa."}, {"g": "tv", "lesson": "Bài 2", "q": "Vi khuẩn Rhizobium sống cộng sinh trong nốt sần rễ cây họ Đậu giúp chuyển hóa N2 khí quyển thành NH3 nhờ enzim nào?", "opts": ["Amilaza.", "Pepsin.", "Nitrogenaza.", "Rubisco."], "k": 2, "why": "Enzim nitrogenaza xúc tác quá trình cố định nitơ phân tử N2 thành NH3 trong điều kiện kị khí."}, {"g": "tv", "lesson": "Bài 3", "q": "Trong thí nghiệm chứng minh sự thoát hơi nước ở lá bằng giấy tẩm CoCl2 khan, hiện tượng nào chứng tỏ lá đang thoát hơi nước?", "opts": ["Giấy chuyển từ màu xanh da trời sang màu hồng.", "Giấy chuyển từ màu đỏ sang màu vàng.", "Giấy bốc khói trắng.", "Giấy chuyển từ màu hồng sang màu đen."], "k": 0, "why": "CoCl2 khan màu xanh da trời; khi hút hơi nước thoát ra từ lá sẽ chuyển sang màu hồng."}, {"g": "tv", "lesson": "Bài 3", "q": "Khi trồng rau bằng phương pháp thủy canh tĩnh, vì sao không được đổ dung dịch ngập kín 100% toàn bộ bộ rễ?", "opts": ["Để tiết kiệm phân bón.", "Để phần rễ phía trên tiếp xúc không khí lấy O2 cho hô hấp hiếu khí, tránh thối rễ.", "Để ánh sáng chiếu thẳng vào rễ giúp rễ quang hợp.", "Để giảm tốc độ hút nước của cây."], "k": 1, "why": "Rễ cần O2 để hô hấp tạo ATP phục vụ hút khoáng chủ động; thiếu O2 rễ sẽ lên men và bị thối."}, {"g": "tv", "lesson": "Bài 4", "q": "Trong quang hợp ở thực vật, sắc tố duy nhất trực tiếp chuyển hóa năng lượng ánh sáng thành năng lượng hóa học là gì?", "opts": ["Carôten.", "Xantôphyl.", "Diệp lục b.", "Diệp lục a ở trung tâm phản ứng."], "k": 3, "why": "Diệp lục b và carôtênôit chỉ hấp thụ và truyền năng lượng về diệp lục a ở trung tâm phản ứng."}, {"g": "tv", "lesson": "Bài 4", "q": "Sản phẩm của pha sáng quang hợp được chuyển sang cung cấp cho pha tối (chu trình Calvin) là những chất nào?", "opts": ["O2 và H2O.", "ATP và NADPH.", "CO2 và C6H12O6.", "ADP và NADP+."], "k": 1, "why": "Pha sáng tạo ra O2 (thải ra môi trường), ATP và NADPH (cung cấp năng lượng và lực khử cho pha tối)."}, {"g": "tv", "lesson": "Bài 4", "q": "Nhóm thực vật nào sau đây mở khí khổng vào ban đêm để cố định CO2 và đóng khí khổng vào ban ngày để chống mất nước?", "opts": ["Thực vật C3 (lúa, khoai).", "Thực vật C4 (ngô, mía).", "Thực vật CAM (dứa, xương rồng, thanh long).", "Tảo lục đơn bào."], "k": 2, "why": "Thực vật CAM thích nghi với môi trường khô hạn bằng cách phân tách thời gian cố định CO2 (đêm) và chu trình Calvin (ngày)."}, {"g": "tv", "lesson": "Bài 5", "q": "Trong thí nghiệm chứng minh sự tạo thành tinh bột ở lá (Bài 5), thuốc thử nào dùng để nhận biết tinh bột và cho màu gì?", "opts": ["Nước vôi trong → kết tủa trắng.", "Dung dịch Iôt (KI) → màu xanh tím.", "Cồn 90° → màu đỏ gạch.", "Giấy CoCl2 → màu hồng."], "k": 1, "why": "Iôt phản ứng đặc trưng với tinh bột tạo phức chất màu xanh tím."}, {"g": "tv", "lesson": "Bài 5", "q": "Vì sao khi chiết rút sắc tố từ lá xanh (Bài 5), ống nghiệm chứa cồn 90° có màu xanh đậm còn ống nước cất gần như không màu?", "opts": ["Vì sắc tố quang hợp tan tốt trong dung môi hữu cơ (cồn, axêtôn), không tan trong nước.", "Vì nước cất phá hủy hoàn toàn diệp lục thành tinh bột.", "Vì cồn 90° tự có màu xanh lục sẵn.", "Vì tế bào lá chỉ thấm nước khi đun sôi."], "k": 0, "why": "Diệp lục và carôtênôit là các hợp chất kị nước, chỉ hòa tan trong dung môi hữu cơ."}, {"g": "tv", "lesson": "Bài 6", "q": "Nơi diễn ra chu trình Krebs và chuỗi truyền electron hô hấp trong tế bào thực vật là bào quan nào?", "opts": ["Lục lạp.", "Ti thể.", "Ribôxôm.", "Không bào."], "k": 1, "why": "Đường phân xảy ra ở tế bào chất; chu trình Krebs (chất nền ti thể) và chuỗi truyền electron (màng trong ti thể) xảy ra ở ti thể."}, {"g": "tv", "lesson": "Bài 6", "q": "Hiệu quả năng lượng của hô hấp hiếu khí gấp khoảng bao nhiêu lần so với lên men (tính trên 1 phân tử glucôzơ)?", "opts": ["Gấp khoảng 2 lần.", "Gấp khoảng 5 lần.", "Gấp khoảng 15–16 lần (30–32 ATP so với 2 ATP).", "Bằng nhau."], "k": 2, "why": "Hô hấp hiếu khí tạo 30–32 ATP, còn lên men chỉ tạo 2 ATP trên mỗi phân tử glucôzơ."}, {"g": "tv", "lesson": "Bài 7", "q": "Trong thí nghiệm phát hiện hô hấp ở hạt nảy mầm (Bài 7), việc cắm nhiệt kế vào bình giữ nhiệt chứa hạt nảy mầm thấy nhiệt độ tăng lên chứng minh điều gì?", "opts": ["Hạt nảy mầm thực hiện quang hợp tỏa nhiệt.", "Quá trình hô hấp giải phóng một phần năng lượng dưới dạng nhiệt.", "Nhiệt độ phòng tăng làm hạt nảy mầm.", "Hạt luộc chín tỏa nhiệt nhiều hơn hạt sống."], "k": 1, "why": "Phân giải chất hữu cơ trong hô hấp giải phóng năng lượng dưới 2 dạng là ATP và nhiệt năng."}, {"g": "dv", "lesson": "Bài 8", "q": "Thủy tức (ngành Ruột khoang) tiêu hóa thức ăn theo hình thức nào?", "opts": ["Chỉ tiêu hóa nội bào.", "Chỉ tiêu hóa ngoại bào trong ống tiêu hóa.", "Tiêu hóa ngoại bào kết hợp tiêu hóa nội bào trong túi tiêu hóa.", "Hấp thụ trực tiếp qua da không cần tiêu hóa."], "k": 2, "why": "Động vật có túi tiêu hóa (ruột khoang, giun dẹp) tiêu hóa ngoại bào dở dang rồi thực bào tiêu hóa nội bào tiếp."}, {"g": "dv", "lesson": "Bài 8", "q": "Ở người, quá trình tiêu hóa hóa học tinh bột bắt đầu diễn ra tại cơ quan nào nhờ enzim amilaza?", "opts": ["Khoang miệng.", "Thực quản.", "Dạ dày.", "Ruột già."], "k": 0, "why": "Tuyến nước bọt tiết enzim amilaza thủy phân một phần tinh bột chín thành đường mantôzơ ngay tại khoang miệng."}, {"g": "dv", "lesson": "Bài 8", "q": "Vì sao ở thú ăn thực vật (trâu, bò, ngựa), chiều dài ruột non lại lớn hơn rất nhiều so với thú ăn thịt có cùng kích thước?", "opts": ["Vì thức ăn thực vật nghèo dinh dưỡng và khó tiêu hóa nên cần thời gian và diện tích hấp thụ lớn.", "Vì thú ăn thực vật không có dạ dày.", "Vì thức ăn thực vật chứa nhiều chất béo hơn thịt.", "Vì thú ăn thực vật không có enzim tiêu hóa."], "k": 0, "why": "Thức ăn thực vật có thành xenlulôzơ bền, hàm lượng dinh dưỡng thấp nên ruột dài giúp tiêu hóa và hấp thụ triệt để."}, {"g": "dv", "lesson": "Bài 9", "q": "Ở côn trùng (châu chấu, gián), hệ thống trao đổi khí với môi trường thực hiện qua cơ quan nào?", "opts": ["Mang.", "Phổi và túi khí.", "Hệ thống ống khí mở ra ngoài qua các lỗ thở.", "Da ẩm toàn thân."], "k": 2, "why": "Côn trùng trao đổi khí trực tiếp qua hệ thống lỗ thở và ống khí phân nhánh tới tận tế bào."}, {"g": "dv", "lesson": "Bài 9", "q": "Tại sao chim có hiệu quả trao đổi khí cao nhất trong các động vật có xương sống trên cạn?", "opts": ["Vì chim có thể hô hấp qua cả da và phổi.", "Vì phổi chim gồm các ống khí kết hợp hệ thống túi khí giúp không khí giàu O2 lưu thông một chiều qua phổi cả khi hít vào lẫn thở ra.", "Vì chim có tốc độ bay chậm nên ít tốn O2.", "Vì phổi chim chứa rất nhiều khí cặn."], "k": 1, "why": "Nhờ hệ thống túi khí trước và sau, dòng khí đi một chiều qua các ống khí trong phổi chim, không bị pha trộn khí cặn."}, {"g": "dv", "lesson": "Bài 9", "q": "Đặc điểm nào sau đây giúp cá xương lấy được tới 80% lượng O2 hòa tan trong nước khi đi qua mang?", "opts": ["Nước chảy qua mang cùng chiều với máu trong mao mạch mang.", "Nước chảy qua mang song song và ngược chiều với máu trong mao mạch mang.", "Cá xương ngậm không khí trên mặt nước rồi nén xuống mang.", "Mang cá có lớp sừng dày chống thấm nước."], "k": 1, "why": "Cơ chế dòng chảy ngược chiều duy trì chênh lệch phân áp O2 suốt chiều dài phiến mang."}, {"g": "dv", "lesson": "Bài 10", "q": "Sự khác biệt cơ bản giữa hệ tuần hoàn hở và hệ tuần hoàn kín là gì?", "opts": ["Hệ tuần hoàn hở không có tim.", "Hệ tuần hoàn hở không có hệ thống mao mạch nối giữa động mạch và tĩnh mạch, máu chảy vào khoang cơ thể trộn dịch mô.", "Hệ tuần hoàn kín chỉ có ở động vật không xương sống.", "Hệ tuần hoàn kín có áp lực máu thấp hơn tuần hoàn hở."], "k": 1, "why": "Trong tuần hoàn kín, máu lưu thông hoàn toàn trong mạch kín qua mạng lưới mao mạch."}, {"g": "dv", "lesson": "Bài 10", "q": "Thứ tự lan truyền xung điện đúng trong hệ dẫn truyền tim ở người là gì?", "opts": ["Nút nhĩ thất → Nút xoang nhĩ → Bó His → Mạng Purkinje.", "Nút xoang nhĩ → Nút nhĩ thất → Bó His → Mạng lưới Purkinje.", "Bó His → Nút xoang nhĩ → Nút nhĩ thất → Mạng Purkinje.", "Mạng Purkinje → Bó His → Nút nhĩ thất → Nút xoang nhĩ."], "k": 1, "why": "Nút xoang nhĩ phát xung đầu tiên → cơ tâm nhĩ → nút nhĩ thất → bó His → mạng Purkinje → cơ tâm thất."}, {"g": "dv", "lesson": "Bài 10", "q": "Trong hệ mạch ở người, tại sao vận tốc máu ở mao mạch lại chậm nhất nhưng huyết áp lại thấp nhất ở tĩnh mạch chủ?", "opts": ["Mao mạch có tổng tiết diện lớn nhất nên vận tốc chậm nhất; còn huyết áp giảm dần liên tục dọc hệ mạch do ma sát nên thấp nhất ở tĩnh mạch.", "Vì mao mạch có đường kính từng mạch lớn nhất.", "Vì tĩnh mạch không có máu chảy qua.", "Vì động mạch hút máu ngược về tim."], "k": 0, "why": "Vận tốc tỉ lệ nghịch tổng tiết diện (lớn nhất ở mao mạch); huyết áp giảm dần do ma sát từ ĐM → MM → TM."}, {"g": "dv", "lesson": "Bài 11", "q": "Trong thí nghiệm tìm hiểu tính tự động của tim ếch (Bài 11), sau khi cắt rời tim ếch đặt trong dung dịch sinh lí Ringer thì tim sẽ như thế nào?", "opts": ["Ngừng đập ngay lập tức.", "Vẫn tiếp tục co bóp nhịp nhàng một thời gian do tim có tính tự động.", "Chỉ co tâm thất, tâm nhĩ ngừng hoàn toàn.", "Đập nhanh gấp 10 lần bình thường."], "k": 1, "why": "Tim có hệ dẫn truyền tự phát xung nên vẫn tiếp tục đập một thời gian khi tách khỏi cơ thể và ngâm trong dung dịch sinh lí."}, {"g": "dv", "lesson": "Bài 12", "q": "Trong đáp ứng miễn dịch đặc hiệu, tế bào nào đóng vai trò trung tâm tiết cytôkin kích hoạt cả miễn dịch dịch thể và miễn dịch tế bào?", "opts": ["Tế bào T hỗ trợ (T-CD4).", "Hồng cầu.", "Tiểu cầu.", "Tế bào biểu mô da."], "k": 0, "why": "Tế bào T hỗ trợ sau khi nhận diện kháng nguyên từ tế bào trình diện sẽ tiết cytôkin kích hoạt tế bào B và tế bào T độc."}, {"g": "dv", "lesson": "Bài 12", "q": "Tiêm phòng vaccine giúp cơ thể phòng ngừa bệnh truyền nhiễm hiệu quả là nhờ cơ chế nào?", "opts": ["Vaccine tiêu diệt trực tiếp mọi vi khuẩn trong không khí.", "Kích thích hệ miễn dịch chủ động hình thành tế bào nhớ để tạo đáp ứng thứ phát cực nhanh, mạnh khi gặp mầm bệnh thật.", "Làm tăng tính axit của máu.", "Thay thế toàn bộ bạch cầu bằng kháng thể nhân tạo."], "k": 1, "why": "Vaccine kích hoạt đáp ứng nguyên phát an toàn và tạo tế bào B nhớ, T nhớ bảo vệ lâu dài."}, {"g": "dv", "lesson": "Bài 12", "q": "Hiện tượng cơ thể nổi mề đay, hắt hơi, khó thở sau khi ăn tôm cua hoặc hít phải phấn hoa là biểu hiện của rối loạn miễn dịch nào?", "opts": ["Bệnh tự miễn.", "Dị ứng (quá mẫn).", "Hội chứng suy giảm miễn dịch AIDS.", "Thiếu máu bẩm sinh."], "k": 1, "why": "Dị ứng là phản ứng quá mức của hệ miễn dịch trước dị nguyên vô hại, giải phóng nhiều histamin."}, {"g": "dv", "lesson": "Bài 13", "q": "Quá trình tạo nước tiểu ở mỗi đơn vị chức năng của thận (nephron) KHÔNG bao gồm giai đoạn nào sau đây?", "opts": ["Lọc máu ở cầu thận tạo nước tiểu đầu.", "Tái hấp thụ nước và các chất dinh dưỡng ở ống thận.", "Tiết thêm chất thải và ion dư thừa vào ống thận.", "Quang hợp tạo glucôzơ ở nang Bowman."], "k": 3, "why": "Nephron thực hiện lọc, tái hấp thụ, bài tiết tiếp và thải nước tiểu chính thức; không có quang hợp."}, {"g": "dv", "lesson": "Bài 13", "q": "Khi một người nhịn đói nhiều giờ làm nồng độ glucôzơ trong máu giảm xuống dưới mức bình thường, tuyến tụy sẽ tiết ra hoocmôn nào?", "opts": ["Insulin.", "Glucagôn.", "ADH.", "Tirôxin."], "k": 1, "why": "Glucagôn kích thích gan phân giải glicôgen dự trữ thành glucôzơ đưa vào máu làm tăng đường huyết về mức cân bằng."}];
+let TF = [{"g": "tv", "lesson": "Bài 2 & 3", "stem": "Một nhóm học sinh nghiên cứu quá trình trao đổi nước và khoáng ở cây trồng và đưa ra các nhận định sau:", "items": [["a) Sự hấp thụ ion khoáng theo cơ chế chủ động ở rễ đi ngược chiều nồng độ và cần tiêu tốn năng lượng ATP.", true, "Đúng – hút khoáng chủ động cần prôtêin mang và ATP từ hô hấp rễ."], ["b) Dòng mạch gỗ vận chuyển nước và ion khoáng chủ yếu nhờ động lực là lực hút do thoát hơi nước ở lá.", true, "Đúng – thoát hơi nước ở lá là động lực đầu trên chủ yếu kéo cột nước liên tục."], ["c) Cây họ Đậu không cần nguyên tố Nitơ vì lá của chúng có thể tự hấp thụ trực tiếp N2 từ không khí.", false, "Sai – lá cây không hấp thụ được N2; cây họ Đậu có Nitơ nhờ vi khuẩn Rhizobium ở nốt sần rễ cố định N2 thành NH4+."], ["d) Trong thí nghiệm cắm hoa trắng vào nước mực đỏ, màu mực đi lên cánh hoa chủ yếu theo dòng mạch rây.", false, "Sai – nước và mực hòa tan được vận chuyển theo dòng mạch gỗ (xylem)."]]}, {"g": "tv", "lesson": "Bài 4 & 5", "stem": "Xét các phát biểu về quang hợp ở thực vật và thí nghiệm thực hành quang hợp:", "items": [["a) Khí O2 giải phóng trong quang hợp có nguồn gốc từ quá trình quang phân li phân tử H2O ở pha sáng.", true, "Đúng – H2O bị quang phân li tại màng tilacôit giải phóng O2."], ["b) Thực vật C4 (ngô, mía) có năng suất sinh học cao hơn thực vật C3 (lúa, đậu) vì không có hô hấp sáng và có điểm bão hòa ánh sáng cao.", true, "Đúng – cơ chế cố định CO2 hai lần ở 2 loại tế bào giúp C4 tránh được hô hấp sáng."], ["c) Ở thực vật CAM, quá trình cố định CO2 và chu trình Calvin đều diễn ra vào ban đêm.", false, "Sai – thực vật CAM cố định CO2 vào ban đêm nhưng chu trình Calvin vẫn diễn ra vào ban ngày khi có ATP, NADPH từ pha sáng."], ["d) Trong thí nghiệm chứng minh tinh bột ở lá, cần đun cách thủy lá trong cồn 90° để tẩy sạch diệp lục trước khi nhỏ Iôt.", true, "Đúng – tẩy diệp lục giúp dễ quan sát màu xanh tím của phản ứng tinh bột với Iôt."]]}, {"g": "tv", "lesson": "Bài 6 & 7", "stem": "Khi tìm hiểu về hô hấp ở thực vật và bảo quản nông sản, xét các phát biểu sau:", "items": [["a) Giai đoạn đường phân xảy ra ở tế bào chất và không đòi hỏi sự có mặt của O2.", true, "Đúng – đường phân là giai đoạn chung cho cả hô hấp hiếu khí và lên men."], ["b) Để bảo quản rau cải tươi lâu trong gia đình, nên cho rau vào ngăn đông đá ở -18°C.", false, "Sai – đóng băng phá vỡ cấu trúc tế bào rau tươi; cần bảo quản mát ở khoảng 2–5°C."], ["c) Trong thí nghiệm hô hấp ở hạt nảy mầm, hiện tượng vẩn đục nước vôi trong chứng tỏ hạt đang hấp thụ khí CO2.", false, "Sai – nước vôi trong vẩn đục (tạo CaCO3) chứng tỏ hạt đang THẢI khí CO2."], ["d) Năng lượng giải phóng trong hô hấp một phần tích lũy trong ATP, một phần tỏa ra dạng nhiệt giúp duy trì nhiệt độ thuận lợi cho hoạt động enzim.", true, "Đúng – đó là hai dạng năng lượng chính của hô hấp tế bào."]]}, {"g": "dv", "lesson": "Bài 8 & 9", "stem": "Xét các đặc điểm về tiêu hóa và hô hấp ở các nhóm động vật:", "items": [["a) Ở người, ruột non là nơi vừa tiêu hóa hóa học triệt để nhất vừa hấp thụ chất dinh dưỡng chủ yếu.", true, "Đúng – ruột non có đầy đủ enzim và bề mặt hấp thụ cực lớn nhờ nếp gấp, lông ruột, vi nhung mao."], ["b) Dịch mật do gan tiết ra chứa enzim lipaza phân giải trực tiếp lipit thành axit béo và glixêrol.", false, "Sai – dịch mật không chứa enzim, chỉ chứa muối mật nhũ tương hóa lipit giúp lipaza (từ tụy/ruột) hoạt động tốt hơn."], ["c) Khi bắt cá lên cạn, cá chết ngạt vì các phiến mang bị dính lại làm giảm mạnh diện tích trao đổi khí và mang bị khô.", true, "Đúng – dù không khí giàu O2 hơn nước, mang cá không thích nghi trao đổi khí trên cạn."], ["d) Giun đất, côn trùng và chim đều sử dụng máu có hêmôglôbin để vận chuyển O2 từ cơ quan hô hấp đến tế bào.", false, "Sai – côn trùng hô hấp bằng hệ thống ống khí dẫn khí trực tiếp tới tế bào, không dùng máu vận chuyển O2."]]}, {"g": "dv", "lesson": "Bài 10 & 11", "stem": "Khi nghiên cứu hệ tuần hoàn ở động vật và thực hành đo nhịp tim – huyết áp ở người:", "items": [["a) Cá xương có hệ tuần hoàn kín và tuần hoàn đơn với tim 2 ngăn (1 tâm nhĩ, 1 tâm thất).", true, "Đúng – máu qua tim 1 lần trong mỗi vòng tuần hoàn."], ["b) Trong chu kì tim 0,8 giây ở người bình thường, tâm nhĩ co 0,1s, tâm thất co 0,3s và pha dãn chung kéo dài 0,4s.", true, "Đúng – thời gian nghỉ nhiều giúp tim làm việc suốt đời không mệt mỏi."], ["c) Ngay sau khi vận động mạnh (chạy nhanh), huyết áp tâm thu và nhịp tim giảm xuống để tiết kiệm năng lượng.", false, "Sai – vận động làm tăng nhu cầu O2 nên nhịp tim và huyết áp tâm thu tăng rõ rệt."], ["d) Trong hệ mạch, vận tốc máu nhanh nhất ở động mạch chủ và chậm nhất ở mao mạch.", true, "Đúng – do tổng tiết diện của mao mạch là lớn nhất."]]}, {"g": "dv", "lesson": "Bài 12 & 13", "stem": "Xét các nhận định sau về miễn dịch, bài tiết và cân bằng nội môi ở người:", "items": [["a) Miễn dịch dịch thể sử dụng kháng thể do tương bào (từ tế bào lymphô B) tiết ra để bất hoạt kháng nguyên ngoài tế bào.", true, "Đúng – miễn dịch dịch thể đặc biệt hiệu quả với vi khuẩn, độc tố và virus ngoài tế bào."], ["b) Virus HIV tấn công trực tiếp vào tế bào T hỗ trợ (T-CD4) gây suy giảm nghiêm trọng khả năng miễn dịch của cơ thể.", true, "Đúng – mất tế bào T hỗ trợ làm sụp đổ cả miễn dịch dịch thể và miễn dịch tế bào."], ["c) Sau bữa ăn giàu tinh bột, đường huyết tăng cao sẽ kích thích tuyến tụy tiết glucagôn để chuyển glicôgen thành glucôzơ.", false, "Sai – sau bữa ăn đường huyết tăng, tụy phải tiết INSULIN để chuyển glucôzơ thành glicôgen dự trữ."], ["d) Uống đủ nước, ăn giảm muối và không nhịn tiểu là những thói quen quan trọng giúp phòng tránh sỏi thận và suy thận.", true, "Đúng – giúp thận lọc nhẹ nhàng, tránh kết tinh muối khoáng thành sỏi."]]}];
+let currentFilter = "all";
+
+function filteredMC(){ return currentFilter === "all" ? MC : MC.filter(x => x.g === currentFilter); }
+function filteredTF(){ return currentFilter === "all" ? TF : TF.filter(x => x.g === currentFilter); }
+
+function render(){
+  const mcs = filteredMC(), tfs = filteredTF();
+  document.getElementById("mcCount").textContent = mcs.length;
+  document.getElementById("tfCount").textContent = tfs.length;
+  const mcList = document.getElementById("mcList");
+  mcList.innerHTML = "";
+  mcs.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "qcard";
+    div.id = "mc_" + i;
+    div.innerHTML = `
+      <div class="qmeta"><span class="badge">${q.lesson}</span><button class="mini-check" onclick="checkOneMC(${i})">Xem đáp án</button></div>
+      <div class="qtitle">Câu ${i + 1}. ${q.q}</div>
+      <div>${q.opts.map((o, j) => `<label class="option"><input type="radio" name="mc_${i}" value="${j}"><span><strong>${"ABCD"[j]}.</strong> ${o}</span></label>`).join("")}</div>
+      <div class="fb" id="mcfb_${i}"></div>`;
+    mcList.appendChild(div);
+  });
+
+  const tfList = document.getElementById("tfList");
+  tfList.innerHTML = "";
+  tfs.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "qcard";
+    div.id = "tf_" + i;
+    div.innerHTML = `
+      <div class="qmeta"><span class="badge">${q.lesson}</span><button class="mini-check" onclick="checkOneTF(${i})">Xem đáp án</button></div>
+      <div class="qtitle">Câu ${i + 1}. ${q.stem}</div>
+      <div>${q.items.map((it, j) => `
+        <div class="tfrow" id="tfrow_${i}_${j}">
+          <div>${it[0]}</div>
+          <div class="tfchoices">
+            <label><input type="radio" name="tf_${i}_${j}" value="true"> Đúng</label>
+            <label><input type="radio" name="tf_${i}_${j}" value="false"> Sai</label>
+          </div>
+        </div>`).join("")}</div>
+      <div class="fb" id="tffb_${i}"></div>`;
+    tfList.appendChild(div);
+  });
+  document.getElementById("summary").style.display = "none";
+}
+
+function checkOneMC(i){
+  const q = filteredMC()[i];
+  const chosen = document.querySelector(`input[name="mc_${i}"]:checked`);
+  document.querySelectorAll(`#mc_${i} .option`).forEach((el, j) => {
+    el.classList.remove("correct", "wrong");
+    if(j === q.k) el.classList.add("correct");
+    if(chosen && j === Number(chosen.value) && j !== q.k) el.classList.add("wrong");
+  });
+  const ok = !!chosen && Number(chosen.value) === q.k;
+  const fb = document.getElementById("mcfb_" + i);
+  fb.className = "fb show " + (ok ? "good" : "bad");
+  fb.textContent = (ok ? "✓ Chính xác! " : (chosen ? "✗ Chưa đúng. " : "Chưa chọn đáp án. ") + "Đáp án đúng: " + "ABCD"[q.k] + ". ") + q.why;
+  return ok;
+}
+
+function checkOneTF(i){
+  const q = filteredTF()[i];
+  let right = 0;
+  const lines = [];
+  q.items.forEach((it, j) => {
+    const chosen = document.querySelector(`input[name="tf_${i}_${j}"]:checked`);
+    const row = document.getElementById(`tfrow_${i}_${j}`);
+    row.classList.remove("correct", "wrong");
+    if(chosen && (chosen.value === "true") === it[1]){
+      right++;
+      row.classList.add("correct");
+    } else {
+      row.classList.add("wrong");
+    }
+    lines.push(`${"abcd"[j]}) ${it[1] ? "Đúng" : "Sai"} — ${it[2]}`);
+  });
+  const fb = document.getElementById("tffb_" + i);
+  fb.className = "fb show " + (right === 4 ? "good" : "bad");
+  fb.innerHTML = `<strong>Đúng ${right}/4 ý.</strong><br>${lines.join("<br>")}`;
+  return right;
+}
+
+function checkAll(){
+  const mcs = filteredMC(), tfs = filteredTF();
+  let mcOk = 0, tfOk = 0;
+  mcs.forEach((_, i) => { if(checkOneMC(i)) mcOk++; });
+  tfs.forEach((_, i) => { tfOk += checkOneTF(i); });
+  const totalTF = tfs.length * 4;
+  const s = document.getElementById("summary");
+  s.style.display = "block";
+  s.textContent = `Kết quả ôn tập: Phần Trắc nghiệm đúng ${mcOk}/${mcs.length} câu • Phần Đúng/Sai đúng ${tfOk}/${totalTF} ý. Hãy xem phần giải thích màu xanh/đỏ ở từng câu để củng cố kiến thức nhé!`;
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function setFilter(f, btn){
+  currentFilter = f;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+}
+
+function shuffleArr(a){
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+}
+
+function shuffleQuestions(){
+  shuffleArr(MC);
+  shuffleArr(TF);
+  render();
+}
+
+function resetAll(){ render(); }
+
+render();
+</script>
+</body>
+</html>

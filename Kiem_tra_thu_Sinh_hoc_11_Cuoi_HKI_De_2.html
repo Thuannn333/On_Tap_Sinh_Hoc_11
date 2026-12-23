@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiểm tra thử Sinh học 11 (Bài 1–13) – Đề số 2</title>
+<style>
+:root{--forest:#164a37;--green:#247a57;--teal:#0f766e;--mint:#e9f7f0;--line:#d5e6dc;--ink:#20342c;--muted:#5b7167;--bg:#f2f8f4;--good-bg:#e7f7ee;--good:#166534;--bad-bg:#fef2f2;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#0f5c5c,#1f8a85);color:#fff;padding:30px 18px;text-align:center}
+.top-bar{max-width:980px;margin:0 auto 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.back-btn{color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35)}
+header h1{margin:6px 0;font-size:clamp(22px,4vw,32px)}
+header p{margin:0;color:#e6f7ee}
+main{max-width:980px;margin:22px auto;padding:0 16px 50px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px;box-shadow:0 6px 20px rgba(22,74,55,0.06)}
+.intro{text-align:center;padding:32px 22px}
+.intro h2{color:var(--forest);margin-top:0}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0;text-align:left}
+.rule-card{background:#f7fbf8;border:1px solid var(--line);border-radius:12px;padding:14px}
+.rule-card strong{color:var(--forest);display:block;margin-bottom:4px}
+.strict-box{display:inline-flex;align-items:center;gap:8px;background:#fffbeb;border:1px solid #f5d08a;padding:10px 14px;border-radius:10px;margin:10px 0 18px;font-size:14px;cursor:pointer}
+.strict-box input{accent-color:var(--green)}
+button{border:0;border-radius:10px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer;transition:.15s}
+.primary{background:var(--green);color:#fff}
+.primary:hover{background:var(--forest)}
+.secondary{background:#e4f2ea;color:var(--forest)}
+.hidden{display:none!important}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:10;background:rgba(242,248,244,0.96);backdrop-filter:blur(6px);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
+.timer{font-size:21px;font-weight:800;color:var(--forest);background:#fff;border:2px solid var(--line);padding:7px 15px;border-radius:10px;font-variant-numeric:tabular-nums}
+.timer.warning{color:var(--bad);border-color:#f87171;background:#fef2f2}
+.progress{color:var(--muted);font-weight:700;font-size:14.5px}
+h2.section{color:var(--forest);font-size:20px;margin:22px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--mint)}
+.question{border:1px solid var(--line);border-radius:13px;padding:18px;margin:13px 0;background:#fff}
+.lesson{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--green);font-weight:700;margin-bottom:6px}
+.qhead{font-weight:700;margin-bottom:11px;color:var(--ink)}
+.option{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:8px;margin:5px 0;cursor:pointer;border:1px solid transparent}
+.option:hover{background:#eff8f3}
+.option input{margin-top:4px;accent-color:var(--green);flex:none}
+.tfrow{padding:11px 0;border-top:1px solid #ebf3ee}
+.tfrow:first-of-type{border-top:0}
+.tfchoices{display:flex;gap:18px;margin-top:6px}
+.tfchoices label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.tfchoices input{accent-color:var(--green)}
+.short-input{width:100%;max-width:280px;padding:10px 12px;border:1.5px solid #b5d6c3;border-radius:9px;font-size:16px;font-weight:700;color:var(--forest);outline:none}
+.short-input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(36,122,87,0.12)}
+.result{text-align:center}
+.score{font-size:44px;font-weight:800;color:var(--green);margin:10px 0}
+.score-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.score-box{background:#f7fbf8;border:1px solid var(--line);border-radius:12px;padding:14px}
+.score-box span{display:block;font-size:13px;color:var(--muted)}
+.score-box strong{font-size:20px;color:var(--forest)}
+.review-item{text-align:left;border:1px solid var(--line);border-radius:12px;padding:15px;margin:11px 0;background:#fcfefd}
+.review-item.ok{border-left:5px solid #16a34a;background:#f4fcf7}
+.review-item.no{border-left:5px solid #dc2626;background:#fff8f8}
+.rev-ans{font-size:14.5px;margin-top:6px}
+.rev-why{font-size:14px;color:var(--muted);margin-top:5px}
+.btn-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+@media (max-width:720px){.rules,.score-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <a class="back-btn" href="Trang_Chu_11.html">← Về trang chủ</a>
+    <a class="back-btn" href="Kiem_tra_thu_Sinh_hoc_11_Cuoi_HKI_De_1.html">← Quay lại Đề số 1</a>
+  </div>
+  <h1>KIỂM TRA THỬ CUỐI HỌC KÌ I – ĐỀ SỐ 2</h1>
+  <p>Môn Sinh học 11 (Bài 1 – Bài 13) • Thông hiểu & Vận dụng thực tiễn • Thời gian: 45 phút</p>
+</header>
+
+<main>
+  <section class="panel intro" id="startPanel">
+    <h2>Cấu trúc đề kiểm tra chuẩn GDPT 2018 (Bài 1 – Bài 13)</h2>
+    <p>Thời gian làm bài: <strong>45 phút</strong> • Tổng điểm: <strong>10,0 điểm</strong> • Tự động xáo trộn câu hỏi và phương án mỗi lần thi.</p>
+    <div class="rules">
+      <div class="rule-card"><strong>Phần I • Trắc nghiệm (4,0đ)</strong>16 câu nhiều lựa chọn (0,25 điểm / câu đúng).</div>
+      <div class="rule-card"><strong>Phần II • Đúng / Sai (4,0đ)</strong>4 câu (mỗi câu 4 ý). Thang lũy tiến: 1 ý = 0,1đ; 2 ý = 0,25đ; 3 ý = 0,5đ; 4 ý = 1,0đ.</div>
+      <div class="rule-card"><strong>Phần III • Trả lời ngắn (2,0đ)</strong>4 câu điền số / giá trị ngắn (0,5 điểm / câu đúng).</div>
+    </div>
+    <div>
+      <label class="strict-box">
+        <input type="checkbox" id="strictMode">
+        <span><strong>Chế độ phòng thi nghiêm túc</strong> (tự động nộp bài nếu chuyển tab / rời cửa sổ trình duyệt)</span>
+      </label>
+    </div>
+    <button class="primary" id="startBtn">Bắt đầu làm bài (45:00)</button>
+  </section>
+
+  <section id="quizPanel" class="hidden">
+    <div class="topbar">
+      <div class="timer" id="timer">45:00</div>
+      <div class="progress" id="progressText">Đã làm: 0 / 24 câu</div>
+      <button class="primary" id="submitBtn">Nộp bài &amp; Chấm điểm</button>
+    </div>
+
+    <div class="panel">
+      <h2 class="section">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (4,0 điểm)</h2>
+      <div id="mcContainer"></div>
+
+      <h2 class="section">PHẦN II. Câu trắc nghiệm Đúng / Sai (4,0 điểm)</h2>
+      <div id="tfContainer"></div>
+
+      <h2 class="section">PHẦN III. Câu trắc nghiệm Trả lời ngắn (2,0 điểm)</h2>
+      <p style="color:var(--muted);font-size:14.5px;margin-top:0">Nhập số nguyên hoặc số thập phân (dùng dấu phẩy hoặc dấu chấm đều được chấp nhận).</p>
+      <div id="saContainer"></div>
+
+      <div class="btn-row">
+        <button class="primary" onclick="confirmSubmit()">Nộp bài ngay</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel result hidden" id="resultPanel">
+    <h2 style="color:var(--forest);margin-top:0">KẾT QUẢ KIỂM TRA THỬ</h2>
+    <p id="resultMessage" style="color:var(--muted)"></p>
+    <div class="score" id="totalScore">0,00 / 10 điểm</div>
+    <div class="score-grid">
+      <div class="score-box"><span>Phần I (Trắc nghiệm)</span><strong id="mcScore">0/16</strong></div>
+      <div class="score-box"><span>Phần II (Đúng / Sai)</span><strong id="tfScore">0,00 / 4,0đ</strong></div>
+      <div class="score-box"><span>Phần III (Trả lời ngắn)</span><strong id="saScore">0/4</strong></div>
+    </div>
+    <div class="btn-row">
+      <button class="primary" id="newBtn">Làm lại (Xáo đề mới)</button>
+      <button class="secondary" id="exitBtn">Quay lại màn hình bắt đầu</button>
+    </div>
+    <h2 class="section" style="text-align:left;margin-top:28px">Chi tiết đáp án và lời giải</h2>
+    <div id="reviewContainer"></div>
+  </section>
+</main>
+
+<script>
+const BANK = {"mc": [{"lesson": "Bài 1", "q": "Hiện tượng nào sau đây thể hiện rõ mối quan hệ mật thiết giữa trao đổi chất ở cấp độ cơ thể và cấp độ tế bào ở động vật?", "opts": ["Phổi hít O2 đưa vào máu vận chuyển đến ti thể tế bào để hô hấp tạo ATP, đồng thời máu mang CO2 từ tế bào về phổi thải ra ngoài.", "Đá vôi tan dần trong nước mưa có tính axit.", "Nước bốc hơi từ mặt hồ khi trời nắng gắt.", "Thanh sắt bị gỉ sét trong không khí ẩm."], "k": 0, "why": "Hệ hô hấp và tuần hoàn (cấp cơ thể) đảm bảo cung cấp O2 cho tế bào và thải CO2 do tế bào sinh ra."}, {"lesson": "Bài 2", "q": "Khi thiếu nguyên tố khoáng nào sau đây, cây trồng thường bị còi cọc, lá già hóa vàng sớm từ chóp lá do không đủ nguyên liệu tổng hợp prôtêin và diệp lục?", "opts": ["Nitơ (N).", "Clo (Cl).", "Niken (Ni).", "Bo (B)."], "k": 0, "why": "Nitơ là nguyên tố đa lượng quan trọng hàng đầu cấu tạo axit amin, prôtêin, axit nuclêic và diệp lục."}, {"lesson": "Bài 2", "q": "Đặc điểm nào sau đây ĐÚNG với cấu tạo của dòng mạch rây ở thực vật?", "opts": ["Gồm các tế bào chết hóa gỗ dày, rỗng ruột.", "Gồm các tế bào sống là ống rây và tế bào kèm.", "Chỉ vận chuyển nước theo một chiều từ rễ lên lá.", "Động lực chính là áp suất rễ gây ứ giọt."], "k": 1, "why": "Mạch rây gồm tế bào sống (ống rây nối qua bản rây và tế bào kèm) vận chuyển chất hữu cơ từ cơ quan nguồn đến cơ quan chứa."}, {"lesson": "Bài 3", "q": "Trong kĩ thuật trồng cây bằng phương pháp khí canh, bộ rễ của cây được nuôi dưỡng bằng cách nào?", "opts": ["Ngâm ngập hoàn toàn trong đất bùn.", "Treo lơ lửng trong không khí tối và phun sương dung dịch dinh dưỡng định kì.", "Trồng trong cát khô không tưới nước.", "Ngập kín hoàn toàn trong nước cất không có khoáng."], "k": 1, "why": "Khí canh phun sương dung dịch khoáng trực tiếp vào bộ rễ lơ lửng, giúp rễ giàu O2 và tiết kiệm nước tối đa."}, {"lesson": "Bài 4", "q": "Tại cường độ ánh sáng nào thì cường độ quang hợp của cây vừa đúng bằng cường độ hô hấp (lượng CO2 hấp thụ bằng lượng CO2 thải ra)?", "opts": ["Điểm bão hòa ánh sáng.", "Điểm bù ánh sáng.", "Điểm bão hòa CO2.", "Nhiệt độ cực đại."], "k": 1, "why": "Điểm bù ánh sáng là mức cường độ ánh sáng mà tại đó tốc độ quang hợp cân bằng với tốc độ hô hấp."}, {"lesson": "Bài 4", "q": "Nhóm thực vật nào sau đây chỉ gồm các loài thực vật C4?", "opts": ["Ngô, mía, cao lương, rau dền.", "Lúa, khoai tây, đậu tương, sắn.", "Dứa, xương rồng, thanh long, thuốc bỏng.", "Bèo tấm, rong đuôi chó, rêu."], "k": 0, "why": "Ngô, mía, cao lương, rau dền là các đại diện điển hình của thực vật C4."}, {"lesson": "Bài 5", "q": "Trong thí nghiệm chứng minh lá quang hợp tạo tinh bột (Bài 5), vì sao phải đặt chậu cây trong bóng tối khoảng 2 ngày trước khi che băng giấy đen và đem ra nắng?", "opts": ["Để làm lá rụng hết diệp lục.", "Để tiêu thụ và vận chuyển hết lượng tinh bột có sẵn trong lá trước thí nghiệm.", "Để tăng lượng CO2 dự trữ trong lá.", "Để kích thích lá mở khí khổng ban đêm."], "k": 1, "why": "Loại bỏ tinh bột cũ giúp khẳng định lượng tinh bột bắt màu xanh tím với Iôt là mới tạo ra trong quá trình chiếu sáng."}, {"lesson": "Bài 6", "q": "Trong bảo quản hạt giống (thóc, ngô, đậu) lâu dài, biện pháp quan trọng hàng đầu là gì?", "opts": ["Phơi hoặc sấy khô hạt xuống độ ẩm khoảng 10–13% rồi bảo quản nơi khô thoáng.", "Cấp đông hạt ở -25°C.", "Ngâm hạt trong nước sạch để tránh mối mọt.", "Bơm khí O2 nguyên chất 100% vào kho."], "k": 0, "why": "Giảm hàm lượng nước làm giảm mạnh cường độ hô hấp nhưng vẫn giữ nguyên khả năng nảy mầm của hạt."}, {"lesson": "Bài 8", "q": "Vai trò chính của dịch mật do gan tiết ra trong quá trình tiêu hóa ở ruột non người là gì?", "opts": ["Thủy phân trực tiếp prôtêin thành axit amin.", "Nhũ tương hóa lipit thành các giọt nhỏ giúp tăng diện tích tiếp xúc cho enzim lipaza phân giải.", "Phân giải xenlulôzơ thành glucôzơ.", "Diệt vi khuẩn bằng axit mạnh HCl."], "k": 1, "why": "Dịch mật không chứa enzim tiêu hóa mà chứa muối mật nhũ tương hóa chất béo."}, {"lesson": "Bài 8", "q": "Loại vi khuẩn nào sau đây là tác nhân chính phổ biến gây bệnh viêm loét dạ dày – tá tràng ở người?", "opts": ["Rhizobium.", "Helicobacter pylori.", "Vi khuẩn lactic.", "Vi khuẩn lam."], "k": 1, "why": "Vi khuẩn Helicobacter pylori sống được trong lớp nhầy dạ dày và gây tổn thương viêm loét niêm mạc."}, {"lesson": "Bài 9", "q": "Trong khói thuốc lá, khí độc nào liên kết rất bền với hêmôglôbin (Hb) trong hồng cầu làm giảm mạnh khả năng vận chuyển O2 của máu?", "opts": ["Khí N2.", "Khí CO (cacbon mônôxit).", "Khí O2.", "Hơi nước."], "k": 1, "why": "CO có ái lực với Hb cao gấp >200 lần O2, tạo phức bền HbCO gây thiếu oxi mô."}, {"lesson": "Bài 10", "q": "Khi cơ thể gặp tình huống nguy hiểm hoặc vận động gắng sức, dây thần kinh giao cảm và hoocmôn adrênalin sẽ làm thay đổi hoạt động tim mạch như thế nào?", "opts": ["Giảm nhịp tim và hạ huyết áp.", "Tăng nhịp tim, tăng lực co tim và co mạch máu ngoại vi làm tăng huyết áp.", "Làm tim ngừng đập tạm thời.", "Chỉ làm giãn tĩnh mạch chủ."], "k": 1, "why": "Hệ giao cảm và adrênalin kích thích tăng cung lượng tim và huyết áp để đáp ứng nhanh nhu cầu năng lượng."}, {"lesson": "Bài 11", "q": "Trong thực hành bắt mạch đếm nhịp tim ở cổ tay (Bài 11), vị trí và cách đặt tay nào sau đây là đúng kĩ thuật?", "opts": ["Đặt đầu ngón tay cái ấn thật mạnh lên mu bàn tay.", "Đặt nhẹ đầu ngón trỏ và ngón giữa lên vùng động mạch quay phía gốc ngón cái ở mặt trong cổ tay.", "Đặt cả bàn tay lên khuỷu tay.", "Dùng ngón út ấn vào ngón chân cái."], "k": 1, "why": "Động mạch quay nằm nông ở mặt trong cổ tay phía ngón cái; dùng ngón trỏ và ngón giữa để tránh nhầm với mạch ở ngón cái."}, {"lesson": "Bài 12", "q": "Bệnh lí nào sau đây thuộc nhóm bệnh tự miễn (hệ miễn dịch tấn công nhầm tế bào của chính cơ thể)?", "opts": ["Cảm cúm thông thường.", "Đái tháo đường tuýp 1 và lupus ban đỏ hệ thống.", "Dị ứng phấn hoa.", "Ngộ độc thực phẩm do vi khuẩn."], "k": 1, "why": "Trong đái tháo đường tuýp 1, hệ miễn dịch phá hủy nhầm tế bào beta tụy sản xuất insulin."}, {"lesson": "Bài 12", "q": "Virus HIV gây ra hội chứng suy giảm miễn dịch mắc phải (AIDS) do tấn công và phá hủy chủ yếu loại tế bào nào?", "opts": ["Tế bào T hỗ trợ (T-CD4).", "Tế bào cơ tim.", "Hồng cầu trưởng thành.", "Tế bào tuyến nước bọt."], "k": 0, "why": "Mất tế bào T hỗ trợ khiến cả hai nhánh miễn dịch đặc hiệu bị tê liệt, cơ thể dễ mắc nhiễm trùng cơ hội."}, {"lesson": "Bài 13", "q": "Khi lao động nặng tạo nhiều CO2 làm pH máu có xu hướng giảm nhẹ (tăng tính axit), cơ quan nào phối hợp ngay với các hệ đệm máu để nhanh chóng thải bớt CO2 ra ngoài?", "opts": ["Phổi (tăng nhịp và độ sâu hô hấp).", "Dạ dày.", "Tuyến tụy.", "Ruột già."], "k": 0, "why": "Phổi tăng thông khí thải nhanh CO2 giúp giảm lượng H2CO3/H+ trong máu, đưa pH về 7,35–7,45."}], "tf": [{"lesson": "Bài 2 & 3", "stem": "Một học sinh trồng rau xà lách bằng phương pháp thủy canh và theo dõi quá trình trao đổi nước – khoáng. Xét các nhận định sau:", "items": [["a) Cần bọc kín thành bình thủy canh bằng giấy tối màu để ngăn rêu và tảo phát triển cạnh tranh dinh dưỡng với rễ.", true, "Ánh sáng + dung dịch khoáng dễ làm tảo bùng phát gây thiếu O2 và dinh dưỡng."], ["b) Nên sục khí định kì hoặc chừa khoảng không khí cho phần trên bộ rễ để rễ hô hấp hiếu khí tạo ATP hút khoáng chủ động.", true, "Rễ cần O2 để hô hấp tạo năng lượng cho hấp thụ khoáng chủ động."], ["c) Nếu pha nồng độ dung dịch dinh dưỡng đặc gấp 5 lần hướng dẫn thì rau sẽ hút khoáng nhanh gấp 5 lần và lớn rất nhanh.", false, "Sai – dung dịch quá ưu trương làm rễ bị mất nước (co nguyên sinh) khiến cây héo và chết."], ["d) Trong dung dịch thủy canh chỉ cần chứa các nguyên tố đa lượng (N, P, K, Ca, Mg, S) mà không cần vi lượng.", false, "Sai – cây vẫn cần đầy đủ nguyên tố vi lượng để hoạt hóa enzim."]]}, {"lesson": "Bài 4 & 6", "stem": "Xét mối quan hệ giữa quang hợp và hô hấp trong đời sống thực vật và ứng dụng nông nghiệp:", "items": [["a) Sản phẩm của quang hợp (chất hữu cơ và O2) là nguyên liệu trực tiếp cho quá trình hô hấp hiếu khí.", true, "Quang hợp và hô hấp gắn bó chặt chẽ, cung cấp nguyên liệu cho nhau."], ["b) Việc xới đất, phá váng sau mưa giúp rễ cây thoáng khí, tăng cường hô hấp hiếu khí và khả năng hút khoáng.", true, "Đất tơi xốp giàu O2 ngăn rễ chuyển sang lên men."], ["c) Để nâng cao năng suất cây trồng trong nhà kính, người ta nên tắt hết ánh sáng đỏ và chỉ chiếu ánh sáng xanh lục.", false, "Sai – diệp lục phản xạ ánh sáng xanh lục (hấp thụ kém nhất) và hấp thụ mạnh nhất ánh sáng đỏ – xanh tím."], ["d) Ban đêm không có ánh sáng nên cây xanh ngừng cả quang hợp lẫn hô hấp.", false, "Sai – ban đêm cây ngừng pha sáng quang hợp nhưng vẫn HÔ HẤP liên tục 24/24 giờ."]]}, {"lesson": "Bài 9, 10 & 11", "stem": "Một học sinh lớp 11 tiến hành đo nhịp tim và huyết áp của bản thân ở trạng thái nghỉ ngơi (72 nhịp/phút; 115/75 mmHg) và ngay sau khi chạy nhanh tại chỗ 2 phút (132 nhịp/phút; 138/78 mmHg). Xét các nhận định sau:", "items": [["a) Chỉ số nhịp tim và huyết áp lúc nghỉ của học sinh này nằm trong giới hạn sinh lí bình thường.", true, "Bình thường nhịp tim nghỉ 60–90 nhịp/phút và huyết áp ~110–120 / 70–80 mmHg."], ["b) Khi chạy nhanh, nhịp tim và huyết áp tâm thu tăng lên nhằm tăng lượng máu giàu O2 và glucôzơ cung cấp cho các cơ đang hoạt động.", true, "Đáp ứng sinh lí tự nhiên của hệ tuần hoàn khi vận động."], ["c) Nếu học sinh này thường xuyên tập thể dục đều đặn, sau 5 phút nghỉ ngơi nhịp tim sẽ hồi phục về mức ban đầu nhanh hơn so với người lười vận động.", true, "Tập thể dục rèn luyện cơ tim khỏe và cải thiện khả năng điều hòa tim mạch."], ["d) Trong lúc chạy nhanh, toàn bộ hệ mao mạch ở cơ xương đều đóng kín để đẩy máu lên da.", false, "Sai – mao mạch ở cơ xương giãn mở rộng để tăng tối đa lượng máu trao đổi khí và chất dinh dưỡng cho cơ."]]}, {"lesson": "Bài 12 & 13", "stem": "Xét các tình huống y học liên quan đến hệ miễn dịch và hệ bài tiết ở người:", "items": [["a) Trong đáp ứng miễn dịch đặc hiệu, kháng thể do tương bào tiết ra có tính đặc hiệu cao, chỉ gắn khớp với loại kháng nguyên tương ứng.", true, "Mỗi kháng thể nhận diện đặc hiệu một quyết định kháng nguyên nhất định."], ["b) Người bị sốc phản vệ do dị ứng thuốc là tình trạng nguy hiểm cần cấp cứu y tế ngay lập tức vì có thể gây co thắt phế quản và tụt huyết áp nặng.", true, "Lượng histamin giải phóng ồ ạt gây giãn mạch đột ngột và khó thở cấp."], ["c) Khi xét nghiệm nước tiểu thấy xuất hiện nhiều prôtêin huyết tương và hồng cầu, chứng tỏ màng lọc cầu thận của bệnh nhân đang hoạt động rất tốt.", false, "Sai – đây là dấu hiệu màng lọc cầu thận bị tổn thương (viêm cầu thận)."], ["d) Trong 3 hệ đệm duy trì pH máu ổn định ở người (bicacbonat, phôtphat, prôtêinat), hệ đệm prôtêinat có khả năng đệm mạnh nhất.", true, "Hệ đệm prôtêinat mạnh nhất do có nồng độ cao và chứa nhiều nhóm chức lưỡng tính."]]}], "sa": [{"lesson": "Bài 4", "q": "Theo phương trình tổng quát quang hợp (6 CO2 + 12 H2O → C6H12O6 + 6 O2 + 6 H2O), để tổng hợp được 2 phân tử glucôzơ (C6H12O6) thì cây cần sử dụng bao nhiêu phân tử CO2?", "accept": ["12"], "display": "12", "why": "Tổng hợp 1 phân tử C6H12O6 cần 6 CO2 → tổng hợp 2 phân tử cần 2 × 6 = 12 phân tử CO2."}, {"lesson": "Bài 8", "q": "Quá trình dinh dưỡng ở động vật (Bài 8) gồm mấy giai đoạn nối tiếp nhau (lấy thức ăn, tiêu hóa, hấp thụ, đồng hóa và sử dụng)?", "accept": ["4"], "display": "4", "why": "Quá trình dinh dưỡng ở động vật gồm 4 giai đoạn cơ bản."}, {"lesson": "Bài 10", "q": "Một người có nhịp tim lúc nghỉ là 60 nhịp/phút. Thời gian kéo dài của 1 chu kì tim ở người này là bao nhiêu giây?", "accept": ["1", "1.0", "1,0"], "display": "1", "why": "Thời gian 1 chu kì tim = 60 giây / 60 nhịp = 1 giây."}, {"lesson": "Bài 13", "q": "Ở người trưởng thành, trung bình mỗi ngày hai quả thận lọc tạo ra khoảng 170 lít nước tiểu đầu, nhưng sau quá trình tái hấp thụ chỉ thải ra khoảng 1,5 lít nước tiểu chính thức. Hỏi tỉ lệ nước được tái hấp thụ đạt khoảng bao nhiêu phần trăm (làm tròn đến số nguyên gần nhất)?", "accept": ["99"], "display": "99", "why": "Tỉ lệ tái hấp thụ ≈ (170 - 1,5) / 170 × 100% ≈ 99,1% → làm tròn là 99%."}]};
+
+const $ = id => document.getElementById(id);
+let current = null, clock = null, secondsLeft = 2700, submitted = false, examStarted = false, strictEnabled = false;
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startExam(){
+  strictEnabled = $("strictMode").checked;
+  submitted = false;
+  examStarted = true;
+  secondsLeft = 45 * 60;
+  current = {
+    mc: shuffle(BANK.mc).map((q, idx) => {
+      const opts = shuffle(q.opts.map((text, j) => ({ text, correct: j === q.k })));
+      return { ...q, id: "mc_" + idx, shuffledOpts: opts };
+    }),
+    tf: shuffle(BANK.tf).map((q, idx) => ({ ...q, id: "tf_" + idx })),
+    sa: shuffle(BANK.sa).map((q, idx) => ({ ...q, id: "sa_" + idx }))
+  };
+  renderExam();
+  $("startPanel").classList.add("hidden");
+  $("resultPanel").classList.add("hidden");
+  $("quizPanel").classList.remove("hidden");
+  updateTimer();
+  updateProgress();
+  clearInterval(clock);
+  clock = setInterval(() => {
+    secondsLeft--;
+    updateTimer();
+    if(secondsLeft <= 0){
+      clearInterval(clock);
+      submitExam("Đã hết thời gian làm bài 45 phút.");
+    }
+  }, 1000);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderExam(){
+  $("mcContainer").innerHTML = current.mc.map((q, i) => `
+    <div class="question">
+      <div class="lesson">${q.lesson}</div>
+      <div class="qhead">Câu ${i + 1}. ${q.q}</div>
+      ${q.shuffledOpts.map((o, j) => `
+        <label class="option">
+          <input type="radio" name="${q.id}" value="${j}" onchange="updateProgress()">
+          <span><strong>${"ABCD"[j]}.</strong> ${o.text}</span>
+        </label>`).join("")}
+    </div>`).join("");
+
+  $("tfContainer").innerHTML = current.tf.map((q, i) => `
+    <div class="question">
+      <div class="lesson">${q.lesson}</div>
+      <div class="qhead">Câu ${i + 1}. ${q.stem}</div>
+      ${q.items.map((it, j) => `
+        <div class="tfrow">
+          <div>${it[0]}</div>
+          <div class="tfchoices">
+            <label><input type="radio" name="${q.id}_${j}" value="true" onchange="updateProgress()"> Đúng</label>
+            <label><input type="radio" name="${q.id}_${j}" value="false" onchange="updateProgress()"> Sai</label>
+          </div>
+        </div>`).join("")}
+    </div>`).join("");
+
+  $("saContainer").innerHTML = current.sa.map((q, i) => `
+    <div class="question">
+      <div class="lesson">${q.lesson}</div>
+      <div class="qhead">Câu ${i + 1}. ${q.q}</div>
+      <input class="short-input" type="text" id="${q.id}" placeholder="Nhập đáp án..." oninput="updateProgress()">
+    </div>`).join("");
+}
+
+function updateTimer(){
+  const mm = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+  const ss = String(secondsLeft % 60).padStart(2, "0");
+  $("timer").textContent = `${mm}:${ss}`;
+  $("timer").classList.toggle("warning", secondsLeft <= 300);
+}
+
+function updateProgress(){
+  if(!current) return;
+  let done = 0;
+  current.mc.forEach(q => { if(document.querySelector(`input[name="${q.id}"]:checked`)) done++; });
+  current.tf.forEach(q => {
+    let ok = true;
+    for(let j = 0; j < 4; j++) if(!document.querySelector(`input[name="${q.id}_${j}"]:checked`)) ok = false;
+    if(ok) done++;
+  });
+  current.sa.forEach(q => { if(($(q.id)?.value || "").trim() !== "") done++; });
+  $("progressText").textContent = `Đã làm: ${done} / 24 câu`;
+}
+
+function confirmSubmit(){
+  if(confirm("Bạn chắc chắn muốn nộp bài để chấm điểm ngay?")) submitExam("Thí sinh đã chủ động nộp bài.");
+}
+
+function normNum(s){
+  return String(s || "").trim().toLowerCase().replace(",", ".").replace(/\s+/g, "");
+}
+
+function submitExam(reason = "Bài làm đã được nộp."){
+  if(submitted || !current) return;
+  submitted = true;
+  examStarted = false;
+  clearInterval(clock);
+
+  let mcCorrect = 0, tfPoints = 0, tfItemsCorrect = 0, saCorrect = 0;
+  const reviews = [];
+
+  current.mc.forEach((q, i) => {
+    const chosen = document.querySelector(`input[name="${q.id}"]:checked`);
+    const idx = chosen ? Number(chosen.value) : -1;
+    const rightIdx = q.shuffledOpts.findIndex(o => o.correct);
+    const ok = idx === rightIdx;
+    if(ok) mcCorrect++;
+    reviews.push(`
+      <div class="review-item ${ok ? "ok" : "no"}">
+        <div><strong>Phần I – Câu ${i + 1} (${q.lesson}):</strong> ${q.q}</div>
+        <div class="rev-ans">Bạn chọn: <strong>${idx >= 0 ? "ABCD"[idx] + ". " + q.shuffledOpts[idx].text : "Chưa trả lời"}</strong> • Đáp án đúng: <strong>${"ABCD"[rightIdx]}. ${q.shuffledOpts[rightIdx].text}</strong></div>
+        <div class="rev-why">💡 ${q.why}</div>
+      </div>`);
+  });
+
+  const tfTable = [0, 0.1, 0.25, 0.5, 1.0];
+  current.tf.forEach((q, i) => {
+    let cnt = 0;
+    const lines = [];
+    q.items.forEach((it, j) => {
+      const chosen = document.querySelector(`input[name="${q.id}_${j}"]:checked`);
+      const val = chosen ? (chosen.value === "true") : null;
+      const ok = val === it[1];
+      if(ok){ cnt++; tfItemsCorrect++; }
+      lines.push(`${ok ? "✓" : "✗"} ${it[0]} → <strong>Đáp án: ${it[1] ? "Đúng" : "Sai"}</strong> (${it[2]})`);
+    });
+    const pts = tfTable[cnt];
+    tfPoints += pts;
+    reviews.push(`
+      <div class="review-item ${cnt === 4 ? "ok" : "no"}">
+        <div><strong>Phần II – Câu ${i + 1} (${q.lesson}) — Đúng ${cnt}/4 ý (+${pts.toFixed(2).replace(".", ",")}đ):</strong> ${q.stem}</div>
+        <div class="rev-ans">${lines.join("<br>")}</div>
+      </div>`);
+  });
+
+  current.sa.forEach((q, i) => {
+    const raw = ($(q.id)?.value || "").trim();
+    const userVal = normNum(raw);
+    const accepted = q.accept.map(normNum);
+    const ok = accepted.includes(userVal);
+    if(ok) saCorrect++;
+    reviews.push(`
+      <div class="review-item ${ok ? "ok" : "no"}">
+        <div><strong>Phần III – Câu ${i + 1} (${q.lesson}):</strong> ${q.q}</div>
+        <div class="rev-ans">Bạn nhập: <strong>${raw || "Chưa trả lời"}</strong> • Đáp án đúng: <strong>${q.display}</strong></div>
+        <div class="rev-why">💡 ${q.why}</div>
+      </div>`);
+  });
+
+  const total = mcCorrect * 0.25 + tfPoints + saCorrect * 0.5;
+  $("quizPanel").classList.add("hidden");
+  $("resultPanel").classList.remove("hidden");
+  $("resultMessage").textContent = reason + " Dưới đây là điểm số và lời giải chi tiết từng câu.";
+  $("totalScore").textContent = `${total.toFixed(2).replace(".", ",")} / 10 điểm`;
+  $("mcScore").textContent = `${mcCorrect}/16 (${(mcCorrect * 0.25).toFixed(2).replace(".", ",")}đ)`;
+  $("tfScore").textContent = `${tfItemsCorrect}/16 ý (${tfPoints.toFixed(2).replace(".", ",")}đ)`;
+  $("saScore").textContent = `${saCorrect}/4 (${(saCorrect * 0.5).toFixed(2).replace(".", ",")}đ)`;
+  $("reviewContainer").innerHTML = reviews.join("");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+$("startBtn").addEventListener("click", startExam);
+$("submitBtn").addEventListener("click", confirmSubmit);
+$("newBtn").addEventListener("click", startExam);
+$("exitBtn").addEventListener("click", () => {
+  clearInterval(clock);
+  examStarted = false;
+  $("resultPanel").classList.add("hidden");
+  $("quizPanel").classList.add("hidden");
+  $("startPanel").classList.remove("hidden");
+});
+
+document.addEventListener("visibilitychange", () => {
+  if(examStarted && strictEnabled && document.visibilityState === "hidden"){
+    submitExam("Chế độ phòng thi: phát hiện chuyển tab hoặc thu nhỏ trình duyệt.");
+  }
+});
+</script>
+</body>
+</html>

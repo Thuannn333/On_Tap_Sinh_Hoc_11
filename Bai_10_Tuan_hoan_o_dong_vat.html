@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 10. Tuần hoàn ở động vật | Sinh học 11 KNTT</title>
+<style>
+:root{
+  --forest:#164a37;--green:#247a57;--teal:#0f766e;--mint:#e9f7f0;--ink:#20342c;--muted:#5b7167;
+  --line:#d5e6dc;--paper:#ffffff;--bg:#f2f8f4;--gold:#fff2c2;--good-bg:#e7f7ee;--good:#166534;
+  --bad-bg:#fef2f2;--bad:#b91c1c;--shadow:0 8px 24px rgba(22,74,55,0.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#18523c,#369069);color:#fff;padding:38px 18px 34px;text-align:center}
+header .top-bar{max-width:1100px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header .back-btn{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);transition:.18s}
+header .back-btn:hover{background:rgba(255,255,255,0.28)}
+header .tag{display:inline-block;border:1px solid rgba(255,255,255,0.5);border-radius:30px;padding:4px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+header h1{max-width:960px;margin:14px auto 8px;font-size:clamp(25px,4vw,38px);line-height:1.22}
+header p{margin:0 auto;max-width:820px;color:#e6f7ee}
+.wrap{max-width:1100px;margin:22px auto;padding:0 18px 54px}
+nav{position:sticky;top:8px;z-index:10;background:rgba(255,255,255,0.94);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;box-shadow:var(--shadow)}
+nav a{color:var(--forest);text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 11px;border-radius:8px;transition:.15s}
+nav a:hover{background:var(--mint)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0;box-shadow:var(--shadow);scroll-margin-top:86px}
+h2.section{display:flex;align-items:center;gap:12px;color:var(--forest);font-size:22px;margin:0 0 16px}
+.num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:11px;background:var(--mint);color:var(--green);font-weight:800;font-size:17px}
+h3{color:#1d6347;margin:18px 0 8px;font-size:18px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+.key{background:var(--gold);padding:1px 6px;border-radius:5px;font-weight:700;color:#734c00}
+.note{border-left:4px solid var(--green);background:#eef9f3;padding:12px 15px;border-radius:8px;margin:14px 0}
+.warn{border-left:4px solid #d97706;background:#fffbeb;padding:12px 15px;border-radius:8px;margin:14px 0}
+.formula{background:#f4fbf7;border:1px dashed #7ebc9e;border-radius:10px;padding:12px 16px;text-align:center;font-weight:700;color:var(--forest);margin:12px 0;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fafdfb}
+.card h3{margin:0 0 6px;font-size:16.5px}
+.pill{display:inline-block;background:var(--mint);color:var(--forest);padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--mint);color:var(--forest);font-weight:700}
+tr:nth-child(even) td{background:#fbfefd}
+.table-wrap{overflow-x:auto}
+.qbox{border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0;background:#fcfefd}
+.qtitle{font-weight:700;margin-bottom:10px;color:var(--forest)}
+.option{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:8px;margin:5px 0;cursor:pointer;border:1px solid transparent;transition:.15s}
+.option:hover{background:#eff8f3}
+.option input{margin-top:4px;accent-color:var(--green);flex:none}
+.option.correct{background:var(--good-bg);border-color:#86efac;color:var(--good);font-weight:600}
+.option.wrong{background:var(--bad-bg);border-color:#fca5a5;color:var(--bad)}
+.tfrow{padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}
+.tfrow.correct{background:var(--good-bg);border-color:#86efac}
+.tfrow.wrong{background:var(--bad-bg);border-color:#fca5a5}
+.tfcontrols{display:flex;gap:18px;margin-top:7px}
+.tfcontrols label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.tfcontrols input{accent-color:var(--green)}
+.feedback{display:none;margin-top:9px;padding:9px 12px;border-radius:8px;font-size:14.5px}
+.feedback.show{display:block}
+.feedback.good{background:var(--good-bg);color:var(--good)}
+.feedback.bad{background:var(--bad-bg);color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:9px;padding:10px 18px;font-weight:700;font-size:14.5px;cursor:pointer;transition:.15s}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--forest)}
+.btn-secondary{background:#e4f2ea;color:var(--forest)}
+.btn-secondary:hover{background:#d2e9dc}
+#score{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--mint);border:1px solid #9fd4b8;color:var(--forest);font-weight:700;font-size:16px}
+.lesson-footer-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.nav-pill{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--forest);text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 3px 10px rgba(22,74,55,0.06)}
+.nav-pill:hover{background:var(--mint);border-color:#8cc4a6}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:28px}
+@media (max-width:780px){
+  .grid,.grid-3{grid-template-columns:1fr}
+  .panel{padding:18px}
+  h2.section{font-size:19.5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <a class="back-btn" href="Trang_Chu_11.html">← Về trang chủ</a>
+    <span class="tag">Chương 1 • Bài 10 • Sinh học 11 KNTT</span>
+  </div>
+  <h1>Bài 10. Tuần hoàn ở động vật</h1>
+  <p>Hệ tuần hoàn hở – kín, đơn – kép, tính tự động và chu kì hoạt động của tim, biến đổi huyết áp – vận tốc máu trong hệ mạch và bảo vệ tim mạch.</p>
+</header>
+
+<div class="wrap">
+  <nav>
+    <a href="#cac-dang">1. Hở – Kín & Đơn – Kép</a>
+    <a href="#hoat-dong-tim">2. Hoạt động của tim</a>
+    <a href="#he-mach">3. Huyết áp & Vận tốc máu</a>
+    <a href="#luyen-tap">Luyện tập nhanh</a>
+  </nav>
+
+  <section class="panel" id="cac-dang">
+    <h2 class="section"><span class="num">1</span> Các dạng hệ tuần hoàn ở động vật</h2>
+    
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tiêu chí</th>
+                <th>Hệ tuần hoàn hở</th>
+                <th>Hệ tuần hoàn kín</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Đại diện</strong></td>
+                <td>Đa số thân mềm (trai, ốc), chân khớp (tôm, côn trùng).</td>
+                <td>Giun đốt, mực ống, bạch tuộc và toàn bộ <strong>Động vật có xương sống</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Đường đi của máu</strong></td>
+                <td>Tim → Động mạch → <strong>Khoang cơ thể</strong> (trộn lẫn với dịch mô tạo hỗn hợp máu–dịch mô) → Tĩnh mạch → Tim. <em>Không có mao mạch</em>.</td>
+                <td>Tim → Động mạch → <strong>Mao mạch</strong> (trao đổi chất qua thành mao mạch) → Tĩnh mạch → Tim. <em>Máu chảy liên tục trong mạch kín</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>Áp lực &amp; Vận tốc</strong></td>
+                <td>Áp lực thấp, máu chảy chậm.</td>
+                <td>Áp lực cao hoặc trung bình, máu chảy nhanh, điều hòa phân phối máu linh hoạt.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Phân biệt Hệ tuần hoàn đơn và Hệ tuần hoàn kép (trong nhóm Tuần hoàn kín)</h3>
+        <div class="grid">
+          <div class="card">
+            <span class="pill">Hệ tuần hoàn đơn</span>
+            <h3>Lớp Cá (Tim 2 ngăn)</h3>
+            <ul>
+              <li>Tim có <strong>2 ngăn</strong> (1 tâm nhĩ, 1 tâm thất), chỉ có <strong>1 vòng tuần hoàn</strong>.</li>
+              <li>Tim bơm máu nghèo O<sub>2</sub> lên mang trao đổi khí thành máu giàu O<sub>2</sub>, rồi chảy thẳng đi nuôi cơ thể → áp lực máu sau khi qua mao mạch mang bị giảm (trung bình).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill">Hệ tuần hoàn kép</span>
+            <h3>Lưỡng cư, Bò sát, Chim, Thú</h3>
+            <ul>
+              <li>Gồm <strong>2 vòng tuần hoàn</strong>: vòng tuần hoàn phổi (nhỏ) và vòng tuần hoàn cơ thể (lớn).</li>
+              <li><strong>Lưỡng cư:</strong> tim 3 ngăn (máu pha); <strong>Bò sát:</strong> tim 3 ngăn có vách hụt (cá sấu 4 ngăn); <strong>Chim &amp; Thú:</strong> tim <strong>4 ngăn hoàn chỉnh</strong> (2 nhĩ, 2 thất) → không pha trộn máu giàu O<sub>2</sub> và nghèo O<sub>2</sub>, máu bơm đi nuôi cơ thể với áp lực cao!</li>
+            </ul>
+          </div>
+        </div>
+        
+  </section>
+
+  <section class="panel" id="hoat-dong-tim">
+    <h2 class="section"><span class="num">2</span> Tính tự động của tim và Chu kì hoạt động của tim</h2>
+    
+        <div class="grid">
+          <div class="card">
+            <span class="pill">Hệ dẫn truyền tim</span>
+            <h3>Vì sao tim tự đập nhịp nhàng?</h3>
+            <p>Khả năng tự co dãn theo chu kì của tim gọi là <span class="key">tính tự động của tim</span>, do <strong>hệ dẫn truyền tim</strong> thực hiện theo trình tự:</p>
+            <p><strong>Nút xoang nhĩ</strong> (tự phát xung điện) → Lan khắp cơ tâm nhĩ (tâm nhĩ co) → <strong>Nút nhĩ thất</strong> → <strong>Bó His</strong> → <strong>Mạng lưới Purkinje</strong> → Lan khắp cơ tâm thất (tâm thất co).</p>
+          </div>
+          <div class="card">
+            <span class="pill">Chu kì tim ở người (~0,8 giây)</span>
+            <h3>75 nhịp / phút</h3>
+            <ul>
+              <li><strong>Pha co tâm nhĩ:</strong> 0,1 giây (đẩy máu xuống tâm thất).</li>
+              <li><strong>Pha co tâm thất:</strong> 0,3 giây (đẩy máu vào động mạch chủ &amp; ĐM phổi).</li>
+              <li><strong>Pha dãn chung:</strong> 0,4 giây (máu từ tĩnh mạch đổ đầy tim).</li>
+            </ul>
+            <div class="note">Nhờ thời gian nghỉ nhiều (tâm nhĩ nghỉ 0,7s; tâm thất nghỉ 0,5s trong mỗi chu kì 0,8s), cơ tim kịp hồi phục nên tim hoạt động suốt đời không mệt mỏi.</div>
+          </div>
+        </div>
+        
+  </section>
+
+  <section class="panel" id="he-mach">
+    <h2 class="section"><span class="num">3</span> Hoạt động của hệ mạch: Huyết áp và Vận tốc máu</h2>
+    
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Đại lượng</th>
+                <th>Quy luật biến đổi trong hệ mạch</th>
+                <th>Ý nghĩa sinh học</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Huyết áp</strong> (áp lực máu tác dụng lên thành mạch)</td>
+                <td><strong>Giảm dần liên tục</strong> từ Động mạch lớn → Tiểu động mạch → Mao mạch → Tĩnh mạch (nhỏ nhất ở tĩnh mạch chủ sát tim).<br>Người bình thường: <strong>~110–120 / 70–80 mmHg</strong> (Huyết áp tâm thu / tâm trương).</td>
+                <td>Sự chênh lệch huyết áp tạo lực đẩy máu chảy một chiều; giảm ma sát dần dọc hệ mạch. Huyết áp tăng cao (&ge; 140/90 mmHg) dễ gây tai biến mạch máu não, suy tim.</td>
+              </tr>
+              <tr>
+                <td><strong>Vận tốc máu</strong></td>
+                <td>Nhanh nhất ở Động mạch chủ → <strong>Chậm nhất ở Mao mạch</strong> (do tổng tiết diện của hàng tỉ mao mạch là lớn nhất) → Tăng dần trở lại ở Tĩnh mạch.</td>
+                <td>Vận tốc máu ở mao mạch rất chậm (~0,5 mm/s) cùng thành mao mạch mỏng 1 lớp tế bào giúp <strong>đủ thời gian trao đổi chất và khí tối đa</strong> với tế bào mô.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note"><strong>Điều hòa hoạt động tim mạch:</strong> Thực hiện theo cơ chế thần kinh (dây <strong>giao cảm</strong> làm tăng nhịp/lực co tim, co mạch; dây <strong>đối giao cảm</strong> làm giảm nhịp tim, dãn mạch) kết hợp thể dịch (hoocmôn <strong>adrenalin</strong> tăng nhịp tim và huyết áp).</div>
+        
+  </section>
+
+  <section class="panel" id="luyen-tap">
+    <h2 class="section"><span class="num">✓</span> Luyện tập củng cố cuối bài</h2>
+    <p>Hoàn thành <strong>5 câu trắc nghiệm nhiều lựa chọn</strong> và <strong>1 câu Đúng/Sai (4 ý)</strong> dưới đây rồi bấm <em>Kiểm tra kết quả</em> để tự đánh giá.</p>
+    <h3>Phần I. Trắc nghiệm nhiều lựa chọn</h3>
+    <div id="mcq"></div>
+    <h3>Phần II. Trắc nghiệm Đúng / Sai</h3>
+    <p><strong>Câu 6.</strong> Xét các nhận định sau về hệ tuần hoàn ở động vật:</p>
+    <div id="tf"></div>
+    <div class="feedback" id="tfFeedback"></div>
+    <div class="actions">
+      <button class="btn-primary" onclick="checkAll()">Kiểm tra kết quả</button>
+      <button class="btn-secondary" onclick="resetAll()">Làm lại</button>
+    </div>
+    <div id="score"></div>
+  </section>
+
+  <div class="lesson-footer-nav">
+    <a class="nav-pill" href="Bai_9_Ho_hap_o_dong_vat.html">← Bài 9. Hô hấp ở động vật</a>
+    <a class="nav-pill" href="Trang_Chu_11.html">⌂ Trang chủ</a>
+    <a class="nav-pill" href="Bai_11_Thuc_hanh_he_tuan_hoan.html">Bài 11. TH Hệ tuần hoàn →</a>
+  </div>
+
+  <footer>Ôn tập kiến thức Sinh học 11 (Bài 1 – Bài 13) – Bộ sách Kết nối tri thức với cuộc sống</footer>
+</div>
+
+<script>
+const questions = [{"q": "Nhóm động vật nào sau đây có hệ tuần hoàn kín và tuần hoàn kép với tim 4 ngăn hoàn chỉnh, không có sự pha trộn máu?", "a": ["Cá xương và lưỡng cư.", "Thân mềm và chân khớp.", "Chim và thú.", "Bò sát và giun đốt."], "k": 2, "why": "Chim và thú có tim 4 ngăn hoàn chỉnh (2 tâm nhĩ, 2 tâm thất) chia tách hoàn toàn máu giàu O2 và máu nghèo O2."}, {"q": "Trong hệ dẫn truyền tim, bộ phận nào có vai trò chủ nhịp (tự động phát xung điện khởi đầu mỗi chu kì tim)?", "a": ["Nút nhĩ thất.", "Nút xoang nhĩ.", "Bó His.", "Mạng lưới Purkinje."], "k": 1, "why": "Nút xoang nhĩ nằm ở thành tâm nhĩ phải có khả năng tự động phát xung điện theo nhịp, giữ vai trò chủ nhịp của tim."}, {"q": "Ở người trưởng thành bình thường (nhịp tim 75 lần/phút, chu kì tim 0,8 giây), thời gian tâm thất được nghỉ trong mỗi chu kì là bao nhiêu?", "a": ["0,1 giây.", "0,3 giây.", "0,4 giây.", "0,5 giây."], "k": 3, "why": "Tâm thất chỉ co trong 0,3 giây nên thời gian nghỉ (dãn) của tâm thất là 0,8 - 0,3 = 0,5 giây."}, {"q": "Trong hệ mạch ở người, vận tốc máu chảy chậm nhất ở đoạn mạch nào và vì sao?", "a": ["Ở động mạch chủ vì áp lực máu nhỏ nhất.", "Ở tĩnh mạch chủ vì có van tĩnh mạch cản trở.", "Ở mao mạch vì tổng tiết diện của hệ mao mạch là lớn nhất.", "Ở tiểu động mạch vì thành mạch dày nhất."], "k": 2, "why": "Vận tốc máu tỉ lệ nghịch với tổng tiết diện mạch; tổng tiết diện của hệ mao mạch lớn nhất nên máu chảy chậm nhất để kịp trao đổi chất."}, {"q": "Quy luật biến đổi huyết áp dọc theo hệ mạch từ động mạch qua mao mạch đến tĩnh mạch là gì?", "a": ["Tăng dần đều từ động mạch đến tĩnh mạch.", "Giảm dần từ động mạch → mao mạch → tĩnh mạch.", "Cao nhất ở mao mạch rồi giảm ở cả hai đầu.", "Không đổi trong toàn bộ hệ mạch."], "k": 1, "why": "Do ma sát giữa máu với thành mạch và ma sát nội tại của máu, huyết áp giảm dần liên tục từ động mạch đến mao mạch và thấp nhất ở tĩnh mạch."}];
+const tfItems = [["a) Ở động vật có hệ tuần hoàn hở (như châu chấu, ốc sên), máu chảy trực tiếp vào khoang cơ thể trộn lẫn với dịch mô và không có hệ thống mao mạch.", true, "Đúng – đây là đặc trưng phân biệt tuần hoàn hở với tuần hoàn kín."], ["b) Nhịp tim của các loài thú thường tỉ lệ nghịch với kích thước cơ thể (ví dụ chuột có nhịp tim rất nhanh còn voi có nhịp tim rất chậm).", true, "Đúng – động vật nhỏ có tỉ lệ S/V lớn, mất nhiệt nhanh nên tốc độ chuyển hóa cao, tim đập nhanh hơn."], ["c) Khi dây thần kinh đối giao cảm bị kích thích, nhịp tim và lực co tim sẽ tăng lên rất mạnh.", false, "Sai – dây đối giao cảm làm giảm nhịp và lực co tim; dây giao cảm mới làm tăng nhịp tim."], ["d) Ăn quá mặn, lười vận động và tiêu thụ nhiều mỡ bão hòa làm tăng nguy cơ xơ vữa động mạch và tăng huyết áp.", true, "Đúng – chế độ ăn giàu muối và chất béo xấu là nguyên nhân hàng đầu gây bệnh tim mạch."]];
+
+const mcq = document.getElementById("mcq");
+questions.forEach((q, i) => {
+  const box = document.createElement("div");
+  box.className = "qbox";
+  box.id = "q" + i;
+  box.innerHTML = `<div class="qtitle">Câu ${i + 1}. ${q.q}</div><div>${q.a.map((opt, j) => `<label class="option"><input type="radio" name="q${i}" value="${j}"><span><strong>${"ABCD"[j]}.</strong> ${opt}</span></label>`).join("")}</div><div class="feedback" id="f${i}"></div>`;
+  mcq.appendChild(box);
+});
+
+const tf = document.getElementById("tf");
+tfItems.forEach((item, i) => {
+  const row = document.createElement("div");
+  row.className = "tfrow";
+  row.id = "tf" + i;
+  row.innerHTML = `<div>${item[0]}</div><div class="tfcontrols"><label><input type="radio" name="tf${i}" value="true"> Đúng</label><label><input type="radio" name="tf${i}" value="false"> Sai</label></div>`;
+  tf.appendChild(row);
+});
+
+function sound(ok){
+  try{
+    const C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return;
+    const c = new C(), o = c.createOscillator(), g = c.createGain();
+    o.connect(g); g.connect(c.destination);
+    o.type = "sine";
+    o.frequency.setValueAtTime(ok ? 660 : 230, c.currentTime);
+    if(ok) o.frequency.setValueAtTime(880, c.currentTime + 0.12);
+    g.gain.setValueAtTime(0.001, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.11, c.currentTime + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.28);
+    o.start(); o.stop(c.currentTime + 0.29);
+    o.onended = () => c.close();
+  }catch(e){}
+}
+
+function checkQuestion(i){
+  const q = questions[i];
+  const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+  const f = document.getElementById("f" + i);
+  document.querySelectorAll(`#q${i} .option`).forEach((el, j) => {
+    el.classList.remove("correct", "wrong");
+    if(j === q.k) el.classList.add("correct");
+    if(chosen && j === Number(chosen.value) && j !== q.k) el.classList.add("wrong");
+  });
+  const ok = !!chosen && Number(chosen.value) === q.k;
+  f.className = "feedback show " + (ok ? "good" : "bad");
+  f.textContent = ok
+    ? "✓ Chính xác! " + q.why
+    : (chosen ? "✗ Chưa đúng. " : "Bạn chưa chọn đáp án. ") + "Đáp án đúng là " + "ABCD"[q.k] + ". " + q.why;
+  return ok;
+}
+
+function checkTF(){
+  let count = 0;
+  const keys = [];
+  tfItems.forEach((item, i) => {
+    const chosen = document.querySelector(`input[name="tf${i}"]:checked`);
+    const row = document.getElementById("tf" + i);
+    row.classList.remove("correct", "wrong");
+    if(chosen && (chosen.value === "true") === item[1]){
+      count++;
+      row.classList.add("correct");
+    } else {
+      row.classList.add("wrong");
+    }
+    keys.push(`${"abcd"[i]}) ${item[1] ? "Đúng" : "Sai"} (${item[2]})`);
+  });
+  const f = document.getElementById("tfFeedback");
+  f.className = "feedback show " + (count === 4 ? "good" : "bad");
+  f.innerHTML = `<strong>Kết quả phần Đúng/Sai: ${count}/4 ý đúng.</strong><br>${keys.join("<br>")}`;
+  return count;
+}
+
+function checkAll(){
+  let total = 0;
+  questions.forEach((_, i) => { if(checkQuestion(i)) total++; });
+  total += checkTF();
+  const s = document.getElementById("score");
+  s.style.display = "block";
+  s.textContent = `Tổng kết quả: ${total}/9 ý đúng. ` + (total >= 8 ? "Xuất sắc! Bạn đã nắm vững kiến thức bài này." : total >= 5 ? "Khá tốt! Hãy xem lại các câu chưa đúng để nhớ kỹ hơn." : "Hãy đọc lại phần tóm tắt kiến thức bên trên và thử lại nhé.");
+  sound(total >= 7);
+}
+
+function resetAll(){
+  questions.forEach((_, i) => {
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(x => x.checked = false);
+    document.querySelectorAll(`#q${i} .option`).forEach(el => el.classList.remove("correct", "wrong"));
+    const f = document.getElementById("f" + i);
+    f.className = "feedback"; f.textContent = "";
+  });
+  tfItems.forEach((_, i) => {
+    document.querySelectorAll(`input[name="tf${i}"]`).forEach(x => x.checked = false);
+    document.getElementById("tf" + i).classList.remove("correct", "wrong");
+  });
+  const tfF = document.getElementById("tfFeedback");
+  tfF.className = "feedback"; tfF.textContent = "";
+  document.getElementById("score").style.display = "none";
+}
+</script>
+</body>
+</html>

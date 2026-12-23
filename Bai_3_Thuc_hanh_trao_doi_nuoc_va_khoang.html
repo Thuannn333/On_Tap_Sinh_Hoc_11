@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 3. Thực hành: Trao đổi nước và khoáng ở thực vật | Sinh học 11 KNTT</title>
+<style>
+:root{
+  --forest:#164a37;--green:#247a57;--teal:#0f766e;--mint:#e9f7f0;--ink:#20342c;--muted:#5b7167;
+  --line:#d5e6dc;--paper:#ffffff;--bg:#f2f8f4;--gold:#fff2c2;--good-bg:#e7f7ee;--good:#166534;
+  --bad-bg:#fef2f2;--bad:#b91c1c;--shadow:0 8px 24px rgba(22,74,55,0.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#0f5c5c,#1f8a85);color:#fff;padding:38px 18px 34px;text-align:center}
+header .top-bar{max-width:1100px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header .back-btn{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);transition:.18s}
+header .back-btn:hover{background:rgba(255,255,255,0.28)}
+header .tag{display:inline-block;border:1px solid rgba(255,255,255,0.5);border-radius:30px;padding:4px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+header h1{max-width:960px;margin:14px auto 8px;font-size:clamp(25px,4vw,38px);line-height:1.22}
+header p{margin:0 auto;max-width:820px;color:#e6f7ee}
+.wrap{max-width:1100px;margin:22px auto;padding:0 18px 54px}
+nav{position:sticky;top:8px;z-index:10;background:rgba(255,255,255,0.94);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;box-shadow:var(--shadow)}
+nav a{color:var(--forest);text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 11px;border-radius:8px;transition:.15s}
+nav a:hover{background:var(--mint)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0;box-shadow:var(--shadow);scroll-margin-top:86px}
+h2.section{display:flex;align-items:center;gap:12px;color:var(--forest);font-size:22px;margin:0 0 16px}
+.num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:11px;background:var(--mint);color:var(--green);font-weight:800;font-size:17px}
+h3{color:#1d6347;margin:18px 0 8px;font-size:18px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+.key{background:var(--gold);padding:1px 6px;border-radius:5px;font-weight:700;color:#734c00}
+.note{border-left:4px solid var(--green);background:#eef9f3;padding:12px 15px;border-radius:8px;margin:14px 0}
+.warn{border-left:4px solid #d97706;background:#fffbeb;padding:12px 15px;border-radius:8px;margin:14px 0}
+.formula{background:#f4fbf7;border:1px dashed #7ebc9e;border-radius:10px;padding:12px 16px;text-align:center;font-weight:700;color:var(--forest);margin:12px 0;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fafdfb}
+.card h3{margin:0 0 6px;font-size:16.5px}
+.pill{display:inline-block;background:var(--mint);color:var(--forest);padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--mint);color:var(--forest);font-weight:700}
+tr:nth-child(even) td{background:#fbfefd}
+.table-wrap{overflow-x:auto}
+.qbox{border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0;background:#fcfefd}
+.qtitle{font-weight:700;margin-bottom:10px;color:var(--forest)}
+.option{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:8px;margin:5px 0;cursor:pointer;border:1px solid transparent;transition:.15s}
+.option:hover{background:#eff8f3}
+.option input{margin-top:4px;accent-color:var(--green);flex:none}
+.option.correct{background:var(--good-bg);border-color:#86efac;color:var(--good);font-weight:600}
+.option.wrong{background:var(--bad-bg);border-color:#fca5a5;color:var(--bad)}
+.tfrow{padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}
+.tfrow.correct{background:var(--good-bg);border-color:#86efac}
+.tfrow.wrong{background:var(--bad-bg);border-color:#fca5a5}
+.tfcontrols{display:flex;gap:18px;margin-top:7px}
+.tfcontrols label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.tfcontrols input{accent-color:var(--green)}
+.feedback{display:none;margin-top:9px;padding:9px 12px;border-radius:8px;font-size:14.5px}
+.feedback.show{display:block}
+.feedback.good{background:var(--good-bg);color:var(--good)}
+.feedback.bad{background:var(--bad-bg);color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:9px;padding:10px 18px;font-weight:700;font-size:14.5px;cursor:pointer;transition:.15s}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--forest)}
+.btn-secondary{background:#e4f2ea;color:var(--forest)}
+.btn-secondary:hover{background:#d2e9dc}
+#score{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--mint);border:1px solid #9fd4b8;color:var(--forest);font-weight:700;font-size:16px}
+.lesson-footer-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.nav-pill{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--forest);text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 3px 10px rgba(22,74,55,0.06)}
+.nav-pill:hover{background:var(--mint);border-color:#8cc4a6}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:28px}
+@media (max-width:780px){
+  .grid,.grid-3{grid-template-columns:1fr}
+  .panel{padding:18px}
+  h2.section{font-size:19.5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <a class="back-btn" href="Trang_Chu_11.html">← Về trang chủ</a>
+    <span class="tag">Chương 1 • Bài 3 (Thực hành) • Sinh học 11 KNTT</span>
+  </div>
+  <h1>Bài 3. Thực hành: Trao đổi nước và khoáng ở thực vật</h1>
+  <p>Hệ thống các thí nghiệm chứng minh sự hút nước, vận chuyển nước ở thân, thoát hơi nước ở lá, tưới nước hợp lí và trồng cây thủy canh – khí canh.</p>
+</header>
+
+<div class="wrap">
+  <nav>
+    <a href="#tn-van-chuyen">1. TN Vận chuyển & Thoát hơi nước</a>
+    <a href="#thuy-canh">2. Thủy canh & Khí canh</a>
+    <a href="#luyen-tap">Luyện tập nhanh</a>
+  </nav>
+
+  <section class="panel" id="tn-van-chuyen">
+    <h2 class="section"><span class="num">1</span> Thí nghiệm chứng minh sự vận chuyển nước ở thân và thoát hơi nước ở lá</h2>
+    
+        <div class="grid">
+          <div class="card">
+            <span class="pill">Thí nghiệm 1</span>
+            <h3>Chứng minh dòng mạch gỗ vận chuyển nước</h3>
+            <ul>
+              <li><strong>Cách tiến hành:</strong> Cắm cành hoa trắng (hoa cúc, hoa hồng trắng) hoặc cành cần tây tươi vào cốc nước pha <strong>mực đỏ/xanh</strong> trong 1–2 giờ.</li>
+              <li><strong>Hiện tượng:</strong> Cánh hoa trắng dần chuyển sang màu mực; khi cắt ngang thân cành quan sát dưới kính lúp/kính hiển vi thấy <strong>bó mạch gỗ</strong> bị nhuộm màu đậm.</li>
+              <li><strong>Kết luận:</strong> Nước và các chất hòa tan được vận chuyển từ dưới lên trên thân và lá thông qua <strong>mạch gỗ</strong>.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill">Thí nghiệm 2</span>
+            <h3>Chứng minh thoát hơi nước ở lá</h3>
+            <ul>
+              <li><strong>Cách tiến hành:</strong> Dùng hai mảnh <strong>giấy tẩm côban clorua (CoCl<sub>2</sub>) khô</strong> (màu xanh da trời) kẹp vào mặt trên và mặt dưới của cùng một chiếc lá tươi, dùng lam kính kẹp chặt tránh hơi ẩm không khí.</li>
+              <li><strong>Hiện tượng:</strong> Giấy CoCl<sub>2</sub> chuyển từ <span class="key">màu xanh → màu hồng</span>. Mặt dưới lá thường chuyển màu hồng nhanh hơn mặt trên.</li>
+              <li><strong>Kết luận:</strong> Lá thoát hơi nước chủ yếu qua khí khổng (ở đa số cây Hai lá mầm, mặt dưới có nhiều khí khổng hơn mặt trên).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note"><strong>Thí nghiệm quan sát khí khổng:</strong> Bóc lớp biểu bì mặt dưới lá (như lá thài lài tía) soi dưới kính hiển vi sẽ thấy rõ từng đôi <strong>tế bào hình hạt đậu</strong> úp vào nhau tạo khe khí khổng, bên trong có chứa nhiều lục lạp.</div>
+        
+  </section>
+
+  <section class="panel" id="thuy-canh">
+    <h2 class="section"><span class="num">2</span> Thực hành trồng cây bằng phương pháp thủy canh và khí canh</h2>
+    
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tiêu chí</th>
+                <th>Thủy canh (Hydroponics)</th>
+                <th>Khí canh (Aeroponics)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nguyên lí</strong></td>
+                <td>Trồng cây không dùng đất; bộ rễ ngập một phần hoặc toàn bộ trong <strong>dung dịch dinh dưỡng khoáng</strong>.</td>
+                <td>Rễ cây treo lơ lửng trong buồng tối kín và được <strong>phun sương</strong> dung dịch dinh dưỡng định kì.</td>
+              </tr>
+              <tr>
+                <td><strong>Lưu ý kĩ thuật quan trọng</strong></td>
+                <td>• Phải <strong>sục khí O<sub>2</sub></strong> hoặc để hở một phần rễ trên mặt thoáng để rễ hô hấp hiếu khí.<br>• Che tối bình chứa dung dịch để <strong>ngăn rêu, tảo</strong> phát triển cạnh tranh dinh dưỡng.<br>• Kiểm tra pH (thường 5,5–6,5) và nồng độ dinh dưỡng (EC/TDS) phù hợp.</td>
+                <td>• Hệ thống vòi phun sương tự động đảm bảo rễ luôn đủ ẩm và nhận O<sub>2</sub> tối đa.<br>• Không để mất điện kéo dài làm rễ bị khô nhanh.</td>
+              </tr>
+              <tr>
+                <td><strong>Ưu điểm nổi bật</strong></td>
+                <td>Tiết kiệm diện tích, chủ động điều chỉnh dinh dưỡng, rau sạch không nhiễm sâu bệnh từ đất, năng suất cao.</td>
+                <td>Tiết kiệm đến 90–95% nước, cây sinh trưởng cực nhanh do rễ hô hấp rất mạnh, phù hợp nhân giống sạch bệnh (như khoai tây giống).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="warn"><strong>Giải thích hiện tượng thực tế:</strong> Trong thí nghiệm trồng cây thủy canh đối chứng, nếu chậu nào <em>không bổ sung một nguyên tố khoáng thiết yếu</em> (ví dụ thiếu N, thiếu P hoặc thiếu Mg), cây sẽ sinh trưởng kém và biểu hiện triệu chứng thiếu khoáng đặc trưng trên lá và rễ.</div>
+        
+  </section>
+
+  <section class="panel" id="luyen-tap">
+    <h2 class="section"><span class="num">✓</span> Luyện tập củng cố cuối bài</h2>
+    <p>Hoàn thành <strong>5 câu trắc nghiệm nhiều lựa chọn</strong> và <strong>1 câu Đúng/Sai (4 ý)</strong> dưới đây rồi bấm <em>Kiểm tra kết quả</em> để tự đánh giá.</p>
+    <h3>Phần I. Trắc nghiệm nhiều lựa chọn</h3>
+    <div id="mcq"></div>
+    <h3>Phần II. Trắc nghiệm Đúng / Sai</h3>
+    <p><strong>Câu 6.</strong> Xét các thao tác và giải thích trong bài Thực hành trao đổi nước và khoáng ở thực vật:</p>
+    <div id="tf"></div>
+    <div class="feedback" id="tfFeedback"></div>
+    <div class="actions">
+      <button class="btn-primary" onclick="checkAll()">Kiểm tra kết quả</button>
+      <button class="btn-secondary" onclick="resetAll()">Làm lại</button>
+    </div>
+    <div id="score"></div>
+  </section>
+
+  <div class="lesson-footer-nav">
+    <a class="nav-pill" href="Bai_2_Trao_doi_nuoc_va_khoang_o_thuc_vat.html">← Bài 2. Trao đổi nước & khoáng</a>
+    <a class="nav-pill" href="Trang_Chu_11.html">⌂ Trang chủ</a>
+    <a class="nav-pill" href="Bai_4_Quang_hop_o_thuc_vat.html">Bài 4. Quang hợp ở thực vật →</a>
+  </div>
+
+  <footer>Ôn tập kiến thức Sinh học 11 (Bài 1 – Bài 13) – Bộ sách Kết nối tri thức với cuộc sống</footer>
+</div>
+
+<script>
+const questions = [{"q": "Trong thí nghiệm chứng minh sự thoát hơi nước ở lá bằng giấy tẩm CoCl2, khi gặp hơi nước giấy sẽ chuyển màu như thế nào?", "a": ["Từ màu trắng sang màu xanh đậm.", "Từ màu xanh da trời sang màu hồng.", "Từ màu hồng sang màu đen.", "Từ màu vàng sang màu đỏ gạch."], "k": 1, "why": "Giấy CoCl2 khan có màu xanh da trời; khi ngậm nước (hơi nước thoát ra từ lá) chuyển sang màu hồng."}, {"q": "Khi kẹp giấy CoCl2 vào hai mặt lá của đa số cây Hai lá mầm, vì sao mảnh giấy ở mặt dưới thường đổi màu nhanh hơn mặt trên?", "a": ["Vì mặt dưới có lớp cutin dày hơn.", "Vì mặt dưới có số lượng khí khổng nhiều hơn mặt trên.", "Vì mặt trên không có mạch gỗ.", "Vì mặt dưới nhận ánh sáng trực tiếp nhiều hơn."], "k": 1, "why": "Đa số lá cây Hai lá mầm có mật độ khí khổng tập trung nhiều ở mặt dưới nên tốc độ thoát hơi nước ở mặt dưới lớn hơn."}, {"q": "Trong thí nghiệm cắm cành hoa trắng vào nước pha mực màu, bộ phận nào trong lát cắt ngang của thân bị nhuộm màu đậm nhất?", "a": ["Biểu bì ngoài.", "Mạch rây.", "Mạch gỗ.", "Mô mềm ruột."], "k": 2, "why": "Nước và màu hòa tan đi lên theo dòng mạch gỗ nên các bó mạch gỗ bắt màu mực rõ nhất."}, {"q": "Vì sao khi trồng cây thủy canh cần dùng giấy đen hoặc vật liệu tối màu bọc kín xung quanh bình đựng dung dịch dinh dưỡng?", "a": ["Để giữ nhiệt độ nước luôn trên 40°C.", "Để ngăn ánh sáng lọt vào giúp tránh rêu, tảo phát triển cạnh tranh dinh dưỡng và O2 với rễ cây.", "Để kích thích rễ quang hợp mạnh hơn.", "Để làm tăng độ pH của dung dịch."], "k": 1, "why": "Ánh sáng kết hợp dung dịch giàu khoáng sẽ khiến tảo/rêu bùng phát, lấy mất dinh dưỡng và làm thiếu O2 cho rễ."}, {"q": "Ưu điểm vượt trội nhất của phương pháp khí canh so với thủy canh tĩnh là gì?", "a": ["Không cần dùng nước hay khoáng chất.", "Chi phí đầu tư ban đầu bằng 0.", "Rễ lơ lửng trong không khí nên nhận được lượng O2 dồi dào nhất và tiết kiệm nước tối đa.", "Có thể trồng hoàn toàn không cần ánh sáng."], "k": 2, "why": "Phun sương trực tiếp vào rễ treo lơ lửng giúp rễ luôn thoáng khí (giàu O2) và giảm thất thoát nước tối đa."}];
+const tfItems = [["a) Trong thí nghiệm dùng giấy CoCl2 kẹp hai mặt lá, cần dùng lam kính ép kín bên ngoài hai mảnh giấy để tránh hơi ẩm từ không khí làm sai lệch kết quả.", true, "Đúng – ép kín giúp đảm bảo giấy đổi màu hoàn toàn do hơi nước thoát ra từ lá."], ["b) Khi trồng thủy canh tĩnh, càng đổ dung dịch ngập kín 100% toàn bộ rễ và gốc thân cây thì cây càng phát triển tốt.", false, "Sai – cần chừa khoảng không khí cho phần trên của rễ hô hấp (hoặc sục khí), ngập kín không sục khí sẽ làm ngạt và thối rễ."], ["c) Có thể quan sát tế bào khí khổng dưới kính hiển vi quang học bằng cách bóc lớp biểu bì mỏng ở mặt dưới lá tươi.", true, "Đúng – biểu bì mỏng trong suốt giúp ánh sáng truyền qua, thấy rõ cặp tế bào hạt đậu."], ["d) Trong dung dịch thủy canh, chỉ cần hòa tan nguyên tố đa lượng (N, P, K) là đủ, không cần nguyên tố vi lượng.", false, "Sai – cây vẫn bắt buộc cần các nguyên tố vi lượng (Fe, Zn, Mn, B, Cu...) để hoạt hóa enzim."]];
+
+const mcq = document.getElementById("mcq");
+questions.forEach((q, i) => {
+  const box = document.createElement("div");
+  box.className = "qbox";
+  box.id = "q" + i;
+  box.innerHTML = `<div class="qtitle">Câu ${i + 1}. ${q.q}</div><div>${q.a.map((opt, j) => `<label class="option"><input type="radio" name="q${i}" value="${j}"><span><strong>${"ABCD"[j]}.</strong> ${opt}</span></label>`).join("")}</div><div class="feedback" id="f${i}"></div>`;
+  mcq.appendChild(box);
+});
+
+const tf = document.getElementById("tf");
+tfItems.forEach((item, i) => {
+  const row = document.createElement("div");
+  row.className = "tfrow";
+  row.id = "tf" + i;
+  row.innerHTML = `<div>${item[0]}</div><div class="tfcontrols"><label><input type="radio" name="tf${i}" value="true"> Đúng</label><label><input type="radio" name="tf${i}" value="false"> Sai</label></div>`;
+  tf.appendChild(row);
+});
+
+function sound(ok){
+  try{
+    const C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return;
+    const c = new C(), o = c.createOscillator(), g = c.createGain();
+    o.connect(g); g.connect(c.destination);
+    o.type = "sine";
+    o.frequency.setValueAtTime(ok ? 660 : 230, c.currentTime);
+    if(ok) o.frequency.setValueAtTime(880, c.currentTime + 0.12);
+    g.gain.setValueAtTime(0.001, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.11, c.currentTime + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.28);
+    o.start(); o.stop(c.currentTime + 0.29);
+    o.onended = () => c.close();
+  }catch(e){}
+}
+
+function checkQuestion(i){
+  const q = questions[i];
+  const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+  const f = document.getElementById("f" + i);
+  document.querySelectorAll(`#q${i} .option`).forEach((el, j) => {
+    el.classList.remove("correct", "wrong");
+    if(j === q.k) el.classList.add("correct");
+    if(chosen && j === Number(chosen.value) && j !== q.k) el.classList.add("wrong");
+  });
+  const ok = !!chosen && Number(chosen.value) === q.k;
+  f.className = "feedback show " + (ok ? "good" : "bad");
+  f.textContent = ok
+    ? "✓ Chính xác! " + q.why
+    : (chosen ? "✗ Chưa đúng. " : "Bạn chưa chọn đáp án. ") + "Đáp án đúng là " + "ABCD"[q.k] + ". " + q.why;
+  return ok;
+}
+
+function checkTF(){
+  let count = 0;
+  const keys = [];
+  tfItems.forEach((item, i) => {
+    const chosen = document.querySelector(`input[name="tf${i}"]:checked`);
+    const row = document.getElementById("tf" + i);
+    row.classList.remove("correct", "wrong");
+    if(chosen && (chosen.value === "true") === item[1]){
+      count++;
+      row.classList.add("correct");
+    } else {
+      row.classList.add("wrong");
+    }
+    keys.push(`${"abcd"[i]}) ${item[1] ? "Đúng" : "Sai"} (${item[2]})`);
+  });
+  const f = document.getElementById("tfFeedback");
+  f.className = "feedback show " + (count === 4 ? "good" : "bad");
+  f.innerHTML = `<strong>Kết quả phần Đúng/Sai: ${count}/4 ý đúng.</strong><br>${keys.join("<br>")}`;
+  return count;
+}
+
+function checkAll(){
+  let total = 0;
+  questions.forEach((_, i) => { if(checkQuestion(i)) total++; });
+  total += checkTF();
+  const s = document.getElementById("score");
+  s.style.display = "block";
+  s.textContent = `Tổng kết quả: ${total}/9 ý đúng. ` + (total >= 8 ? "Xuất sắc! Bạn đã nắm vững kiến thức bài này." : total >= 5 ? "Khá tốt! Hãy xem lại các câu chưa đúng để nhớ kỹ hơn." : "Hãy đọc lại phần tóm tắt kiến thức bên trên và thử lại nhé.");
+  sound(total >= 7);
+}
+
+function resetAll(){
+  questions.forEach((_, i) => {
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(x => x.checked = false);
+    document.querySelectorAll(`#q${i} .option`).forEach(el => el.classList.remove("correct", "wrong"));
+    const f = document.getElementById("f" + i);
+    f.className = "feedback"; f.textContent = "";
+  });
+  tfItems.forEach((_, i) => {
+    document.querySelectorAll(`input[name="tf${i}"]`).forEach(x => x.checked = false);
+    document.getElementById("tf" + i).classList.remove("correct", "wrong");
+  });
+  const tfF = document.getElementById("tfFeedback");
+  tfF.className = "feedback"; tfF.textContent = "";
+  document.getElementById("score").style.display = "none";
+}
+</script>
+</body>
+</html>

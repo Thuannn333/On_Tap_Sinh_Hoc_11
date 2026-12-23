@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 11. Thực hành: Một số thí nghiệm về hệ tuần hoàn | Sinh học 11 KNTT</title>
+<style>
+:root{
+  --forest:#164a37;--green:#247a57;--teal:#0f766e;--mint:#e9f7f0;--ink:#20342c;--muted:#5b7167;
+  --line:#d5e6dc;--paper:#ffffff;--bg:#f2f8f4;--gold:#fff2c2;--good-bg:#e7f7ee;--good:#166534;
+  --bad-bg:#fef2f2;--bad:#b91c1c;--shadow:0 8px 24px rgba(22,74,55,0.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#0f5c5c,#1f8a85);color:#fff;padding:38px 18px 34px;text-align:center}
+header .top-bar{max-width:1100px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header .back-btn{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);transition:.18s}
+header .back-btn:hover{background:rgba(255,255,255,0.28)}
+header .tag{display:inline-block;border:1px solid rgba(255,255,255,0.5);border-radius:30px;padding:4px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+header h1{max-width:960px;margin:14px auto 8px;font-size:clamp(25px,4vw,38px);line-height:1.22}
+header p{margin:0 auto;max-width:820px;color:#e6f7ee}
+.wrap{max-width:1100px;margin:22px auto;padding:0 18px 54px}
+nav{position:sticky;top:8px;z-index:10;background:rgba(255,255,255,0.94);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;box-shadow:var(--shadow)}
+nav a{color:var(--forest);text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 11px;border-radius:8px;transition:.15s}
+nav a:hover{background:var(--mint)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0;box-shadow:var(--shadow);scroll-margin-top:86px}
+h2.section{display:flex;align-items:center;gap:12px;color:var(--forest);font-size:22px;margin:0 0 16px}
+.num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:11px;background:var(--mint);color:var(--green);font-weight:800;font-size:17px}
+h3{color:#1d6347;margin:18px 0 8px;font-size:18px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+.key{background:var(--gold);padding:1px 6px;border-radius:5px;font-weight:700;color:#734c00}
+.note{border-left:4px solid var(--green);background:#eef9f3;padding:12px 15px;border-radius:8px;margin:14px 0}
+.warn{border-left:4px solid #d97706;background:#fffbeb;padding:12px 15px;border-radius:8px;margin:14px 0}
+.formula{background:#f4fbf7;border:1px dashed #7ebc9e;border-radius:10px;padding:12px 16px;text-align:center;font-weight:700;color:var(--forest);margin:12px 0;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fafdfb}
+.card h3{margin:0 0 6px;font-size:16.5px}
+.pill{display:inline-block;background:var(--mint);color:var(--forest);padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--mint);color:var(--forest);font-weight:700}
+tr:nth-child(even) td{background:#fbfefd}
+.table-wrap{overflow-x:auto}
+.qbox{border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0;background:#fcfefd}
+.qtitle{font-weight:700;margin-bottom:10px;color:var(--forest)}
+.option{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:8px;margin:5px 0;cursor:pointer;border:1px solid transparent;transition:.15s}
+.option:hover{background:#eff8f3}
+.option input{margin-top:4px;accent-color:var(--green);flex:none}
+.option.correct{background:var(--good-bg);border-color:#86efac;color:var(--good);font-weight:600}
+.option.wrong{background:var(--bad-bg);border-color:#fca5a5;color:var(--bad)}
+.tfrow{padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}
+.tfrow.correct{background:var(--good-bg);border-color:#86efac}
+.tfrow.wrong{background:var(--bad-bg);border-color:#fca5a5}
+.tfcontrols{display:flex;gap:18px;margin-top:7px}
+.tfcontrols label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.tfcontrols input{accent-color:var(--green)}
+.feedback{display:none;margin-top:9px;padding:9px 12px;border-radius:8px;font-size:14.5px}
+.feedback.show{display:block}
+.feedback.good{background:var(--good-bg);color:var(--good)}
+.feedback.bad{background:var(--bad-bg);color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:9px;padding:10px 18px;font-weight:700;font-size:14.5px;cursor:pointer;transition:.15s}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--forest)}
+.btn-secondary{background:#e4f2ea;color:var(--forest)}
+.btn-secondary:hover{background:#d2e9dc}
+#score{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--mint);border:1px solid #9fd4b8;color:var(--forest);font-weight:700;font-size:16px}
+.lesson-footer-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.nav-pill{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--forest);text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 3px 10px rgba(22,74,55,0.06)}
+.nav-pill:hover{background:var(--mint);border-color:#8cc4a6}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:28px}
+@media (max-width:780px){
+  .grid,.grid-3{grid-template-columns:1fr}
+  .panel{padding:18px}
+  h2.section{font-size:19.5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <a class="back-btn" href="Trang_Chu_11.html">← Về trang chủ</a>
+    <span class="tag">Chương 1 • Bài 11 (Thực hành) • Sinh học 11 KNTT</span>
+  </div>
+  <h1>Bài 11. Thực hành: Một số thí nghiệm về hệ tuần hoàn</h1>
+  <p>Kĩ năng đo huyết áp, đếm nhịp tim trước và sau khi vận động, tìm hiểu tính tự động của tim ếch và ý nghĩa rèn luyện tim mạch.</p>
+</header>
+
+<div class="wrap">
+  <nav>
+    <a href="#do-huyet-ap">1. Đo huyết áp & Đếm nhịp tim</a>
+    <a href="#tim-ech">2. Tính tự động của tim ếch</a>
+    <a href="#luyen-tap">Luyện tập nhanh</a>
+  </nav>
+
+  <section class="panel" id="do-huyet-ap">
+    <h2 class="section"><span class="num">1</span> Thực hành đo huyết áp và đếm nhịp tim ở người</h2>
+    
+        <div class="grid">
+          <div class="card">
+            <span class="pill">Thí nghiệm 1 • Huyết áp</span>
+            <h3>Kĩ thuật đo huyết áp cánh tay</h3>
+            <ul>
+              <li><strong>Tư thế chuẩn:</strong> Người được đo ngồi nghỉ yên 5 phút, thả lỏng cơ thể, đặt cánh tay lên bàn sao cho vòng bít nằm <strong>ngang mức tim</strong>, không nói chuyện khi đo.</li>
+              <li><strong>Đọc kết quả (3 thông số trên máy điện tử):</strong>
+                <ul>
+                  <li><strong>SYS (Huyết áp tâm thu / tối đa):</strong> bình thường ~110–120 mmHg.</li>
+                  <li><strong>DIA (Huyết áp tâm trương / tối thiểu):</strong> bình thường ~70–80 mmHg.</li>
+                  <li><strong>PULSE (Nhịp tim):</strong> bình thường 60–90 nhịp/phút ở người trưởng thành nghỉ ngơi.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill">Thí nghiệm 2 • Vận động</span>
+            <h3>Nhịp tim &amp; Huyết áp khi vận động</h3>
+            <ul>
+              <li><strong>Quy trình:</strong> Đếm mạch (ở động mạch quay cổ tay bằng 2–3 ngón tay, <em>không dùng ngón cái vì ngón cái có mạch đập riêng</em>) và đo huyết áp ở 3 thời điểm: (1) Nghỉ ngơi; (2) Ngay sau khi chạy tại chỗ / đứng lên ngồi xuống 2 phút; (3) Sau khi nghỉ hồi phục 5 phút.</li>
+              <li><strong>Kết quả:</strong> Ngay sau vận động, <strong>nhịp tim và huyết áp tâm thu tăng rõ rệt</strong>.</li>
+              <li><strong>Giải thích:</strong> Khi vận động, tế bào cơ hô hấp mạnh cần nhiều O<sub>2</sub>, glucôzơ và thải nhiều CO<sub>2</sub> → hệ thần kinh giao cảm kích thích tim đập nhanh, mạnh hơn để tăng lưu lượng máu.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note"><strong>Cách nhận biết tim mạch khỏe:</strong> Người thường xuyên rèn luyện thể thao có nhịp tim lúc nghỉ thấp hơn (tim co bóp khỏe, mỗi nhát bơm được nhiều máu) và <strong>thời gian hồi phục nhịp tim về mức ban đầu sau vận động nhanh hơn</strong> người ít vận động.</div>
+        
+  </section>
+
+  <section class="panel" id="tim-ech">
+    <h2 class="section"><span class="num">2</span> Thí nghiệm tìm hiểu tính tự động của tim ếch</h2>
+    
+        <ul>
+          <li><strong>Cách tiến hành:</strong> Phá tủy ếch → mổ lộ tim trong lồng ngực, nhỏ thường xuyên <strong>dung dịch sinh lí Ringer</strong> (đẳng trương, chứa các ion Na<sup>+</sup>, K<sup>+</sup>, Ca<sup>2+</sup> phù hợp) để giữ tim không bị khô. Quan sát nhịp đập của tim nguyên vẹn; sau đó cắt rời tim ra khỏi cơ thể đặt vào đĩa chứa dung dịch Ringer.</li>
+          <li><strong>Hiện tượng:</strong> Quan sát thấy xoang tĩnh mạch → tâm nhĩ → tâm thất co nhịp nhàng theo thứ tự. Đặc biệt, <strong>khi cắt rời khỏi cơ thể</strong> (đã cắt đứt hoàn toàn dây thần kinh từ não và tủy sống), <span class="key">tim ếch vẫn tiếp tục co bóp nhịp nhàng</span> thêm một thời gian dài!</li>
+          <li><strong>Kết luận:</strong> Chứng minh tim có <strong>tính tự động</strong> nhờ hệ dẫn truyền tự phát xung nằm ngay trong thành tim (ở ếch là nút xoang tĩnh mạch).</li>
+        </ul>
+        <div class="warn"><strong>Lưu ý khi thử nghiệm tác động lên tim ếch:</strong> Nếu thắt chỉ chặt giữa xoang tĩnh mạch và tâm nhĩ (nút thắt Stannius), tâm nhĩ và tâm thất sẽ ngừng đập tạm thời rồi đập chậm hẳn lại vì đã bị cắt đứt xung điện từ nút chủ nhịp ở xoang tĩnh mạch.</div>
+        
+  </section>
+
+  <section class="panel" id="luyen-tap">
+    <h2 class="section"><span class="num">✓</span> Luyện tập củng cố cuối bài</h2>
+    <p>Hoàn thành <strong>5 câu trắc nghiệm nhiều lựa chọn</strong> và <strong>1 câu Đúng/Sai (4 ý)</strong> dưới đây rồi bấm <em>Kiểm tra kết quả</em> để tự đánh giá.</p>
+    <h3>Phần I. Trắc nghiệm nhiều lựa chọn</h3>
+    <div id="mcq"></div>
+    <h3>Phần II. Trắc nghiệm Đúng / Sai</h3>
+    <p><strong>Câu 6.</strong> Xét các nhận định sau về bài Thực hành hệ tuần hoàn (Bài 11):</p>
+    <div id="tf"></div>
+    <div class="feedback" id="tfFeedback"></div>
+    <div class="actions">
+      <button class="btn-primary" onclick="checkAll()">Kiểm tra kết quả</button>
+      <button class="btn-secondary" onclick="resetAll()">Làm lại</button>
+    </div>
+    <div id="score"></div>
+  </section>
+
+  <div class="lesson-footer-nav">
+    <a class="nav-pill" href="Bai_10_Tuan_hoan_o_dong_vat.html">← Bài 10. Tuần hoàn ở động vật</a>
+    <a class="nav-pill" href="Trang_Chu_11.html">⌂ Trang chủ</a>
+    <a class="nav-pill" href="Bai_12_Mien_dich_o_dong_vat.html">Bài 12. Miễn dịch ở động vật →</a>
+  </div>
+
+  <footer>Ôn tập kiến thức Sinh học 11 (Bài 1 – Bài 13) – Bộ sách Kết nối tri thức với cuộc sống</footer>
+</div>
+
+<script>
+const questions = [{"q": "Khi tự đếm nhịp tim bằng cách bắt mạch ở động mạch quay cổ tay, vì sao KHÔNG nên dùng đầu ngón tay cái để đặt lên mạch?", "a": ["Vì ngón tay cái quá ngắn không chạm tới cổ tay.", "Vì ở ngón tay cái có động mạch đập khá rõ, dễ gây nhầm lẫn giữa mạch của người đo và người được đo.", "Vì da ngón cái dày nên không cảm nhận được nhịp đập.", "Vì ngón cái làm tắc dòng máu chảy về tim."], "k": 1, "why": "Nên dùng ngón trỏ và ngón giữa đặt nhẹ lên động mạch quay; ngón cái có mạch đập riêng nên dễ gây sai số."}, {"q": "Trên màn hình máy đo huyết áp điện tử hiển thị SYS = 118, DIA = 76, PULSE = 72. Các con số này có ý nghĩa gì?", "a": ["Huyết áp tâm trương 118 mmHg, tâm thu 76 mmHg, nhịp thở 72 lần/phút.", "Huyết áp tâm thu 118 mmHg, huyết áp tâm trương 76 mmHg, nhịp tim 72 nhịp/phút.", "Huyết áp trung bình 118 mmHg, vận tốc máu 76 cm/s.", "Huyết áp tối đa 76 mmHg, tối thiểu 118 mmHg."], "k": 1, "why": "SYS là huyết áp tâm thu (tối đa), DIA là huyết áp tâm trương (tối thiểu), PULSE là tần số nhịp tim/phút."}, {"q": "Vì sao ngay sau khi chạy nhanh tại chỗ trong 2 phút, nhịp tim và huyết áp tâm thu đều tăng lên?", "a": ["Vì cơ thể đang giảm nhu cầu sử dụng O2.", "Vì tế bào cơ hoạt động mạnh cần nhiều O2, chất dinh dưỡng và đào thải CO2 nhanh nên tim phải tăng nhịp và lực co bóp.", "Vì lúc chạy máu ngừng chảy về tim.", "Vì nhiệt độ cơ thể hạ thấp đột ngột."], "k": 1, "why": "Vận động làm tăng mạnh hô hấp tế bào ở cơ xương, kích thích trung khu tuần hoàn tăng hoạt động của tim để đáp ứng nhu cầu máu."}, {"q": "Trong thí nghiệm mổ tim ếch, hiện tượng tim ếch sau khi cắt rời khỏi cơ thể đặt trong dung dịch sinh lí vẫn tiếp tục đập nhịp nhàng chứng minh điều gì?", "a": ["Tim ếch chỉ đập khi có lệnh trực tiếp từ vỏ não.", "Tim có tính tự động nhờ hệ dẫn truyền nằm ngay trong tim.", "Dung dịch Ringer làm tim co giật hỗn loạn.", "Ếch không cần hệ thần kinh để sống."], "k": 1, "why": "Dù tách khỏi hệ thần kinh trung ương, tim vẫn tự co bóp nhịp nhàng nhờ hệ dẫn truyền tim tự phát xung."}, {"q": "Khi đo huyết áp cho một người, tư thế nào sau đây giúp kết quả đo chính xác nhất?", "a": ["Đo ngay lập tức sau khi vừa chạy cầu thang lên tầng 4.", "Ngồi nghỉ thư giãn 5 phút, đặt cánh tay mang vòng bít ngang mức tim, không nói chuyện trong lúc đo.", "Đứng thẳng và giơ cao cánh tay lên quá đầu.", "Vừa đo vừa uống cà phê đặc và nói chuyện."], "k": 1, "why": "Nghỉ yên 5 phút và đặt vòng bít ngang tim giúp loại bỏ ảnh hưởng của trọng lực và kích thích thần kinh."}];
+const tfItems = [["a) Ở trạng thái nghỉ ngơi, nhịp tim bình thường của người trưởng thành khỏe mạnh nằm trong khoảng 60–90 nhịp/phút (trung bình ~75 nhịp/phút).", true, "Đúng – đây là ngưỡng nhịp tim sinh lí bình thường khi nghỉ."], ["b) Sau khi ngừng vận động mạnh 5 phút, người có sức khỏe tim mạch tốt sẽ có nhịp tim trở về mức nghỉ ngơi nhanh hơn người ít vận động.", true, "Đúng – tốc độ hồi phục nhịp tim là chỉ số quan trọng đánh giá thể lực tim mạch."], ["c) Trong thí nghiệm tim ếch tách rời, ta có thể thay dung dịch sinh lí Ringer bằng nước cất tinh khiết để tim đập lâu hơn.", false, "Sai – nước cất nhược trương sẽ làm nước thẩm thấu mạnh vào tế bào cơ tim gây vỡ tế bào và ngừng đập ngay."], ["d) Nếu đo huyết áp nhiều lần lúc nghỉ đều cho kết quả ≥ 140/90 mmHg thì đó là dấu hiệu của tình trạng tăng huyết áp cần đi khám bác sĩ.", true, "Đúng – ngưỡng ≥ 140/90 mmHg được y học xác định là tăng huyết áp."]];
+
+const mcq = document.getElementById("mcq");
+questions.forEach((q, i) => {
+  const box = document.createElement("div");
+  box.className = "qbox";
+  box.id = "q" + i;
+  box.innerHTML = `<div class="qtitle">Câu ${i + 1}. ${q.q}</div><div>${q.a.map((opt, j) => `<label class="option"><input type="radio" name="q${i}" value="${j}"><span><strong>${"ABCD"[j]}.</strong> ${opt}</span></label>`).join("")}</div><div class="feedback" id="f${i}"></div>`;
+  mcq.appendChild(box);
+});
+
+const tf = document.getElementById("tf");
+tfItems.forEach((item, i) => {
+  const row = document.createElement("div");
+  row.className = "tfrow";
+  row.id = "tf" + i;
+  row.innerHTML = `<div>${item[0]}</div><div class="tfcontrols"><label><input type="radio" name="tf${i}" value="true"> Đúng</label><label><input type="radio" name="tf${i}" value="false"> Sai</label></div>`;
+  tf.appendChild(row);
+});
+
+function sound(ok){
+  try{
+    const C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return;
+    const c = new C(), o = c.createOscillator(), g = c.createGain();
+    o.connect(g); g.connect(c.destination);
+    o.type = "sine";
+    o.frequency.setValueAtTime(ok ? 660 : 230, c.currentTime);
+    if(ok) o.frequency.setValueAtTime(880, c.currentTime + 0.12);
+    g.gain.setValueAtTime(0.001, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.11, c.currentTime + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.28);
+    o.start(); o.stop(c.currentTime + 0.29);
+    o.onended = () => c.close();
+  }catch(e){}
+}
+
+function checkQuestion(i){
+  const q = questions[i];
+  const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+  const f = document.getElementById("f" + i);
+  document.querySelectorAll(`#q${i} .option`).forEach((el, j) => {
+    el.classList.remove("correct", "wrong");
+    if(j === q.k) el.classList.add("correct");
+    if(chosen && j === Number(chosen.value) && j !== q.k) el.classList.add("wrong");
+  });
+  const ok = !!chosen && Number(chosen.value) === q.k;
+  f.className = "feedback show " + (ok ? "good" : "bad");
+  f.textContent = ok
+    ? "✓ Chính xác! " + q.why
+    : (chosen ? "✗ Chưa đúng. " : "Bạn chưa chọn đáp án. ") + "Đáp án đúng là " + "ABCD"[q.k] + ". " + q.why;
+  return ok;
+}
+
+function checkTF(){
+  let count = 0;
+  const keys = [];
+  tfItems.forEach((item, i) => {
+    const chosen = document.querySelector(`input[name="tf${i}"]:checked`);
+    const row = document.getElementById("tf" + i);
+    row.classList.remove("correct", "wrong");
+    if(chosen && (chosen.value === "true") === item[1]){
+      count++;
+      row.classList.add("correct");
+    } else {
+      row.classList.add("wrong");
+    }
+    keys.push(`${"abcd"[i]}) ${item[1] ? "Đúng" : "Sai"} (${item[2]})`);
+  });
+  const f = document.getElementById("tfFeedback");
+  f.className = "feedback show " + (count === 4 ? "good" : "bad");
+  f.innerHTML = `<strong>Kết quả phần Đúng/Sai: ${count}/4 ý đúng.</strong><br>${keys.join("<br>")}`;
+  return count;
+}
+
+function checkAll(){
+  let total = 0;
+  questions.forEach((_, i) => { if(checkQuestion(i)) total++; });
+  total += checkTF();
+  const s = document.getElementById("score");
+  s.style.display = "block";
+  s.textContent = `Tổng kết quả: ${total}/9 ý đúng. ` + (total >= 8 ? "Xuất sắc! Bạn đã nắm vững kiến thức bài này." : total >= 5 ? "Khá tốt! Hãy xem lại các câu chưa đúng để nhớ kỹ hơn." : "Hãy đọc lại phần tóm tắt kiến thức bên trên và thử lại nhé.");
+  sound(total >= 7);
+}
+
+function resetAll(){
+  questions.forEach((_, i) => {
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(x => x.checked = false);
+    document.querySelectorAll(`#q${i} .option`).forEach(el => el.classList.remove("correct", "wrong"));
+    const f = document.getElementById("f" + i);
+    f.className = "feedback"; f.textContent = "";
+  });
+  tfItems.forEach((_, i) => {
+    document.querySelectorAll(`input[name="tf${i}"]`).forEach(x => x.checked = false);
+    document.getElementById("tf" + i).classList.remove("correct", "wrong");
+  });
+  const tfF = document.getElementById("tfFeedback");
+  tfF.className = "feedback"; tfF.textContent = "";
+  document.getElementById("score").style.display = "none";
+}
+</script>
+</body>
+</html>

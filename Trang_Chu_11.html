@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn tập kiến thức Sinh học 11 (Bài 1 – Bài 13) – Kết nối tri thức</title>
+  <style>
+    :root {
+      --green-dark: #1f5c41;
+      --green: #3d8b68;
+      --green-light: #5ea985;
+      --green-soft: #e7f5ee;
+      --green-pale: #f4faf6;
+      --accent: #0f766e;
+      --text: #22362d;
+      --muted: #5d7267;
+      --border: #d7e9de;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #f2faf5, #e6f3ec);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .container {
+      width: min(1100px, 92%);
+      margin: 34px auto;
+    }
+    header {
+      padding: 40px 26px;
+      text-align: center;
+      color: var(--white);
+      background: linear-gradient(135deg, #1f6b4b, #4ea37d);
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(31, 92, 65, 0.16);
+    }
+    header .eyebrow {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 4px 14px;
+      font-size: 13px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 39px);
+      line-height: 1.25;
+      letter-spacing: 0.4px;
+    }
+    header p.subtitle {
+      margin: 12px 0 0;
+      font-size: 16px;
+      opacity: 0.95;
+    }
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    main {
+      display: grid;
+      gap: 22px;
+      margin-top: 24px;
+    }
+    section {
+      padding: 26px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 5px 18px rgba(31, 92, 65, 0.06);
+    }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 8px;
+      color: var(--green-dark);
+      font-size: 22px;
+    }
+    .section-desc {
+      margin: 0 0 18px 48px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .number {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      color: var(--white);
+      background: var(--green);
+      border-radius: 50%;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .chapter-label {
+      margin: 18px 0 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chapter-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .lesson-link {
+      display: flex;
+      align-items: center;
+      min-height: 62px;
+      padding: 13px 16px;
+      color: var(--green-dark);
+      text-decoration: none;
+      font-weight: 600;
+      background: var(--green-pale);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .lesson-link::before {
+      content: "✓";
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      margin-right: 12px;
+      color: var(--white);
+      background: var(--green-light);
+      border-radius: 50%;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .lesson-link.lab::before {
+      content: "⚗";
+      background: #0f766e;
+    }
+    .lesson-link:hover {
+      background: var(--green-soft);
+      border-color: #8cc4a6;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(31, 92, 65, 0.09);
+    }
+    .lesson-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .lesson-sub {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .practice-area {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+      background: #fafdfb;
+      border: 2px dashed #c4dfd0;
+      border-radius: 12px;
+    }
+    .practice-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      padding: 14px 18px;
+      color: var(--green-dark);
+      text-decoration: none;
+      font-weight: 700;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .practice-link:hover {
+      background: var(--green-soft);
+      border-color: #8cc4a6;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(31, 92, 65, 0.09);
+    }
+    .practice-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .practice-icon {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--green);
+      color: var(--white);
+      font-size: 16px;
+    }
+    .practice-badge {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid #bfe0ce;
+    }
+    footer {
+      padding: 22px 10px 8px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13.5px;
+    }
+    @media (max-width: 720px) {
+      .container { margin: 18px auto; }
+      section { padding: 19px; }
+      .section-desc { margin-left: 0; }
+      .lesson-grid { grid-template-columns: 1fr; }
+      .section-heading { font-size: 19px; }
+      .practice-link { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <p class="eyebrow">Tài liệu học tập • Bộ sách Kết nối tri thức</p>
+      <h1>ÔN TẬP KIẾN THỨC SINH HỌC 11</h1>
+      <p class="subtitle">Chương 1: Trao đổi chất và chuyển hóa năng lượng ở sinh vật (Bài 1 – Bài 13)</p>
+      <div class="stats-bar">
+        <span class="stat-pill">Đầy đủ 13 bài học (Bài 1 – 13)</span>
+        <span class="stat-pill">9 bài Lí thuyết + 4 bài Thực hành</span>
+        <span class="stat-pill">Ôn tập &amp; 2 Đề kiểm tra thử</span>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2 class="section-heading"><span class="number">1</span> Nội dung các bài học (Bài 1 – Bài 13)</h2>
+        <p class="section-desc">Mỗi bài gồm kiến thức trọng tâm, bảng so sánh/quy trình thí nghiệm, lưu ý dễ nhầm và bài tự luyện chấm điểm ngay.</p>
+
+        <div class="chapter-label">Phần A • Khái quát &amp; Trao đổi chất ở Thực vật (Bài 1 – Bài 7)</div>
+        <div class="lesson-grid">
+          <a class="lesson-link" href="Bai_1_Khai_quat_trao_doi_chat.html">
+            <span class="lesson-text">
+              <span>Bài 1. Khái quát về trao đổi chất và chuyển hóa năng lượng</span>
+              <span class="lesson-sub">Vai trò, dấu hiệu đặc trưng, 3 giai đoạn chuyển hóa, tự dưỡng &amp; dị dưỡng</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_2_Trao_doi_nuoc_va_khoang_o_thuc_vat.html">
+            <span class="lesson-text">
+              <span>Bài 2. Trao đổi nước và khoáng ở thực vật</span>
+              <span class="lesson-sub">Hấp thụ ở rễ, mạch gỗ – mạch rây, thoát hơi nước, dinh dưỡng Nitơ</span>
+            </span>
+          </a>
+          <a class="lesson-link lab" href="Bai_3_Thuc_hanh_trao_doi_nuoc_va_khoang.html">
+            <span class="lesson-text">
+              <span>Bài 3. Thực hành: Trao đổi nước và khoáng ở thực vật</span>
+              <span class="lesson-sub">Thí nghiệm chứng minh hút nước, vận chuyển, thoát hơi nước &amp; thủy canh</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_4_Quang_hop_o_thuc_vat.html">
+            <span class="lesson-text">
+              <span>Bài 4. Quang hợp ở thực vật</span>
+              <span class="lesson-sub">Hệ sắc tố, pha sáng – pha tối, thực vật C3 – C4 – CAM &amp; năng suất</span>
+            </span>
+          </a>
+          <a class="lesson-link lab" href="Bai_5_Thuc_hanh_quang_hop_o_thuc_vat.html">
+            <span class="lesson-text">
+              <span>Bài 5. Thực hành: Quang hợp ở thực vật</span>
+              <span class="lesson-sub">Chiết rút sắc tố, nhận biết tinh bột tạo thành &amp; sự thải khí O<sub>2</sub></span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_6_Ho_hap_o_thuc_vat.html">
+            <span class="lesson-text">
+              <span>Bài 6. Hô hấp ở thực vật</span>
+              <span class="lesson-sub">Đường phân, hô hấp hiếu khí – lên men, mối quan hệ với quang hợp &amp; bảo quản</span>
+            </span>
+          </a>
+          <a class="lesson-link lab" href="Bai_7_Thuc_hanh_ho_hap_o_thuc_vat.html">
+            <span class="lesson-text">
+              <span>Bài 7. Thực hành: Hô hấp ở thực vật</span>
+              <span class="lesson-sub">Thí nghiệm phát hiện hô hấp qua thải CO<sub>2</sub>, hút O<sub>2</sub> &amp; tỏa nhiệt ở hạt nảy mầm</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="chapter-label">Phần B • Trao đổi chất và chuyển hóa năng lượng ở Động vật (Bài 8 – Bài 13)</div>
+        <div class="lesson-grid">
+          <a class="lesson-link" href="Bai_8_Dinh_duong_va_tieu_hoa_o_dong_vat.html">
+            <span class="lesson-text">
+              <span>Bài 8. Dinh dưỡng và tiêu hóa ở động vật</span>
+              <span class="lesson-sub">4 giai đoạn dinh dưỡng, nội bào – túi – ống tiêu hóa &amp; phòng bệnh</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_9_Ho_hap_o_dong_vat.html">
+            <span class="lesson-text">
+              <span>Bài 9. Hô hấp ở động vật</span>
+              <span class="lesson-sub">4 hình thức trao đổi khí: bề mặt cơ thể, ống khí, mang, phổi &amp; bảo vệ hô hấp</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_10_Tuan_hoan_o_dong_vat.html">
+            <span class="lesson-text">
+              <span>Bài 10. Tuần hoàn ở động vật</span>
+              <span class="lesson-sub">Tuần hoàn hở – kín, đơn – kép, chu kì tim, huyết áp, vận tốc máu &amp; điều hòa</span>
+            </span>
+          </a>
+          <a class="lesson-link lab" href="Bai_11_Thuc_hanh_he_tuan_hoan.html">
+            <span class="lesson-text">
+              <span>Bài 11. Thực hành: Một số thí nghiệm về hệ tuần hoàn</span>
+              <span class="lesson-sub">Đo huyết áp, đếm nhịp tim trước/sau vận động &amp; tính tự động của tim ếch</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_12_Mien_dich_o_dong_vat.html">
+            <span class="lesson-text">
+              <span>Bài 12. Miễn dịch ở động vật</span>
+              <span class="lesson-sub">Miễn dịch không đặc hiệu &amp; đặc hiệu, tiêm phòng vaccine, dị ứng &amp; tự miễn</span>
+            </span>
+          </a>
+          <a class="lesson-link" href="Bai_13_Bai_tiet_va_can_bang_noi_moi.html">
+            <span class="lesson-text">
+              <span>Bài 13. Bài tiết và cân bằng nội môi</span>
+              <span class="lesson-sub">Cấu tạo nephron, tạo nước tiểu, điều hòa áp suất thẩm thấu, đường huyết &amp; pH</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-heading"><span class="number">2</span> Bài tập và ôn tập (Bài 1 – Bài 13)</h2>
+        <p class="section-desc">Hệ thống bài tập bám sát Chương 1 giúp ôn luyện theo từng chủ đề và làm đề kiểm tra thử bấm giờ chuẩn cấu trúc GDPT 2018.</p>
+        <div class="practice-area">
+          <a class="practice-link" href="Bai_tap_on_tap_Sinh_hoc_11_Cuoi_HKI.html">
+            <span class="practice-left">
+              <span class="practice-icon">✎</span>
+              <span class="lesson-text">
+                <span>1. Bài tập ôn tập cuối học kì I (Tổng hợp Bài 1 – Bài 13)</span>
+                <span class="lesson-sub">32 câu Trắc nghiệm + 6 câu Đúng/Sai • Lọc theo từng bài • Kiểm tra đáp án &amp; giải thích ngay</span>
+              </span>
+            </span>
+            <span class="practice-badge">Tự luyện</span>
+          </a>
+
+          <a class="practice-link" href="Kiem_tra_thu_Sinh_hoc_11_Cuoi_HKI_De_1.html">
+            <span class="practice-left">
+              <span class="practice-icon">⏱</span>
+              <span class="lesson-text">
+                <span>2. Kiểm tra thử cuối học kì I – Đề số 1</span>
+                <span class="lesson-sub">45 phút • 16 câu Trắc nghiệm (4,0đ) + 4 câu Đúng/Sai (4,0đ) + 4 câu Trả lời ngắn (2,0đ) • Xáo đề tự động</span>
+              </span>
+            </span>
+            <span class="practice-badge">Đề thi thử 1</span>
+          </a>
+
+          <a class="practice-link" href="Kiem_tra_thu_Sinh_hoc_11_Cuoi_HKI_De_2.html">
+            <span class="practice-left">
+              <span class="practice-icon">★</span>
+              <span class="lesson-text">
+                <span>3. Kiểm tra thử cuối học kì I – Đề số 2 (Thông hiểu &amp; Vận dụng)</span>
+                <span class="lesson-sub">45 phút • Bộ câu hỏi hoàn toàn mới bám sát Bài 1 – 13 • Tự chấm điểm &amp; xem lời giải chi tiết</span>
+              </span>
+            </span>
+            <span class="practice-badge">Đề thi thử 2</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Ôn tập kiến thức Sinh học 11 (Bài 1 – Bài 13) – Bộ sách Kết nối tri thức với cuộc sống
+    </footer>
+  </div>
+</body>
+</html>

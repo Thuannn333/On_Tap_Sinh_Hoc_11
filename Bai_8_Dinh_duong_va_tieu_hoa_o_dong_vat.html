@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 8. Dinh dưỡng và tiêu hóa ở động vật | Sinh học 11 KNTT</title>
+<style>
+:root{
+  --forest:#164a37;--green:#247a57;--teal:#0f766e;--mint:#e9f7f0;--ink:#20342c;--muted:#5b7167;
+  --line:#d5e6dc;--paper:#ffffff;--bg:#f2f8f4;--gold:#fff2c2;--good-bg:#e7f7ee;--good:#166534;
+  --bad-bg:#fef2f2;--bad:#b91c1c;--shadow:0 8px 24px rgba(22,74,55,0.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#18523c,#369069);color:#fff;padding:38px 18px 34px;text-align:center}
+header .top-bar{max-width:1100px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header .back-btn{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);transition:.18s}
+header .back-btn:hover{background:rgba(255,255,255,0.28)}
+header .tag{display:inline-block;border:1px solid rgba(255,255,255,0.5);border-radius:30px;padding:4px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+header h1{max-width:960px;margin:14px auto 8px;font-size:clamp(25px,4vw,38px);line-height:1.22}
+header p{margin:0 auto;max-width:820px;color:#e6f7ee}
+.wrap{max-width:1100px;margin:22px auto;padding:0 18px 54px}
+nav{position:sticky;top:8px;z-index:10;background:rgba(255,255,255,0.94);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;box-shadow:var(--shadow)}
+nav a{color:var(--forest);text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 11px;border-radius:8px;transition:.15s}
+nav a:hover{background:var(--mint)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0;box-shadow:var(--shadow);scroll-margin-top:86px}
+h2.section{display:flex;align-items:center;gap:12px;color:var(--forest);font-size:22px;margin:0 0 16px}
+.num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:11px;background:var(--mint);color:var(--green);font-weight:800;font-size:17px}
+h3{color:#1d6347;margin:18px 0 8px;font-size:18px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+.key{background:var(--gold);padding:1px 6px;border-radius:5px;font-weight:700;color:#734c00}
+.note{border-left:4px solid var(--green);background:#eef9f3;padding:12px 15px;border-radius:8px;margin:14px 0}
+.warn{border-left:4px solid #d97706;background:#fffbeb;padding:12px 15px;border-radius:8px;margin:14px 0}
+.formula{background:#f4fbf7;border:1px dashed #7ebc9e;border-radius:10px;padding:12px 16px;text-align:center;font-weight:700;color:var(--forest);margin:12px 0;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fafdfb}
+.card h3{margin:0 0 6px;font-size:16.5px}
+.pill{display:inline-block;background:var(--mint);color:var(--forest);padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--mint);color:var(--forest);font-weight:700}
+tr:nth-child(even) td{background:#fbfefd}
+.table-wrap{overflow-x:auto}
+.qbox{border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0;background:#fcfefd}
+.qtitle{font-weight:700;margin-bottom:10px;color:var(--forest)}
+.option{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:8px;margin:5px 0;cursor:pointer;border:1px solid transparent;transition:.15s}
+.option:hover{background:#eff8f3}
+.option input{margin-top:4px;accent-color:var(--green);flex:none}
+.option.correct{background:var(--good-bg);border-color:#86efac;color:var(--good);font-weight:600}
+.option.wrong{background:var(--bad-bg);border-color:#fca5a5;color:var(--bad)}
+.tfrow{padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}
+.tfrow.correct{background:var(--good-bg);border-color:#86efac}
+.tfrow.wrong{background:var(--bad-bg);border-color:#fca5a5}
+.tfcontrols{display:flex;gap:18px;margin-top:7px}
+.tfcontrols label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.tfcontrols input{accent-color:var(--green)}
+.feedback{display:none;margin-top:9px;padding:9px 12px;border-radius:8px;font-size:14.5px}
+.feedback.show{display:block}
+.feedback.good{background:var(--good-bg);color:var(--good)}
+.feedback.bad{background:var(--bad-bg);color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:9px;padding:10px 18px;font-weight:700;font-size:14.5px;cursor:pointer;transition:.15s}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--forest)}
+.btn-secondary{background:#e4f2ea;color:var(--forest)}
+.btn-secondary:hover{background:#d2e9dc}
+#score{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--mint);border:1px solid #9fd4b8;color:var(--forest);font-weight:700;font-size:16px}
+.lesson-footer-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.nav-pill{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--forest);text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 3px 10px rgba(22,74,55,0.06)}
+.nav-pill:hover{background:var(--mint);border-color:#8cc4a6}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:28px}
+@media (max-width:780px){
+  .grid,.grid-3{grid-template-columns:1fr}
+  .panel{padding:18px}
+  h2.section{font-size:19.5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <a class="back-btn" href="Trang_Chu_11.html">← Về trang chủ</a>
+    <span class="tag">Chương 1 • Bài 8 • Sinh học 11 KNTT</span>
+  </div>
+  <h1>Bài 8. Dinh dưỡng và tiêu hóa ở động vật</h1>
+  <p>4 giai đoạn dinh dưỡng, tiến hóa các hình thức tiêu hóa (nội bào – túi – ống), tiêu hóa ở người và phòng bệnh đường tiêu hóa.</p>
+</header>
+
+<div class="wrap">
+  <nav>
+    <a href="#giai-doan">1. Quá trình dinh dưỡng</a>
+    <a href="#hinh-thuc">2. Các hình thức tiêu hóa</a>
+    <a href="#o-nguoi">3. Tiêu hóa ở người</a>
+    <a href="#phong-benh">4. Dinh dưỡng & Phòng bệnh</a>
+    <a href="#luyen-tap">Luyện tập nhanh</a>
+  </nav>
+
+  <section class="panel" id="giai-doan">
+    <h2 class="section"><span class="num">1</span> 4 giai đoạn của quá trình dinh dưỡng ở động vật</h2>
+    
+        <p>Động vật là sinh vật <span class="key">dị dưỡng</span>, phải lấy thức ăn từ môi trường để biến đổi thành chất dinh dưỡng cung cấp cho tế bào. Quá trình dinh dưỡng gồm 4 giai đoạn nối tiếp nhau:</p>
+        <div class="grid">
+          <div class="card">
+            <span class="pill">Giai đoạn 1 &amp; 2</span>
+            <h3>Lấy thức ăn → Tiêu hóa</h3>
+            <ul>
+              <li><strong>Lấy thức ăn:</strong> ăn lọc (trai, sò, cá voi tấm sừng), ăn hút (muỗi, bướm, ong), ăn thức ăn rắn kích cỡ khác nhau (thú ăn thịt, ăn cỏ, người).</li>
+              <li><strong>Tiêu hóa thức ăn:</strong> biến đổi cơ học (nhai, nghiền, co bóp) và hóa học (nhờ enzim thủy phân) các chất phức tạp thành chất dinh dưỡng đơn giản.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill">Giai đoạn 3 &amp; 4</span>
+            <h3>Hấp thụ → Đồng hóa &amp; Sử dụng</h3>
+            <ul>
+              <li><strong>Hấp thụ:</strong> đưa các chất đơn giản (glucôzơ, axit amin, axit béo, glixêrol, vitamin, khoáng) qua thành cơ quan tiêu hóa vào máu/bạch huyết.</li>
+              <li><strong>Đồng hóa &amp; Sử dụng:</strong> tế bào dùng chất dinh dưỡng để tổng hợp chất mới và hô hấp tạo ATP. Chất không tiêu hóa được thải ra ngoài (phân).</li>
+            </ul>
+          </div>
+        </div>
+        
+  </section>
+
+  <section class="panel" id="hinh-thuc">
+    <h2 class="section"><span class="num">2</span> Tiến hóa của các hình thức tiêu hóa ở động vật</h2>
+    
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nhóm động vật</th>
+                <th>Cơ quan tiêu hóa</th>
+                <th>Hình thức &amp; Cơ chế tiêu hóa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Động vật đơn bào</strong> (trùng biến hình, trùng giày)</td>
+                <td>Chưa có cơ quan tiêu hóa.</td>
+                <td><strong>Tiêu hóa nội bào:</strong> thực bào tạo không bào tiêu hóa → lizôxôm gắn vào tiết enzim thủy phân thức ăn ngay trong tế bào.</td>
+              </tr>
+              <tr>
+                <td><strong>Ruột khoang, Giun dẹp</strong> (thủy tức, sứa, sán lá)</td>
+                <td><strong>Túi tiêu hóa</strong> (chỉ có 1 lỗ vừa là miệng vừa là hậu môn).</td>
+                <td><strong>Tiêu hóa ngoại bào kết hợp nội bào:</strong> tế bào thành túi tiết enzim phân giải dở dang trong lòng túi, sau đó tế bào thực bào tiêu hóa tiếp bên trong.</td>
+              </tr>
+              <tr>
+                <td><strong>Giun tròn, Giun đốt, Chân khớp, Động vật có xương sống</strong></td>
+                <td><strong>Ống tiêu hóa</strong> (từ miệng đến hậu môn, phân hóa chức năng) + tuyến tiêu hóa.</td>
+                <td><strong>Chỉ tiêu hóa ngoại bào</strong> (cơ học + hóa học). Thức ăn đi theo <strong>một chiều</strong>, không trộn lẫn chất thải, dịch tiêu hóa không bị pha loãng → <strong>hiệu quả cao nhất</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+  </section>
+
+  <section class="panel" id="o-nguoi">
+    <h2 class="section"><span class="num">3</span> Quá trình tiêu hóa và hấp thụ trong ống tiêu hóa ở người</h2>
+    
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cơ quan</th>
+                <th>Tiêu hóa cơ học</th>
+                <th>Tiêu hóa hóa học &amp; Hấp thụ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Khoang miệng</strong></td>
+                <td>Răng cắn, xé, nhai; lưỡi đảo trộn thức ăn.</td>
+                <td>Enzim <strong>amilaza</strong> (nước bọt) thủy phân một phần tinh bột chín → đường mantôzơ.</td>
+              </tr>
+              <tr>
+                <td><strong>Dạ dày</strong></td>
+                <td>Co bóp, nhào trộn thức ăn thành vị trấp.</td>
+                <td>Dịch vị chứa <strong>HCl</strong> (diệt khuẩn, hoạt hóa pepsinôgen) và enzim <strong>pepsin</strong> phân giải prôtêin thành chuỗi pôlipeptit ngắn.</td>
+              </tr>
+              <tr>
+                <td><strong>Ruột non (Quan trọng nhất)</strong></td>
+                <td>Nhu động ruột đẩy và trộn thức ăn với dịch tiêu hóa.</td>
+                <td>Dịch tụy, dịch ruột và dịch mật (nhũ tương hóa lipit) tiêu hóa <strong>hoàn toàn</strong> cacbohiđrat → đường đơn, prôtêin → axit amin, lipit → axit béo + glixêrol. <strong>Hấp thụ chủ yếu</strong> nhờ niêm mạc có nhiều nếp gấp, lông ruột và vi nhung mao làm tăng cực lớn diện tích bề mặt.</td>
+              </tr>
+              <tr>
+                <td><strong>Ruột già</strong></td>
+                <td>Nhu động đẩy chất bã xuống trực tràng.</td>
+                <td>Hấp thụ lại nước, muối khoáng, một số vitamin (do vi khuẩn có lợi tổng hợp) và tạo phân thải ra ngoài.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note"><strong>Đặc điểm thích nghi theo thức ăn:</strong> Thú ăn thực vật (trâu, bò, thỏ) thường có <strong>ruột non rất dài</strong> và <strong>manh tràng phát triển</strong> (hoặc dạ dày 4 ngăn ở động vật nhai lại chứa vi sinh vật phân giải xenlulôzơ) vì thức ăn thực vật nghèo dinh dưỡng và khó tiêu hóa hơn thịt.</div>
+        
+  </section>
+
+  <section class="panel" id="phong-benh">
+    <h2 class="section"><span class="num">4</span> Chế độ dinh dưỡng hợp lí và Phòng bệnh đường tiêu hóa</h2>
+    
+        <ul>
+          <li><strong>Chế độ ăn cân bằng:</strong> cung cấp đủ năng lượng và đủ 4 nhóm chất (tinh bột, chất đạm, chất béo, vitamin &amp; khoáng chất + chất xơ), uống đủ nước, phù hợp lứa tuổi và mức độ vận động.</li>
+          <li><strong>Một số bệnh tiêu hóa thường gặp:</strong>
+            <ul>
+              <li><em>Viêm loét dạ dày – tá tràng:</em> thường do vi khuẩn <em>Helicobacter pylori</em>, ăn uống thất thường, căng thẳng kéo dài, lạm dụng thuốc giảm đau.</li>
+              <li><em>Tiêu chảy, ngộ độc thực phẩm:</em> do ăn thức ăn ôi thiu, nhiễm vi khuẩn/độc tố, mất vệ sinh.</li>
+              <li><em>Táo bón:</em> do ít ăn chất xơ (rau xanh, trái cây), uống ít nước, ít vận động.</li>
+            </ul>
+          </li>
+          <li><strong>Phòng tránh:</strong> ăn chín uống sôi, rửa tay trước khi ăn, ăn đúng giờ, hạn chế đồ ăn nhanh/quá cay/rượu bia, tẩy giun định kì.</li>
+        </ul>
+        
+  </section>
+
+  <section class="panel" id="luyen-tap">
+    <h2 class="section"><span class="num">✓</span> Luyện tập củng cố cuối bài</h2>
+    <p>Hoàn thành <strong>5 câu trắc nghiệm nhiều lựa chọn</strong> và <strong>1 câu Đúng/Sai (4 ý)</strong> dưới đây rồi bấm <em>Kiểm tra kết quả</em> để tự đánh giá.</p>
+    <h3>Phần I. Trắc nghiệm nhiều lựa chọn</h3>
+    <div id="mcq"></div>
+    <h3>Phần II. Trắc nghiệm Đúng / Sai</h3>
+    <p><strong>Câu 6.</strong> Xét các nhận định sau về tiêu hóa và dinh dưỡng ở động vật:</p>
+    <div id="tf"></div>
+    <div class="feedback" id="tfFeedback"></div>
+    <div class="actions">
+      <button class="btn-primary" onclick="checkAll()">Kiểm tra kết quả</button>
+      <button class="btn-secondary" onclick="resetAll()">Làm lại</button>
+    </div>
+    <div id="score"></div>
+  </section>
+
+  <div class="lesson-footer-nav">
+    <a class="nav-pill" href="Bai_7_Thuc_hanh_ho_hap_o_thuc_vat.html">← Bài 7. TH Hô hấp ở thực vật</a>
+    <a class="nav-pill" href="Trang_Chu_11.html">⌂ Trang chủ</a>
+    <a class="nav-pill" href="Bai_9_Ho_hap_o_dong_vat.html">Bài 9. Hô hấp ở động vật →</a>
+  </div>
+
+  <footer>Ôn tập kiến thức Sinh học 11 (Bài 1 – Bài 13) – Bộ sách Kết nối tri thức với cuộc sống</footer>
+</div>
+
+<script>
+const questions = [{"q": "Quá trình dinh dưỡng ở động vật diễn ra theo trình tự đúng của 4 giai đoạn nào sau đây?", "a": ["Lấy thức ăn → Hấp thụ → Tiêu hóa → Đồng hóa.", "Lấy thức ăn → Tiêu hóa → Hấp thụ → Đồng hóa và sử dụng.", "Tiêu hóa → Lấy thức ăn → Đồng hóa → Hấp thụ.", "Hấp thụ → Tiêu hóa → Lấy thức ăn → Đồng hóa."], "k": 1, "why": "Động vật lấy thức ăn vào, tiêu hóa thành chất đơn giản, hấp thụ vào máu rồi tế bào mới đồng hóa và sử dụng."}, {"q": "Loài động vật nào sau đây tiêu hóa thức ăn bằng hình thức túi tiêu hóa (kết hợp ngoại bào và nội bào)?", "a": ["Trùng biến hình.", "Thủy tức.", "Giun đất.", "Chim bồ câu."], "k": 1, "why": "Thủy tức (ngành Ruột khoang) có túi tiêu hóa; trùng biến hình tiêu hóa nội bào; giun đất và chim có ống tiêu hóa."}, {"q": "Ở người, cơ quan nào là nơi diễn ra cả quá trình tiêu hóa hóa học hoàn toàn nhất và hấp thụ chất dinh dưỡng chủ yếu?", "a": ["Khoang miệng.", "Dạ dày.", "Ruột non.", "Ruột già."], "k": 2, "why": "Ruột non có đầy đủ enzim từ dịch tụy, dịch ruột, dịch mật và có diện tích bề mặt cực lớn (nếp gấp, lông ruột, vi nhung mao) để hấp thụ."}, {"q": "Vì sao tiêu hóa ở động vật có ống tiêu hóa đạt hiệu quả cao hơn hẳn so với túi tiêu hóa?", "a": ["Vì thức ăn đi theo một chiều, không trộn lẫn chất thải và dịch tiêu hóa không bị pha loãng.", "Vì ống tiêu hóa có khả năng tự quang hợp tạo thức ăn.", "Vì ống tiêu hóa chỉ sử dụng tiêu hóa nội bào.", "Vì thức ăn không cần nghiền nát vẫn hấp thụ trực tiếp được."], "k": 0, "why": "Ống tiêu hóa phân hóa từng bộ phận chuyên biệt, thức ăn đi một chiều, dịch tiêu hóa tập trung không bị pha loãng."}, {"q": "Ở dạ dày người, loại đại phân tử hữu cơ nào bắt đầu được tiêu hóa hóa học nhờ enzim pepsin?", "a": ["Tinh bột.", "Prôtêin.", "Lipit.", "Xenlulôzơ."], "k": 1, "why": "Enzim pepsin trong dịch vị (môi trường axit HCl) thủy phân prôtêin thành các chuỗi pôlipeptit ngắn."}];
+const tfItems = [["a) Động vật đơn bào như trùng giày, trùng biến hình chỉ có hình thức tiêu hóa nội bào nhờ không bào tiêu hóa và lizôxôm.", true, "Đúng – động vật đơn bào chưa có cơ quan tiêu hóa nên chỉ tiêu hóa nội bào."], ["b) Dịch mật do gan tiết ra chứa rất nhiều enzim tiêu hóa trực tiếp prôtêin.", false, "Sai – dịch mật không chứa enzim tiêu hóa mà chứa muối mật giúp nhũ tương hóa lipit thành giọt nhỏ."], ["c) Ruột non người có cấu tạo nhiều nếp gấp, lông ruột và vi nhung mao giúp tăng mạnh diện tích tiếp xúc để hấp thụ chất dinh dưỡng.", true, "Đúng – cấu trúc này làm tăng diện tích hấp thụ lên hàng trăm mét vuông."], ["d) Thú ăn thịt thường có ruột non dài hơn rất nhiều so với thú ăn thực vật có cùng kích thước cơ thể.", false, "Sai – ngược lại, thú ăn thực vật mới có ruột rất dài do thức ăn thực vật nghèo dinh dưỡng và khó tiêu hóa."]];
+
+const mcq = document.getElementById("mcq");
+questions.forEach((q, i) => {
+  const box = document.createElement("div");
+  box.className = "qbox";
+  box.id = "q" + i;
+  box.innerHTML = `<div class="qtitle">Câu ${i + 1}. ${q.q}</div><div>${q.a.map((opt, j) => `<label class="option"><input type="radio" name="q${i}" value="${j}"><span><strong>${"ABCD"[j]}.</strong> ${opt}</span></label>`).join("")}</div><div class="feedback" id="f${i}"></div>`;
+  mcq.appendChild(box);
+});
+
+const tf = document.getElementById("tf");
+tfItems.forEach((item, i) => {
+  const row = document.createElement("div");
+  row.className = "tfrow";
+  row.id = "tf" + i;
+  row.innerHTML = `<div>${item[0]}</div><div class="tfcontrols"><label><input type="radio" name="tf${i}" value="true"> Đúng</label><label><input type="radio" name="tf${i}" value="false"> Sai</label></div>`;
+  tf.appendChild(row);
+});
+
+function sound(ok){
+  try{
+    const C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return;
+    const c = new C(), o = c.createOscillator(), g = c.createGain();
+    o.connect(g); g.connect(c.destination);
+    o.type = "sine";
+    o.frequency.setValueAtTime(ok ? 660 : 230, c.currentTime);
+    if(ok) o.frequency.setValueAtTime(880, c.currentTime + 0.12);
+    g.gain.setValueAtTime(0.001, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.11, c.currentTime + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.28);
+    o.start(); o.stop(c.currentTime + 0.29);
+    o.onended = () => c.close();
+  }catch(e){}
+}
+
+function checkQuestion(i){
+  const q = questions[i];
+  const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+  const f = document.getElementById("f" + i);
+  document.querySelectorAll(`#q${i} .option`).forEach((el, j) => {
+    el.classList.remove("correct", "wrong");
+    if(j === q.k) el.classList.add("correct");
+    if(chosen && j === Number(chosen.value) && j !== q.k) el.classList.add("wrong");
+  });
+  const ok = !!chosen && Number(chosen.value) === q.k;
+  f.className = "feedback show " + (ok ? "good" : "bad");
+  f.textContent = ok
+    ? "✓ Chính xác! " + q.why
+    : (chosen ? "✗ Chưa đúng. " : "Bạn chưa chọn đáp án. ") + "Đáp án đúng là " + "ABCD"[q.k] + ". " + q.why;
+  return ok;
+}
+
+function checkTF(){
+  let count = 0;
+  const keys = [];
+  tfItems.forEach((item, i) => {
+    const chosen = document.querySelector(`input[name="tf${i}"]:checked`);
+    const row = document.getElementById("tf" + i);
+    row.classList.remove("correct", "wrong");
+    if(chosen && (chosen.value === "true") === item[1]){
+      count++;
+      row.classList.add("correct");
+    } else {
+      row.classList.add("wrong");
+    }
+    keys.push(`${"abcd"[i]}) ${item[1] ? "Đúng" : "Sai"} (${item[2]})`);
+  });
+  const f = document.getElementById("tfFeedback");
+  f.className = "feedback show " + (count === 4 ? "good" : "bad");
+  f.innerHTML = `<strong>Kết quả phần Đúng/Sai: ${count}/4 ý đúng.</strong><br>${keys.join("<br>")}`;
+  return count;
+}
+
+function checkAll(){
+  let total = 0;
+  questions.forEach((_, i) => { if(checkQuestion(i)) total++; });
+  total += checkTF();
+  const s = document.getElementById("score");
+  s.style.display = "block";
+  s.textContent = `Tổng kết quả: ${total}/9 ý đúng. ` + (total >= 8 ? "Xuất sắc! Bạn đã nắm vững kiến thức bài này." : total >= 5 ? "Khá tốt! Hãy xem lại các câu chưa đúng để nhớ kỹ hơn." : "Hãy đọc lại phần tóm tắt kiến thức bên trên và thử lại nhé.");
+  sound(total >= 7);
+}
+
+function resetAll(){
+  questions.forEach((_, i) => {
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(x => x.checked = false);
+    document.querySelectorAll(`#q${i} .option`).forEach(el => el.classList.remove("correct", "wrong"));
+    const f = document.getElementById("f" + i);
+    f.className = "feedback"; f.textContent = "";
+  });
+  tfItems.forEach((_, i) => {
+    document.querySelectorAll(`input[name="tf${i}"]`).forEach(x => x.checked = false);
+    document.getElementById("tf" + i).classList.remove("correct", "wrong");
+  });
+  const tfF = document.getElementById("tfFeedback");
+  tfF.className = "feedback"; tfF.textContent = "";
+  document.getElementById("score").style.display = "none";
+}
+</script>
+</body>
+</html>

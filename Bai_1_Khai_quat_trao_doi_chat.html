@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 1. Khái quát về trao đổi chất và chuyển hóa năng lượng ở sinh vật | Sinh học 11 KNTT</title>
+<style>
+:root{
+  --forest:#164a37;--green:#247a57;--teal:#0f766e;--mint:#e9f7f0;--ink:#20342c;--muted:#5b7167;
+  --line:#d5e6dc;--paper:#ffffff;--bg:#f2f8f4;--gold:#fff2c2;--good-bg:#e7f7ee;--good:#166534;
+  --bad-bg:#fef2f2;--bad:#b91c1c;--shadow:0 8px 24px rgba(22,74,55,0.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#18523c,#369069);color:#fff;padding:38px 18px 34px;text-align:center}
+header .top-bar{max-width:1100px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header .back-btn{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);transition:.18s}
+header .back-btn:hover{background:rgba(255,255,255,0.28)}
+header .tag{display:inline-block;border:1px solid rgba(255,255,255,0.5);border-radius:30px;padding:4px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+header h1{max-width:960px;margin:14px auto 8px;font-size:clamp(25px,4vw,38px);line-height:1.22}
+header p{margin:0 auto;max-width:820px;color:#e6f7ee}
+.wrap{max-width:1100px;margin:22px auto;padding:0 18px 54px}
+nav{position:sticky;top:8px;z-index:10;background:rgba(255,255,255,0.94);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;box-shadow:var(--shadow)}
+nav a{color:var(--forest);text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 11px;border-radius:8px;transition:.15s}
+nav a:hover{background:var(--mint)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0;box-shadow:var(--shadow);scroll-margin-top:86px}
+h2.section{display:flex;align-items:center;gap:12px;color:var(--forest);font-size:22px;margin:0 0 16px}
+.num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:11px;background:var(--mint);color:var(--green);font-weight:800;font-size:17px}
+h3{color:#1d6347;margin:18px 0 8px;font-size:18px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+.key{background:var(--gold);padding:1px 6px;border-radius:5px;font-weight:700;color:#734c00}
+.note{border-left:4px solid var(--green);background:#eef9f3;padding:12px 15px;border-radius:8px;margin:14px 0}
+.warn{border-left:4px solid #d97706;background:#fffbeb;padding:12px 15px;border-radius:8px;margin:14px 0}
+.formula{background:#f4fbf7;border:1px dashed #7ebc9e;border-radius:10px;padding:12px 16px;text-align:center;font-weight:700;color:var(--forest);margin:12px 0;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fafdfb}
+.card h3{margin:0 0 6px;font-size:16.5px}
+.pill{display:inline-block;background:var(--mint);color:var(--forest);padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--mint);color:var(--forest);font-weight:700}
+tr:nth-child(even) td{background:#fbfefd}
+.table-wrap{overflow-x:auto}
+.qbox{border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0;background:#fcfefd}
+.qtitle{font-weight:700;margin-bottom:10px;color:var(--forest)}
+.option{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:8px;margin:5px 0;cursor:pointer;border:1px solid transparent;transition:.15s}
+.option:hover{background:#eff8f3}
+.option input{margin-top:4px;accent-color:var(--green);flex:none}
+.option.correct{background:var(--good-bg);border-color:#86efac;color:var(--good);font-weight:600}
+.option.wrong{background:var(--bad-bg);border-color:#fca5a5;color:var(--bad)}
+.tfrow{padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}
+.tfrow.correct{background:var(--good-bg);border-color:#86efac}
+.tfrow.wrong{background:var(--bad-bg);border-color:#fca5a5}
+.tfcontrols{display:flex;gap:18px;margin-top:7px}
+.tfcontrols label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.tfcontrols input{accent-color:var(--green)}
+.feedback{display:none;margin-top:9px;padding:9px 12px;border-radius:8px;font-size:14.5px}
+.feedback.show{display:block}
+.feedback.good{background:var(--good-bg);color:var(--good)}
+.feedback.bad{background:var(--bad-bg);color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:9px;padding:10px 18px;font-weight:700;font-size:14.5px;cursor:pointer;transition:.15s}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--forest)}
+.btn-secondary{background:#e4f2ea;color:var(--forest)}
+.btn-secondary:hover{background:#d2e9dc}
+#score{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--mint);border:1px solid #9fd4b8;color:var(--forest);font-weight:700;font-size:16px}
+.lesson-footer-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.nav-pill{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--forest);text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 3px 10px rgba(22,74,55,0.06)}
+.nav-pill:hover{background:var(--mint);border-color:#8cc4a6}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:28px}
+@media (max-width:780px){
+  .grid,.grid-3{grid-template-columns:1fr}
+  .panel{padding:18px}
+  h2.section{font-size:19.5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <a class="back-btn" href="Trang_Chu_11.html">← Về trang chủ</a>
+    <span class="tag">Chương 1 • Bài 1 • Sinh học 11 KNTT</span>
+  </div>
+  <h1>Bài 1. Khái quát về trao đổi chất và chuyển hóa năng lượng ở sinh vật</h1>
+  <p>Vai trò sống còn, các dấu hiệu đặc trưng, 3 giai đoạn chuyển hóa năng lượng và phương thức tự dưỡng – dị dưỡng.</p>
+</header>
+
+<div class="wrap">
+  <nav>
+    <a href="#vai-tro">1. Vai trò & Dấu hiệu</a>
+    <a href="#giai-doan">2. Chuyển hóa năng lượng</a>
+    <a href="#phuong-thuc">3. Tự dưỡng & Dị dưỡng</a>
+    <a href="#luyen-tap">Luyện tập nhanh</a>
+  </nav>
+
+  <section class="panel" id="vai-tro">
+    <h2 class="section"><span class="num">1</span> Vai trò và dấu hiệu đặc trưng của trao đổi chất và chuyển hóa năng lượng</h2>
+    
+        <p><span class="key">Trao đổi chất và chuyển hóa năng lượng</span> là tập hợp tất cả các quá trình sinh vật lấy chất từ môi trường, biến đổi chúng bên trong cơ thể kèm theo chuyển hóa năng lượng và thải các chất không cần thiết ra ngoài.</p>
+        <div class="grid">
+          <div class="card">
+            <span class="pill">Vai trò cốt lõi</span>
+            <h3>Đảm bảo sự tồn tại và phát triển</h3>
+            <ul>
+              <li><strong>Cung cấp nguyên liệu</strong> cấu tạo nên tế bào, mô, cơ quan (tổng hợp prôtêin, lipit, axit nuclêic...).</li>
+              <li><strong>Cung cấp năng lượng</strong> (chủ yếu dưới dạng <strong>ATP</strong>) cho mọi hoạt động sống: vận động, sinh trưởng, sinh sản, cảm ứng...</li>
+              <li><strong>Đào thải chất dư thừa, chất độc</strong> ra ngoài, giúp duy trì ổn định môi trường trong cơ thể.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill">4 dấu hiệu đặc trưng</span>
+            <h3>Nhận diện quá trình trao đổi chất</h3>
+            <ol>
+              <li><strong>Tiếp nhận và vận chuyển các chất</strong> từ môi trường vào cơ thể và đến từng tế bào.</li>
+              <li><strong>Biến đổi các chất kèm chuyển hóa năng lượng</strong> ở tế bào (gồm <em>đồng hóa</em> và <em>dị hóa</em>).</li>
+              <li><strong>Thải các chất</strong> dư thừa, độc hại ra môi trường.</li>
+              <li><strong>Điều hòa</strong> bởi hệ thần kinh, hoocmôn (động vật) hoặc hoocmôn thực vật.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="note"><strong>Lưu ý mối quan hệ Đồng hóa – Dị hóa:</strong> <em>Đồng hóa</em> là quá trình tổng hợp chất phức tạp từ chất đơn giản và <strong>tích lũy năng lượng</strong>; <em>Dị hóa</em> là quá trình phân giải chất phức tạp thành chất đơn giản và <strong>giải phóng năng lượng</strong>. Hai quá trình diễn ra song song, đối lập nhưng thống nhất.</div>
+        
+  </section>
+
+  <section class="panel" id="giai-doan">
+    <h2 class="section"><span class="num">2</span> Các giai đoạn chuyển hóa năng lượng & Mối quan hệ tế bào – cơ thể</h2>
+    
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill">Giai đoạn 1</span>
+            <h3>Tổng hợp</h3>
+            <p>Sinh vật tự dưỡng thu nhận năng lượng (chủ yếu là <strong>quang năng</strong> từ ánh sáng Mặt Trời) chuyển thành <strong>hóa năng</strong> tích lũy trong các hợp chất hữu cơ.</p>
+          </div>
+          <div class="card">
+            <span class="pill">Giai đoạn 2</span>
+            <h3>Phân giải</h3>
+            <p>Hô hấp tế bào phân giải hợp chất hữu cơ, giải phóng hóa năng và tích lũy một phần dưới dạng dễ sử dụng là <strong>ATP</strong> (một phần tỏa ra dạng nhiệt).</p>
+          </div>
+          <div class="card">
+            <span class="pill">Giai đoạn 3</span>
+            <h3>Huy động năng lượng</h3>
+            <p>Năng lượng từ <strong>ATP</strong> được huy động trực tiếp cho các hoạt động sống: tổng hợp chất mới, vận chuyển chủ động, co cơ, sinh công cơ học, dẫn truyền xung thần kinh.</p>
+          </div>
+        </div>
+        <h3>Mối quan hệ giữa trao đổi chất ở cấp độ tế bào và cấp độ cơ thể</h3>
+        <ul>
+          <li><strong>Cấp độ cơ thể</strong> (thông qua hệ tiêu hóa, hô hấp, tuần hoàn, bài tiết ở động vật; hệ rễ, mạch dẫn, lá ở thực vật) tiếp nhận chất từ môi trường và vận chuyển đến từng tế bào, đồng thời thu gom chất thải từ tế bào đưa ra ngoài.</li>
+          <li><strong>Cấp độ tế bào</strong> thực hiện các phản ứng chuyển hóa (quang hợp, hô hấp tế bào, tổng hợp prôtêin...) tạo năng lượng và vật chất duy trì hoạt động của toàn cơ thể.</li>
+        </ul>
+        
+  </section>
+
+  <section class="panel" id="phuong-thuc">
+    <h2 class="section"><span class="num">3</span> Các phương thức trao đổi chất và chuyển hóa năng lượng</h2>
+    
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tiêu chí</th>
+                <th>Sinh vật tự dưỡng</th>
+                <th>Sinh vật dị dưỡng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nguồn cacbon &amp; thức ăn</strong></td>
+                <td>Tự tổng hợp chất hữu cơ từ chất vô cơ (CO<sub>2</sub>, H<sub>2</sub>O, khoáng).</td>
+                <td>Lấy chất hữu cơ có sẵn từ sinh vật khác.</td>
+              </tr>
+              <tr>
+                <td><strong>Phân loại &amp; Ví dụ</strong></td>
+                <td>
+                  • <strong>Quang tự dưỡng</strong> (dùng ánh sáng): thực vật, tảo, vi khuẩn lam.<br>
+                  • <strong>Hóa tự dưỡng</strong> (dùng năng lượng oxi hóa chất vô cơ): vi khuẩn nitrat hóa, vi khuẩn oxi hóa lưu huỳnh.
+                </td>
+                <td>Động vật, nấm, phần lớn vi khuẩn, một số thực vật kí sinh không có diệp lục (dây tơ hồng).</td>
+              </tr>
+              <tr>
+                <td><strong>Vai trò trong sinh giới</strong></td>
+                <td>Là <strong>sinh vật sản xuất</strong>: tạo chất hữu cơ và nguồn năng lượng khởi đầu cho chuỗi/lưới thức ăn, cung cấp O<sub>2</sub>, điều hòa khí hậu.</td>
+                <td>Là <strong>sinh vật tiêu thụ</strong> và <strong>sinh vật phân giải</strong>: tham gia tuần hoàn vật chất và dòng năng lượng trong hệ sinh thái.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="warn"><strong>Dễ nhầm lẫn:</strong> Không phải mọi sinh vật tự dưỡng đều quang hợp! Nhóm <em>vi khuẩn hóa tự dưỡng</em> (như vi khuẩn nitrat hóa) không cần ánh sáng mà lấy năng lượng từ phản ứng oxi hóa chất vô cơ để tổng hợp chất hữu cơ.</div>
+        
+  </section>
+
+  <section class="panel" id="luyen-tap">
+    <h2 class="section"><span class="num">✓</span> Luyện tập củng cố cuối bài</h2>
+    <p>Hoàn thành <strong>5 câu trắc nghiệm nhiều lựa chọn</strong> và <strong>1 câu Đúng/Sai (4 ý)</strong> dưới đây rồi bấm <em>Kiểm tra kết quả</em> để tự đánh giá.</p>
+    <h3>Phần I. Trắc nghiệm nhiều lựa chọn</h3>
+    <div id="mcq"></div>
+    <h3>Phần II. Trắc nghiệm Đúng / Sai</h3>
+    <p><strong>Câu 6.</strong> Xét các nhận định sau về trao đổi chất và chuyển hóa năng lượng ở sinh vật:</p>
+    <div id="tf"></div>
+    <div class="feedback" id="tfFeedback"></div>
+    <div class="actions">
+      <button class="btn-primary" onclick="checkAll()">Kiểm tra kết quả</button>
+      <button class="btn-secondary" onclick="resetAll()">Làm lại</button>
+    </div>
+    <div id="score"></div>
+  </section>
+
+  <div class="lesson-footer-nav">
+    <span></span>
+    <a class="nav-pill" href="Trang_Chu_11.html">⌂ Trang chủ</a>
+    <a class="nav-pill" href="Bai_2_Trao_doi_nuoc_va_khoang_o_thuc_vat.html">Bài 2. Trao đổi nước & khoáng →</a>
+  </div>
+
+  <footer>Ôn tập kiến thức Sinh học 11 (Bài 1 – Bài 13) – Bộ sách Kết nối tri thức với cuộc sống</footer>
+</div>
+
+<script>
+const questions = [{"q": "Quá trình biến đổi các chất đơn giản thành các chất phức tạp đặc trưng cho cơ thể đồng thời tích lũy năng lượng được gọi là gì?", "a": ["Dị hóa.", "Đồng hóa.", "Bài tiết.", "Hô hấp tế bào."], "k": 1, "why": "Đồng hóa tổng hợp chất phức tạp từ chất đơn giản và tích lũy năng lượng; dị hóa phân giải chất phức tạp và giải phóng năng lượng."}, {"q": "Trong 3 giai đoạn chuyển hóa năng lượng ở sinh giới, giai đoạn phân giải hợp chất hữu cơ nhằm tạo ra dạng năng lượng dễ sử dụng nào cho tế bào?", "a": ["Quang năng.", "Cơ năng.", "ATP.", "Nhiệt năng."], "k": 2, "why": "Quá trình phân giải (hô hấp tế bào) chuyển hóa năng trong chất hữu cơ thành năng lượng trong ATP để tế bào sử dụng trực tiếp."}, {"q": "Nhóm sinh vật nào sau đây thuộc phương thức quang tự dưỡng?", "a": ["Nấm men, giun đất, vi khuẩn lam.", "Thực vật, tảo lục, vi khuẩn lam.", "Vi khuẩn nitrat hóa, cây lúa, cá chép.", "Cây xanh, nấm hương, trùng biến hình."], "k": 1, "why": "Thực vật, tảo và vi khuẩn lam sử dụng ánh sáng Mặt Trời và CO2 để tổng hợp chất hữu cơ (quang tự dưỡng)."}, {"q": "Vì sao nói sinh vật tự dưỡng có vai trò nền tảng trong sinh giới?", "a": ["Vì chúng phân hủy toàn bộ xác chết động vật trong đất.", "Vì chúng chỉ sống được ở môi trường không có ánh sáng.", "Vì chúng chuyển hóa năng lượng vô sinh thành chất hữu cơ nuôi sống các sinh vật dị dưỡng và cung cấp O2.", "Vì chúng có tốc độ di chuyển nhanh nhất trong hệ sinh thái."], "k": 2, "why": "Sinh vật tự dưỡng (sinh vật sản xuất) tạo ra nguồn thức ăn hữu cơ và O2 duy trì sự sống của hầu hết sinh vật trên Trái Đất."}, {"q": "Dấu hiệu nào sau đây KHÔNG phải là dấu hiệu đặc trưng của trao đổi chất và chuyển hóa năng lượng ở sinh vật?", "a": ["Tiếp nhận các chất từ môi trường và vận chuyển trong cơ thể.", "Biến đổi các chất kèm chuyển hóa năng lượng trong tế bào.", "Thải các chất không cần thiết ra ngoài môi trường.", "Đá vôi bị nước mưa hòa tan và mài mòn theo thời gian."], "k": 3, "why": "Đá vôi bị hòa tan là hiện tượng hóa lí ở vật vô sinh, không phải quá trình trao đổi chất có điều hòa của sinh vật."}];
+const tfItems = [["a) Mọi hoạt động sống của cơ thể sinh vật đều trực tiếp hoặc gián tiếp cần đến năng lượng từ quá trình trao đổi chất.", true, "Đúng – trao đổi chất cung cấp vật chất và năng lượng ATP cho mọi hoạt động sống."], ["b) Trao đổi chất ở cấp độ tế bào diễn ra hoàn toàn độc lập, không liên quan đến trao đổi chất ở cấp độ cơ thể.", false, "Sai – hai cấp độ gắn bó mật thiết: cơ thể cung cấp nguyên liệu cho tế bào và đào thải chất cặn từ tế bào."], ["c) Vi khuẩn nitrat hóa thuộc nhóm sinh vật hóa tự dưỡng vì chúng sử dụng năng lượng từ phản ứng oxi hóa chất vô cơ để tổng hợp chất hữu cơ.", true, "Đúng – đây là ví dụ điển hình của sinh vật hóa tự dưỡng."], ["d) Trong quá trình dị hóa, toàn bộ năng lượng giải phóng từ phân giải chất hữu cơ đều được chuyển hóa thành ATP.", false, "Sai – chỉ một phần năng lượng tích lũy trong ATP, phần lớn còn lại tỏa ra dưới dạng nhiệt."]];
+
+const mcq = document.getElementById("mcq");
+questions.forEach((q, i) => {
+  const box = document.createElement("div");
+  box.className = "qbox";
+  box.id = "q" + i;
+  box.innerHTML = `<div class="qtitle">Câu ${i + 1}. ${q.q}</div><div>${q.a.map((opt, j) => `<label class="option"><input type="radio" name="q${i}" value="${j}"><span><strong>${"ABCD"[j]}.</strong> ${opt}</span></label>`).join("")}</div><div class="feedback" id="f${i}"></div>`;
+  mcq.appendChild(box);
+});
+
+const tf = document.getElementById("tf");
+tfItems.forEach((item, i) => {
+  const row = document.createElement("div");
+  row.className = "tfrow";
+  row.id = "tf" + i;
+  row.innerHTML = `<div>${item[0]}</div><div class="tfcontrols"><label><input type="radio" name="tf${i}" value="true"> Đúng</label><label><input type="radio" name="tf${i}" value="false"> Sai</label></div>`;
+  tf.appendChild(row);
+});
+
+function sound(ok){
+  try{
+    const C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return;
+    const c = new C(), o = c.createOscillator(), g = c.createGain();
+    o.connect(g); g.connect(c.destination);
+    o.type = "sine";
+    o.frequency.setValueAtTime(ok ? 660 : 230, c.currentTime);
+    if(ok) o.frequency.setValueAtTime(880, c.currentTime + 0.12);
+    g.gain.setValueAtTime(0.001, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.11, c.currentTime + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.28);
+    o.start(); o.stop(c.currentTime + 0.29);
+    o.onended = () => c.close();
+  }catch(e){}
+}
+
+function checkQuestion(i){
+  const q = questions[i];
+  const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+  const f = document.getElementById("f" + i);
+  document.querySelectorAll(`#q${i} .option`).forEach((el, j) => {
+    el.classList.remove("correct", "wrong");
+    if(j === q.k) el.classList.add("correct");
+    if(chosen && j === Number(chosen.value) && j !== q.k) el.classList.add("wrong");
+  });
+  const ok = !!chosen && Number(chosen.value) === q.k;
+  f.className = "feedback show " + (ok ? "good" : "bad");
+  f.textContent = ok
+    ? "✓ Chính xác! " + q.why
+    : (chosen ? "✗ Chưa đúng. " : "Bạn chưa chọn đáp án. ") + "Đáp án đúng là " + "ABCD"[q.k] + ". " + q.why;
+  return ok;
+}
+
+function checkTF(){
+  let count = 0;
+  const keys = [];
+  tfItems.forEach((item, i) => {
+    const chosen = document.querySelector(`input[name="tf${i}"]:checked`);
+    const row = document.getElementById("tf" + i);
+    row.classList.remove("correct", "wrong");
+    if(chosen && (chosen.value === "true") === item[1]){
+      count++;
+      row.classList.add("correct");
+    } else {
+      row.classList.add("wrong");
+    }
+    keys.push(`${"abcd"[i]}) ${item[1] ? "Đúng" : "Sai"} (${item[2]})`);
+  });
+  const f = document.getElementById("tfFeedback");
+  f.className = "feedback show " + (count === 4 ? "good" : "bad");
+  f.innerHTML = `<strong>Kết quả phần Đúng/Sai: ${count}/4 ý đúng.</strong><br>${keys.join("<br>")}`;
+  return count;
+}
+
+function checkAll(){
+  let total = 0;
+  questions.forEach((_, i) => { if(checkQuestion(i)) total++; });
+  total += checkTF();
+  const s = document.getElementById("score");
+  s.style.display = "block";
+  s.textContent = `Tổng kết quả: ${total}/9 ý đúng. ` + (total >= 8 ? "Xuất sắc! Bạn đã nắm vững kiến thức bài này." : total >= 5 ? "Khá tốt! Hãy xem lại các câu chưa đúng để nhớ kỹ hơn." : "Hãy đọc lại phần tóm tắt kiến thức bên trên và thử lại nhé.");
+  sound(total >= 7);
+}
+
+function resetAll(){
+  questions.forEach((_, i) => {
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(x => x.checked = false);
+    document.querySelectorAll(`#q${i} .option`).forEach(el => el.classList.remove("correct", "wrong"));
+    const f = document.getElementById("f" + i);
+    f.className = "feedback"; f.textContent = "";
+  });
+  tfItems.forEach((_, i) => {
+    document.querySelectorAll(`input[name="tf${i}"]`).forEach(x => x.checked = false);
+    document.getElementById("tf" + i).classList.remove("correct", "wrong");
+  });
+  const tfF = document.getElementById("tfFeedback");
+  tfF.className = "feedback"; tfF.textContent = "";
+  document.getElementById("score").style.display = "none";
+}
+</script>
+</body>
+</html>

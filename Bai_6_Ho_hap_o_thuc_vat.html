@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 6. Hô hấp ở thực vật | Sinh học 11 KNTT</title>
+<style>
+:root{
+  --forest:#164a37;--green:#247a57;--teal:#0f766e;--mint:#e9f7f0;--ink:#20342c;--muted:#5b7167;
+  --line:#d5e6dc;--paper:#ffffff;--bg:#f2f8f4;--gold:#fff2c2;--good-bg:#e7f7ee;--good:#166534;
+  --bad-bg:#fef2f2;--bad:#b91c1c;--shadow:0 8px 24px rgba(22,74,55,0.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#18523c,#369069);color:#fff;padding:38px 18px 34px;text-align:center}
+header .top-bar{max-width:1100px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header .back-btn{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);transition:.18s}
+header .back-btn:hover{background:rgba(255,255,255,0.28)}
+header .tag{display:inline-block;border:1px solid rgba(255,255,255,0.5);border-radius:30px;padding:4px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+header h1{max-width:960px;margin:14px auto 8px;font-size:clamp(25px,4vw,38px);line-height:1.22}
+header p{margin:0 auto;max-width:820px;color:#e6f7ee}
+.wrap{max-width:1100px;margin:22px auto;padding:0 18px 54px}
+nav{position:sticky;top:8px;z-index:10;background:rgba(255,255,255,0.94);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;box-shadow:var(--shadow)}
+nav a{color:var(--forest);text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 11px;border-radius:8px;transition:.15s}
+nav a:hover{background:var(--mint)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0;box-shadow:var(--shadow);scroll-margin-top:86px}
+h2.section{display:flex;align-items:center;gap:12px;color:var(--forest);font-size:22px;margin:0 0 16px}
+.num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:11px;background:var(--mint);color:var(--green);font-weight:800;font-size:17px}
+h3{color:#1d6347;margin:18px 0 8px;font-size:18px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+.key{background:var(--gold);padding:1px 6px;border-radius:5px;font-weight:700;color:#734c00}
+.note{border-left:4px solid var(--green);background:#eef9f3;padding:12px 15px;border-radius:8px;margin:14px 0}
+.warn{border-left:4px solid #d97706;background:#fffbeb;padding:12px 15px;border-radius:8px;margin:14px 0}
+.formula{background:#f4fbf7;border:1px dashed #7ebc9e;border-radius:10px;padding:12px 16px;text-align:center;font-weight:700;color:var(--forest);margin:12px 0;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fafdfb}
+.card h3{margin:0 0 6px;font-size:16.5px}
+.pill{display:inline-block;background:var(--mint);color:var(--forest);padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--mint);color:var(--forest);font-weight:700}
+tr:nth-child(even) td{background:#fbfefd}
+.table-wrap{overflow-x:auto}
+.qbox{border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0;background:#fcfefd}
+.qtitle{font-weight:700;margin-bottom:10px;color:var(--forest)}
+.option{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:8px;margin:5px 0;cursor:pointer;border:1px solid transparent;transition:.15s}
+.option:hover{background:#eff8f3}
+.option input{margin-top:4px;accent-color:var(--green);flex:none}
+.option.correct{background:var(--good-bg);border-color:#86efac;color:var(--good);font-weight:600}
+.option.wrong{background:var(--bad-bg);border-color:#fca5a5;color:var(--bad)}
+.tfrow{padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}
+.tfrow.correct{background:var(--good-bg);border-color:#86efac}
+.tfrow.wrong{background:var(--bad-bg);border-color:#fca5a5}
+.tfcontrols{display:flex;gap:18px;margin-top:7px}
+.tfcontrols label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.tfcontrols input{accent-color:var(--green)}
+.feedback{display:none;margin-top:9px;padding:9px 12px;border-radius:8px;font-size:14.5px}
+.feedback.show{display:block}
+.feedback.good{background:var(--good-bg);color:var(--good)}
+.feedback.bad{background:var(--bad-bg);color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:9px;padding:10px 18px;font-weight:700;font-size:14.5px;cursor:pointer;transition:.15s}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--forest)}
+.btn-secondary{background:#e4f2ea;color:var(--forest)}
+.btn-secondary:hover{background:#d2e9dc}
+#score{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--mint);border:1px solid #9fd4b8;color:var(--forest);font-weight:700;font-size:16px}
+.lesson-footer-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.nav-pill{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--forest);text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 3px 10px rgba(22,74,55,0.06)}
+.nav-pill:hover{background:var(--mint);border-color:#8cc4a6}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:28px}
+@media (max-width:780px){
+  .grid,.grid-3{grid-template-columns:1fr}
+  .panel{padding:18px}
+  h2.section{font-size:19.5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <a class="back-btn" href="Trang_Chu_11.html">← Về trang chủ</a>
+    <span class="tag">Chương 1 • Bài 6 • Sinh học 11 KNTT</span>
+  </div>
+  <h1>Bài 6. Hô hấp ở thực vật</h1>
+  <p>Bản chất và vai trò của hô hấp, phân biệt hô hấp hiếu khí và lên men, mối quan hệ với quang hợp và ứng dụng bảo quản nông sản.</p>
+</header>
+
+<div class="wrap">
+  <nav>
+    <a href="#khai-niem">1. Khái niệm & Vai trò</a>
+    <a href="#con-duong">2. Hiếu khí & Lên men</a>
+    <a href="#qh-hh">3. Quang hợp – Hô hấp</a>
+    <a href="#ung-dung">4. Nhân tố & Bảo quản</a>
+    <a href="#luyen-tap">Luyện tập nhanh</a>
+  </nav>
+
+  <section class="panel" id="khai-niem">
+    <h2 class="section"><span class="num">1</span> Khái niệm và Vai trò của hô hấp ở thực vật</h2>
+    
+        <p><span class="key">Hô hấp ở thực vật</span> là quá trình phân giải các hợp chất hữu cơ phức tạp (chủ yếu là glucôzơ) thành các chất đơn giản (CO<sub>2</sub>, H<sub>2</sub>O), đồng thời giải phóng năng lượng (ATP và nhiệt).</p>
+        <div class="formula">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub> &nbsp;——►&nbsp; 6 CO<sub>2</sub> + 6 H<sub>2</sub>O + Năng lượng (ATP + Nhiệt)</div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill">Vai trò 1</span>
+            <h3>Cung cấp ATP</h3>
+            <p>Giải phóng năng lượng dưới dạng <strong>ATP</strong> cung cấp cho các hoạt động sống: hút khoáng chủ động, vận chuyển mạch rây, sinh trưởng, tổng hợp chất mới.</p>
+          </div>
+          <div class="card">
+            <span class="pill">Vai trò 2</span>
+            <h3>Duy trì nhiệt độ</h3>
+            <p>Một phần năng lượng tỏa ra dạng <strong>nhiệt</strong> giúp duy trì nhiệt độ thuận lợi cho các phản ứng enzim trong tế bào (nhất là ở hạt đang nảy mầm).</p>
+          </div>
+          <div class="card">
+            <span class="pill">Vai trò 3</span>
+            <h3>Tạo sản phẩm trung gian</h3>
+            <p>Các chất trung gian từ đường phân và chu trình Krebs là nguyên liệu tổng hợp axit amin, lipit, axit nuclêic cho tế bào.</p>
+          </div>
+        </div>
+        
+  </section>
+
+  <section class="panel" id="con-duong">
+    <h2 class="section"><span class="num">2</span> Các con đường hô hấp: Hô hấp hiếu khí và Lên men</h2>
+    
+        <p>Cả hai con đường đều bắt đầu bằng giai đoạn <span class="key">Đường phân</span> (xảy ra ở <strong>tế bào chất</strong>, không cần O<sub>2</sub>): 1 phân tử glucôzơ → 2 axit piruvic + 2 ATP + 2 NADH.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tiêu chí</th>
+                <th>Hô hấp hiếu khí (Chủ yếu)</th>
+                <th>Lên men (Phân giải kị khí)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Điều kiện O<sub>2</sub></strong></td>
+                <td>Đầy đủ O<sub>2</sub>.</td>
+                <td>Thiếu hoặc không có O<sub>2</sub> (ví dụ rễ bị ngập úng).</td>
+              </tr>
+              <tr>
+                <td><strong>Nơi diễn ra</strong></td>
+                <td>Đường phân ở tế bào chất; Oxi hóa piruvat, chu trình Krebs (chất nền <strong>ti thể</strong>) và chuỗi truyền electron (màng trong ti thể).</td>
+                <td>Hoàn toàn ở <strong>tế bào chất</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Sản phẩm cuối</strong></td>
+                <td>CO<sub>2</sub>, H<sub>2</sub>O và <strong>30–32 ATP</strong> (từ 1 glucôzơ).</td>
+                <td>• Lên men rượu: Êtanol + CO<sub>2</sub> + <strong>2 ATP</strong>.<br>• Lên men lactic: Axit lactic + <strong>2 ATP</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Ý nghĩa sinh học</strong></td>
+                <td>Hiệu quả năng lượng cao nhất, là hình thức hô hấp chính của thực vật.</td>
+                <td>Giúp cây sống tạm thời khi thiếu O<sub>2</sub>; nếu kéo dài sẽ tích tụ chất độc (rượu/axit) và thiếu năng lượng làm chết tế bào rễ.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+  </section>
+
+  <section class="panel" id="qh-hh">
+    <h2 class="section"><span class="num">3</span> Mối quan hệ giữa Quang hợp và Hô hấp ở thực vật</h2>
+    
+        <div class="grid">
+          <div class="card">
+            <span class="pill">Hai mặt đối lập</span>
+            <h3>Khác nhau về bản chất</h3>
+            <ul>
+              <li><strong>Quang hợp (ở lục lạp):</strong> Đồng hóa – sử dụng CO<sub>2</sub>, H<sub>2</sub>O và quang năng để <em>tổng hợp</em> chất hữu cơ, giải phóng O<sub>2</sub> (tích lũy năng lượng).</li>
+              <li><strong>Hô hấp (ở ti thể &amp; TBC):</strong> Dị hóa – sử dụng chất hữu cơ và O<sub>2</sub> để <em>phân giải</em> thành CO<sub>2</sub>, H<sub>2</sub>O (giải phóng năng lượng).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill">Thống nhất &amp; Phụ thuộc</span>
+            <h3>Hỗ trợ lẫn nhau</h3>
+            <ul>
+              <li>Sản phẩm của quang hợp (chất hữu cơ, O<sub>2</sub>) là <strong>nguyên liệu</strong> cho hô hấp.</li>
+              <li>Sản phẩm của hô hấp (CO<sub>2</sub>, H<sub>2</sub>O) là <strong>nguyên liệu</strong> cho quang hợp; đồng thời ATP từ hô hấp duy trì mọi hoạt động sống để bộ máy quang hợp hoạt động bình thường.</li>
+            </ul>
+          </div>
+        </div>
+        
+  </section>
+
+  <section class="panel" id="ung-dung">
+    <h2 class="section"><span class="num">4</span> Các nhân tố ảnh hưởng & Ứng dụng bảo quản nông sản</h2>
+    
+        <ul>
+          <li><strong>Hàm lượng nước:</strong> tỉ lệ thuận với cường độ hô hấp (hạt khô hô hấp rất yếu; hạt ngâm nước nảy mầm hô hấp tăng vọt).</li>
+          <li><strong>Nhiệt độ:</strong> tăng nhiệt độ làm tăng hô hấp đến nhiệt độ tối ưu (~30–35°C); quá cao làm biến tính enzim.</li>
+          <li><strong>Nồng độ O<sub>2</sub>:</strong> O<sub>2</sub> là nguyên liệu trực tiếp; khi O<sub>2</sub> giảm xuống dưới 5% cây chuyển sang lên men.</li>
+          <li><strong>Nồng độ CO<sub>2</sub>:</strong> CO<sub>2</sub> cao ức chế hô hấp (nồng độ 3–5% giúp ức chế hô hấp tốt trong bảo quản, quá cao gây ngộ độc).</li>
+        </ul>
+        <div class="note"><strong>Nguyên tắc bảo quản nông sản:</strong> Giảm cường độ hô hấp xuống mức tối thiểu (tránh hao hụt chất hữu cơ) nhưng vẫn giữ tế bào sống:
+          <ul>
+            <li><strong>Bảo quản khô:</strong> phơi, sấy hạt (thóc, ngô, đậu) xuống độ ẩm 10–13%.</li>
+            <li><strong>Bảo quản lạnh:</strong> giữ rau, củ, quả trong kho lạnh / tủ mát (không cấp đông rau tươi vì làm vỡ tế bào).</li>
+            <li><strong>Bảo quản trong điều kiện CO<sub>2</sub> cao / O<sub>2</sub> thấp:</strong> bao gói hút chân không, kho điều chỉnh khí quyển.</li>
+          </ul>
+        </div>
+        
+  </section>
+
+  <section class="panel" id="luyen-tap">
+    <h2 class="section"><span class="num">✓</span> Luyện tập củng cố cuối bài</h2>
+    <p>Hoàn thành <strong>5 câu trắc nghiệm nhiều lựa chọn</strong> và <strong>1 câu Đúng/Sai (4 ý)</strong> dưới đây rồi bấm <em>Kiểm tra kết quả</em> để tự đánh giá.</p>
+    <h3>Phần I. Trắc nghiệm nhiều lựa chọn</h3>
+    <div id="mcq"></div>
+    <h3>Phần II. Trắc nghiệm Đúng / Sai</h3>
+    <p><strong>Câu 6.</strong> Xét các nhận định sau về hô hấp ở thực vật và ứng dụng thực tiễn:</p>
+    <div id="tf"></div>
+    <div class="feedback" id="tfFeedback"></div>
+    <div class="actions">
+      <button class="btn-primary" onclick="checkAll()">Kiểm tra kết quả</button>
+      <button class="btn-secondary" onclick="resetAll()">Làm lại</button>
+    </div>
+    <div id="score"></div>
+  </section>
+
+  <div class="lesson-footer-nav">
+    <a class="nav-pill" href="Bai_5_Thuc_hanh_quang_hop_o_thuc_vat.html">← Bài 5. TH Quang hợp ở thực vật</a>
+    <a class="nav-pill" href="Trang_Chu_11.html">⌂ Trang chủ</a>
+    <a class="nav-pill" href="Bai_7_Thuc_hanh_ho_hap_o_thuc_vat.html">Bài 7. TH Hô hấp ở thực vật →</a>
+  </div>
+
+  <footer>Ôn tập kiến thức Sinh học 11 (Bài 1 – Bài 13) – Bộ sách Kết nối tri thức với cuộc sống</footer>
+</div>
+
+<script>
+const questions = [{"q": "Trong hô hấp hiếu khí ở thực vật, phân giải hoàn toàn 1 phân tử glucôzơ tạo ra khoảng bao nhiêu phân tử ATP?", "a": ["2 ATP.", "4 ATP.", "30 – 32 ATP.", "100 ATP."], "k": 2, "why": "Hô hấp hiếu khí qua đường phân, chu trình Krebs và chuỗi truyền electron tạo ra khoảng 30–32 ATP từ 1 phân tử glucôzơ."}, {"q": "Giai đoạn đường phân diễn ra ở vị trí nào trong tế bào thực vật?", "a": ["Chất nền ti thể.", "Màng trong ti thể.", "Tế bào chất.", "Lục lạp."], "k": 2, "why": "Đường phân luôn diễn ra trong tế bào chất và không cần O2."}, {"q": "Vì sao khi cây trên cạn bị ngập úng lâu ngày thường bị héo và chết?", "a": ["Vì rễ bị thừa nước nên mạch gỗ bị vỡ.", "Vì rễ thiếu O2 nên phải lên men, thiếu ATP hút khoáng và tích tụ chất độc làm chết tế bào lông hút.", "Vì nước mưa làm tan hết diệp lục trong lá.", "Vì nồng độ O2 trong đất tăng quá cao."], "k": 1, "why": "Ngập úng đẩy hết không khí khỏi khe đất làm rễ thiếu O2, chuyển sang lên men tạo ít năng lượng và sinh chất độc (êtanol, axit lactic) gây chết rễ."}, {"q": "Biện pháp nào sau đây phù hợp nhất để bảo quản hạt thóc, hạt ngô giống lâu dài?", "a": ["Đem cấp đông ở -20°C.", "Phơi hoặc sấy khô để giảm độ ẩm hạt xuống mức thấp (khoảng 10–13%) rồi bảo quản nơi khô thoáng.", "Ngâm hạt trong nước sạch để tránh nấm mốc.", "Bảo quản ở nhiệt độ 40°C để ức chế vi khuẩn."], "k": 1, "why": "Giảm hàm lượng nước trong hạt xuống 10–13% giúp giảm tối đa cường độ hô hấp mà vẫn giữ được sức sống để nảy mầm."}, {"q": "Trong bảo quản nông sản, vì sao không nên để hàm lượng khí CO2 trong kho tăng quá cao vượt ngưỡng chịu đựng?", "a": ["Vì sẽ làm tăng mạnh quang hợp của hạt.", "Vì sẽ ức chế hoàn toàn hô hấp hiếu khí, chuyển sang lên men gây hư hỏng và làm chết tế bào nông sản.", "Vì CO2 làm nông sản bị đóng băng.", "Vì CO2 chuyển hóa thành O2 làm nông sản nảy mầm."], "k": 1, "why": "CO2 quá cao gây độc cho tế bào và chuyển sang hô hấp kị khí làm nông sản nhanh hỏng, có mùi rượu/chua."}];
+const tfItems = [["a) Quá trình xới đất, làm cỏ sục bùn cho cây trồng giúp tăng lượng O2 trong đất, thúc đẩy rễ hô hấp hiếu khí.", true, "Đúng – đất tơi xốp thoáng khí giúp rễ hô hấp hiếu khí tốt và hút khoáng hiệu quả."], ["b) Lên men giải phóng nhiều năng lượng ATP hơn so với hô hấp hiếu khí.", false, "Sai – lên men chỉ tạo 2 ATP/glucôzơ, thấp hơn rất nhiều so với 30–32 ATP của hô hấp hiếu khí."], ["c) Bảo quản rau xanh tươi trong ngăn đá tủ lạnh là cách tốt nhất để giữ rau tươi lâu.", false, "Sai – nhiệt độ dưới 0°C làm nước trong tế bào đóng băng, phá vỡ màng tế bào khiến rau bị dập nát khi rã đông."], ["d) Quang hợp và hô hấp là hai quá trình ngược nhau về phương trình tổng quát nhưng phụ thuộc chặt chẽ vào nhau trong cơ thể thực vật.", true, "Đúng – sản phẩm của quá trình này là nguyên liệu của quá trình kia."]];
+
+const mcq = document.getElementById("mcq");
+questions.forEach((q, i) => {
+  const box = document.createElement("div");
+  box.className = "qbox";
+  box.id = "q" + i;
+  box.innerHTML = `<div class="qtitle">Câu ${i + 1}. ${q.q}</div><div>${q.a.map((opt, j) => `<label class="option"><input type="radio" name="q${i}" value="${j}"><span><strong>${"ABCD"[j]}.</strong> ${opt}</span></label>`).join("")}</div><div class="feedback" id="f${i}"></div>`;
+  mcq.appendChild(box);
+});
+
+const tf = document.getElementById("tf");
+tfItems.forEach((item, i) => {
+  const row = document.createElement("div");
+  row.className = "tfrow";
+  row.id = "tf" + i;
+  row.innerHTML = `<div>${item[0]}</div><div class="tfcontrols"><label><input type="radio" name="tf${i}" value="true"> Đúng</label><label><input type="radio" name="tf${i}" value="false"> Sai</label></div>`;
+  tf.appendChild(row);
+});
+
+function sound(ok){
+  try{
+    const C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return;
+    const c = new C(), o = c.createOscillator(), g = c.createGain();
+    o.connect(g); g.connect(c.destination);
+    o.type = "sine";
+    o.frequency.setValueAtTime(ok ? 660 : 230, c.currentTime);
+    if(ok) o.frequency.setValueAtTime(880, c.currentTime + 0.12);
+    g.gain.setValueAtTime(0.001, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.11, c.currentTime + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.28);
+    o.start(); o.stop(c.currentTime + 0.29);
+    o.onended = () => c.close();
+  }catch(e){}
+}
+
+function checkQuestion(i){
+  const q = questions[i];
+  const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+  const f = document.getElementById("f" + i);
+  document.querySelectorAll(`#q${i} .option`).forEach((el, j) => {
+    el.classList.remove("correct", "wrong");
+    if(j === q.k) el.classList.add("correct");
+    if(chosen && j === Number(chosen.value) && j !== q.k) el.classList.add("wrong");
+  });
+  const ok = !!chosen && Number(chosen.value) === q.k;
+  f.className = "feedback show " + (ok ? "good" : "bad");
+  f.textContent = ok
+    ? "✓ Chính xác! " + q.why
+    : (chosen ? "✗ Chưa đúng. " : "Bạn chưa chọn đáp án. ") + "Đáp án đúng là " + "ABCD"[q.k] + ". " + q.why;
+  return ok;
+}
+
+function checkTF(){
+  let count = 0;
+  const keys = [];
+  tfItems.forEach((item, i) => {
+    const chosen = document.querySelector(`input[name="tf${i}"]:checked`);
+    const row = document.getElementById("tf" + i);
+    row.classList.remove("correct", "wrong");
+    if(chosen && (chosen.value === "true") === item[1]){
+      count++;
+      row.classList.add("correct");
+    } else {
+      row.classList.add("wrong");
+    }
+    keys.push(`${"abcd"[i]}) ${item[1] ? "Đúng" : "Sai"} (${item[2]})`);
+  });
+  const f = document.getElementById("tfFeedback");
+  f.className = "feedback show " + (count === 4 ? "good" : "bad");
+  f.innerHTML = `<strong>Kết quả phần Đúng/Sai: ${count}/4 ý đúng.</strong><br>${keys.join("<br>")}`;
+  return count;
+}
+
+function checkAll(){
+  let total = 0;
+  questions.forEach((_, i) => { if(checkQuestion(i)) total++; });
+  total += checkTF();
+  const s = document.getElementById("score");
+  s.style.display = "block";
+  s.textContent = `Tổng kết quả: ${total}/9 ý đúng. ` + (total >= 8 ? "Xuất sắc! Bạn đã nắm vững kiến thức bài này." : total >= 5 ? "Khá tốt! Hãy xem lại các câu chưa đúng để nhớ kỹ hơn." : "Hãy đọc lại phần tóm tắt kiến thức bên trên và thử lại nhé.");
+  sound(total >= 7);
+}
+
+function resetAll(){
+  questions.forEach((_, i) => {
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(x => x.checked = false);
+    document.querySelectorAll(`#q${i} .option`).forEach(el => el.classList.remove("correct", "wrong"));
+    const f = document.getElementById("f" + i);
+    f.className = "feedback"; f.textContent = "";
+  });
+  tfItems.forEach((_, i) => {
+    document.querySelectorAll(`input[name="tf${i}"]`).forEach(x => x.checked = false);
+    document.getElementById("tf" + i).classList.remove("correct", "wrong");
+  });
+  const tfF = document.getElementById("tfFeedback");
+  tfF.className = "feedback"; tfF.textContent = "";
+  document.getElementById("score").style.display = "none";
+}
+</script>
+</body>
+</html>
